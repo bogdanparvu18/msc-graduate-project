@@ -224,6 +224,8 @@ The **coverage matrix** records 891 expected decisions across **9 tasks × 11 in
 
 #### Planned Sector 2: deterministic QA generation from verified evidence
 
+**Architecture mind map:** [Sector 2 article-validation flow](outputs/phase3/mindmaps/article_validation_flow.md), including the original diagram and editable Mermaid source.
+
 1. **Load one verified release.** Resolve the Sector 1 publication through `latest.json`, verify the run manifest and validator module by SHA-256 before import, and load the matching S8 corpus. [Publication pointer](outputs/phase3/sector1/latest.json) · [Validator interface](outputs/phase3/sector1/metadata/20261118T013916_145151Z/results/sector2_binding_contract.json)
 2. **Check the actual inputs.** Select applicable matrix rows and call `require_eligible(...)` with the recipe, binding, task, evidence state and supporting annotation IDs. A comparison must identify both displayed operands. Inapplicable cases are skipped and cases requiring review are held for review.
 3. **Derive the answer and render the question.** Compute the answer from the verified observations using the task rule. An LLM can propose alternative question templates for review. Deterministic generation uses a fixed, versioned set of accepted templates and a stable selection rule. For the eligible crop above, one template could yield *Which anatomical landmark is shown in the indicated region?* with the canonical answer *Ampulla of Vater*.
