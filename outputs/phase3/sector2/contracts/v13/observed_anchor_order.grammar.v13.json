@@ -514,5 +514,456 @@
       "accepted": "Return validated candidates with the original question, candidate_question_sha256 and audit_id. Compute the question digest from the exact original UTF-8 bytes.",
       "limits": "Separate the wording-selection result from any subsequent authorization to export."
     }
+  },
+  "recognition": {
+    "schema_version": "mmvqa-question-recognition-v1",
+    "dependencies": [
+      "common_english.recognition.v1.json"
+    ],
+    "entry_rules": {
+      "Order": {
+        "operation": "select_earlier_observed_frame",
+        "polarity": "positive",
+        "response_cardinality": 1,
+        "bindings": [
+          "FINDING",
+          "OPTION_A",
+          "OPTION_B"
+        ],
+        "temporal_reading": "earlier_in_acquisition"
+      }
+    },
+    "diagnostic_rules": {},
+    "productions": [
+      {
+        "id": "or_options.option_a_or_option_b",
+        "symbol": "OrOptions",
+        "children": [
+          {"id": "option_a", "type": "role_ref", "role": "OPTION_A"},
+          {"id": "or", "type": "literal", "text": "or"},
+          {"id": "option_b", "type": "role_ref", "role": "OPTION_B"}
+        ],
+        "exports": {
+          "OPTION_A": "option_a",
+          "OPTION_B": "option_b"
+        }
+      },
+      {
+        "id": "or_options.option_a_comma_or_option_b",
+        "symbol": "OrOptions",
+        "children": [
+          {"id": "option_a", "type": "role_ref", "role": "OPTION_A"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "or", "type": "literal", "text": "or"},
+          {"id": "option_b", "type": "role_ref", "role": "OPTION_B"}
+        ],
+        "exports": {
+          "OPTION_A": "option_a",
+          "OPTION_B": "option_b"
+        }
+      },
+      {
+        "id": "option_sep.comma",
+        "symbol": "OptionSep",
+        "children": [
+          {"id": "comma", "type": "literal", "text": ","}
+        ]
+      },
+      {
+        "id": "option_sep.colon",
+        "symbol": "OptionSep",
+        "children": [
+          {"id": "colon", "type": "literal", "text": ":"}
+        ]
+      },
+      {
+        "id": "acquisition.was_recorded_earlier",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "recorded", "type": "literal", "text": "recorded"},
+          {"id": "earlier", "type": "literal", "text": "earlier"}
+        ]
+      },
+      {
+        "id": "acquisition.was_acquired_earlier",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "acquired", "type": "literal", "text": "acquired"},
+          {"id": "earlier", "type": "literal", "text": "earlier"}
+        ]
+      },
+      {
+        "id": "acquisition.was_captured_earlier",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "captured", "type": "literal", "text": "captured"},
+          {"id": "earlier", "type": "literal", "text": "earlier"}
+        ]
+      },
+      {
+        "id": "acquisition.occurs_earlier",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "occurs", "type": "literal", "text": "occurs"},
+          {"id": "earlier", "type": "literal", "text": "earlier"}
+        ]
+      },
+      {
+        "id": "acquisition.occurs_earlier_in_the_video",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "occurs", "type": "literal", "text": "occurs"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "video", "type": "literal", "text": "video"}
+        ]
+      },
+      {
+        "id": "acquisition.occurs_earlier_in_the_same_video",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "occurs", "type": "literal", "text": "occurs"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "same", "type": "literal", "text": "same"},
+          {"id": "video", "type": "literal", "text": "video"}
+        ]
+      },
+      {
+        "id": "acquisition.appeared_earlier",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "appeared", "type": "literal", "text": "appeared"},
+          {"id": "earlier", "type": "literal", "text": "earlier"}
+        ]
+      },
+      {
+        "id": "acquisition.appeared_earlier_in_the_video",
+        "symbol": "Acquisition",
+        "children": [
+          {"id": "appeared", "type": "literal", "text": "appeared"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "video", "type": "literal", "text": "video"}
+        ]
+      },
+      {
+        "id": "order.between_options_comma_which_unit_showing_finding_acquisition",
+        "symbol": "Order",
+        "children": [
+          {"id": "between", "type": "literal", "text": "between"},
+          {"id": "options", "type": "rule_ref", "ref": "Options"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.of_options_comma_which_unit_showing_finding_acquisition",
+        "symbol": "Order",
+        "children": [
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "options", "type": "rule_ref", "ref": "Options"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_unit_showing_finding_acquisition_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {
+            "id": "unit",
+            "type": "rule_ref",
+            "ref": "Unit",
+            "dependency_prefix_end": true
+          },
+          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_unit_shows_finding_earlier_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {
+            "id": "unit",
+            "type": "rule_ref",
+            "ref": "Unit",
+            "dependency_prefix_end": true
+          },
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_unit_shows_finding_earlier_in_the_video_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {
+            "id": "unit",
+            "type": "rule_ref",
+            "ref": "Unit",
+            "dependency_prefix_end": true
+          },
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "video", "type": "literal", "text": "video"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_unit_shows_finding_earlier_in_the_same_video_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {
+            "id": "unit",
+            "type": "rule_ref",
+            "ref": "Unit",
+            "dependency_prefix_end": true
+          },
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "same", "type": "literal", "text": "same"},
+          {"id": "video", "type": "literal", "text": "video"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_of_the_two_unit_plural_showing_finding_acquisition_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "two", "type": "literal", "text": "two"},
+          {
+            "id": "unit_plural",
+            "type": "rule_ref",
+            "ref": "UnitPlural",
+            "dependency_prefix_end": true,
+            "reject_instead": {
+              "ref": "Unit",
+              "reason": "comparison_unit_number_mismatch"
+            }
+          },
+          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_of_the_two_unit_plural_showing_finding_comma_or_options_comma_acquisition",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "two", "type": "literal", "text": "two"},
+          {
+            "id": "unit_plural",
+            "type": "rule_ref",
+            "ref": "UnitPlural",
+            "dependency_prefix_end": true,
+            "reject_instead": {
+              "ref": "Unit",
+              "reason": "comparison_unit_number_mismatch"
+            }
+          },
+          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"},
+          {"id": "comma10", "type": "literal", "text": ","},
+          {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_of_the_two_unit_plural_comma_or_options_comma_shows_finding_earlier_in_the_video",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "two", "type": "literal", "text": "two"},
+          {
+            "id": "unit_plural",
+            "type": "rule_ref",
+            "ref": "UnitPlural",
+            "dependency_prefix_end": true,
+            "reject_instead": {
+              "ref": "Unit",
+              "reason": "comparison_unit_number_mismatch"
+            }
+          },
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"},
+          {"id": "comma8", "type": "literal", "text": ","},
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the13", "type": "literal", "text": "the"},
+          {"id": "video", "type": "literal", "text": "video"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.which_of_the_two_unit_plural_comma_or_options_comma_shows_finding_earlier_in_the_same_video",
+        "symbol": "Order",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "two", "type": "literal", "text": "two"},
+          {
+            "id": "unit_plural",
+            "type": "rule_ref",
+            "ref": "UnitPlural",
+            "dependency_prefix_end": true,
+            "reject_instead": {
+              "ref": "Unit",
+              "reason": "comparison_unit_number_mismatch"
+            }
+          },
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"},
+          {"id": "comma8", "type": "literal", "text": ","},
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the13", "type": "literal", "text": "the"},
+          {"id": "same", "type": "literal", "text": "same"},
+          {"id": "video", "type": "literal", "text": "video"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "order.in_which_unit_is_finding_observed_earlier_in_the_video_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observed", "type": "literal", "text": "observed"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in8", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "video", "type": "literal", "text": "video"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "options.option_a_and_option_b",
+        "symbol": "Options",
+        "children": [
+          {"id": "option_a", "type": "role_ref", "role": "OPTION_A"},
+          {"id": "and", "type": "literal", "text": "and"},
+          {"id": "option_b", "type": "role_ref", "role": "OPTION_B"}
+        ],
+        "exports": {
+          "OPTION_A": "option_a",
+          "OPTION_B": "option_b"
+        }
+      }
+    ],
+    "dependency_graph": {
+      "operation": "select_earlier_observed_frame",
+      "reader": "earlier_observed_frame_graph_v2",
+      "lexicon": {
+        "visual_lemmas": [
+          "show",
+          "display",
+          "depict"
+        ],
+        "order_lemmas": [
+          "occur",
+          "appear"
+        ],
+        "acquisition_lemmas": [
+          "record",
+          "acquire",
+          "capture"
+        ],
+        "video_scopes": [
+          "in the same video",
+          "in the video"
+        ],
+        "articles": [
+          "a",
+          "an",
+          "the"
+        ]
+      }
+    }
   }
 }

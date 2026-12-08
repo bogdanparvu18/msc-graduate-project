@@ -424,5 +424,15 @@
     "permitted_operands": "The named finding, a neutral reference to the full image, symbolic corner variables, native pixel units and single-box response format.",
     "forbidden": "Reference or hinted coordinate values, a known corner, point or extent, a target quadrant or direction, reference box count, a drawn box, answer-bearing region labels and private annotation metadata.",
     "checks": "Screen the rendered question and the allowed public presentation independently. Public mention of the named finding is required. Distinguish symbolic variables and the public image ID from numeric answers. Reject position hints or regions derived from the reference even without a full coordinate tuple. An uncertain leak requires review."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v1",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": null,
+    "repair_missing_determiner": false
   }
 }

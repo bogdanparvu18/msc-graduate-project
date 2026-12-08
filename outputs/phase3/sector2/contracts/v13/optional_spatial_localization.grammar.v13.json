@@ -476,5 +476,805 @@
       "accepted": "Return validated candidates with the original question, candidate_question_sha256 and audit_id. Compute the question digest from the exact original UTF-8 bytes.",
       "limits": "Separate the wording-selection result from any subsequent authorization to export."
     }
+  },
+  "recognition": {
+    "schema_version": "mmvqa-question-recognition-v1",
+    "dependencies": [
+      "common_english.recognition.v1.json"
+    ],
+    "entry_rules": {
+      "Box": {
+        "operation": "localize",
+        "polarity": "positive",
+        "response_cardinality": 1,
+        "bindings": [
+          "FINDING_TERM",
+          "SCOPE",
+          "BOX_FORMAT"
+        ]
+      }
+    },
+    "diagnostic_rules": {
+      "OtherBoxRequest": "different_box_format_or_coordinate_system"
+    },
+    "productions": [
+      {
+        "id": "box_lead.give",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "give", "type": "literal", "text": "give"}
+        ]
+      },
+      {
+        "id": "box_lead.please_give",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "give", "type": "literal", "text": "give"}
+        ]
+      },
+      {
+        "id": "box_lead.could_you_give",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "could", "type": "literal", "text": "could"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "give", "type": "literal", "text": "give"}
+        ]
+      },
+      {
+        "id": "box_lead.can_you_give",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "give", "type": "literal", "text": "give"}
+        ]
+      },
+      {
+        "id": "box_lead.provide",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "provide", "type": "literal", "text": "provide"}
+        ]
+      },
+      {
+        "id": "box_lead.please_provide",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "provide", "type": "literal", "text": "provide"}
+        ]
+      },
+      {
+        "id": "box_lead.could_you_provide",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "could", "type": "literal", "text": "could"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "provide", "type": "literal", "text": "provide"}
+        ]
+      },
+      {
+        "id": "box_lead.can_you_provide",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "provide", "type": "literal", "text": "provide"}
+        ]
+      },
+      {
+        "id": "box_lead.return",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "return", "type": "literal", "text": "return"}
+        ]
+      },
+      {
+        "id": "box_lead.please_return",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "return", "type": "literal", "text": "return"}
+        ]
+      },
+      {
+        "id": "box_lead.could_you_return",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "could", "type": "literal", "text": "could"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "return", "type": "literal", "text": "return"}
+        ]
+      },
+      {
+        "id": "box_lead.can_you_return",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "return", "type": "literal", "text": "return"}
+        ]
+      },
+      {
+        "id": "box_lead.specify",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "specify", "type": "literal", "text": "specify"}
+        ]
+      },
+      {
+        "id": "box_lead.please_specify",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "specify", "type": "literal", "text": "specify"}
+        ]
+      },
+      {
+        "id": "box_lead.could_you_specify",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "could", "type": "literal", "text": "could"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "specify", "type": "literal", "text": "specify"}
+        ]
+      },
+      {
+        "id": "box_lead.can_you_specify",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "specify", "type": "literal", "text": "specify"}
+        ]
+      },
+      {
+        "id": "box_lead.output",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "output", "type": "literal", "text": "output"}
+        ]
+      },
+      {
+        "id": "box_lead.please_output",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "output", "type": "literal", "text": "output"}
+        ]
+      },
+      {
+        "id": "box_noun.a_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.one_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.a_single_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "single", "type": "literal", "text": "single"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.the_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_target.box_noun_around_one_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "around", "type": "literal", "text": "around"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_around_any_one_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "around", "type": "literal", "text": "around"},
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_around_a_single_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "around", "type": "literal", "text": "around"},
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "single", "type": "literal", "text": "single"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_around_one_instance_of_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "around", "type": "literal", "text": "around"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_around_any_one_instance_of_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "around", "type": "literal", "text": "around"},
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_for_one_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_for_any_one_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_for_a_single_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "single", "type": "literal", "text": "single"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_for_one_instance_of_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_for_any_one_instance_of_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_of_one_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_target.box_noun_of_one_instance_of_finding_term",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of5", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "format_prep.as",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "as", "type": "literal", "text": "as"}
+        ]
+      },
+      {
+        "id": "format_prep.in",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"}
+        ]
+      },
+      {
+        "id": "format_prep.in_the",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"}
+        ]
+      },
+      {
+        "id": "format_prep.using",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "using", "type": "literal", "text": "using"}
+        ]
+      },
+      {
+        "id": "format_prep.formatted_as",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "formatted", "type": "literal", "text": "formatted"},
+          {"id": "as", "type": "literal", "text": "as"}
+        ]
+      },
+      {
+        "id": "locate_verb.locate",
+        "symbol": "LocateVerb",
+        "children": [
+          {"id": "locate", "type": "literal", "text": "locate"}
+        ]
+      },
+      {
+        "id": "locate_verb.identify",
+        "symbol": "LocateVerb",
+        "children": [
+          {"id": "identify", "type": "literal", "text": "identify"}
+        ]
+      },
+      {
+        "id": "locate_verb.find",
+        "symbol": "LocateVerb",
+        "children": [
+          {"id": "find", "type": "literal", "text": "find"}
+        ]
+      },
+      {
+        "id": "locate_target.one_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "locate_target.any_one_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "locate_target.a_single_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "single", "type": "literal", "text": "single"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "locate_target.one_instance_of_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "locate_target.any_one_instance_of_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "instance", "type": "literal", "text": "instance"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box.front_scope_box_lead_box_format_for_box_target",
+        "symbol": "Box",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.front_scope_box_lead_box_target_format_prep_box_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.box_lead_box_target_in_scope_format_prep_box_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.box_lead_box_target_format_prep_box_format_in_scope",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.front_scope_locate_verb_locate_target_and_provide_its_bounding_box_format_prep_box_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "locate_verb", "type": "rule_ref", "ref": "LocateVerb"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "and", "type": "literal", "text": "and"},
+          {"id": "provide", "type": "literal", "text": "provide"},
+          {"id": "its", "type": "literal", "text": "its"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.front_scope_locate_verb_locate_target_with_box_noun_format_prep_box_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "locate_verb", "type": "rule_ref", "ref": "LocateVerb"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "with", "type": "literal", "text": "with"},
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.locate_verb_locate_target_in_scope_and_provide_its_bounding_box_format_prep_box_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "locate_verb", "type": "rule_ref", "ref": "LocateVerb"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "and", "type": "literal", "text": "and"},
+          {"id": "provide", "type": "literal", "text": "provide"},
+          {"id": "its", "type": "literal", "text": "its"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.locate_verb_locate_target_in_scope_with_box_noun_format_prep_box_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "locate_verb", "type": "rule_ref", "ref": "LocateVerb"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "with", "type": "literal", "text": "with"},
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "other_format.xywh",
+        "symbol": "OtherFormat",
+        "children": [
+          {"id": "xywh", "type": "literal", "text": "xywh"}
+        ]
+      },
+      {
+        "id": "other_format.xywh_in_original_image_pixels",
+        "symbol": "OtherFormat",
+        "children": [
+          {"id": "xywh", "type": "literal", "text": "xywh"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "original", "type": "literal", "text": "original"},
+          {"id": "image", "type": "literal", "text": "image"},
+          {"id": "pixels", "type": "literal", "text": "pixels"}
+        ]
+      },
+      {
+        "id": "other_format.open_bracket_x_comma_y_comma_width_comma_height_close_bracket",
+        "symbol": "OtherFormat",
+        "children": [
+          {"id": "open_bracket", "type": "literal", "text": "["},
+          {"id": "x", "type": "literal", "text": "x"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "y", "type": "literal", "text": "y"},
+          {"id": "comma5", "type": "literal", "text": ","},
+          {"id": "width", "type": "literal", "text": "width"},
+          {"id": "comma7", "type": "literal", "text": ","},
+          {"id": "height", "type": "literal", "text": "height"},
+          {"id": "close_bracket", "type": "literal", "text": "]"}
+        ]
+      },
+      {
+        "id": "other_format.open_bracket_x_comma_y_comma_width_comma_height_close_bracket_in_original_image_pixels",
+        "symbol": "OtherFormat",
+        "children": [
+          {"id": "open_bracket", "type": "literal", "text": "["},
+          {"id": "x", "type": "literal", "text": "x"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "y", "type": "literal", "text": "y"},
+          {"id": "comma5", "type": "literal", "text": ","},
+          {"id": "width", "type": "literal", "text": "width"},
+          {"id": "comma7", "type": "literal", "text": ","},
+          {"id": "height", "type": "literal", "text": "height"},
+          {"id": "close_bracket", "type": "literal", "text": "]"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "original", "type": "literal", "text": "original"},
+          {"id": "image", "type": "literal", "text": "image"},
+          {"id": "pixels", "type": "literal", "text": "pixels"}
+        ]
+      },
+      {
+        "id": "other_format.open_bracket_x1_comma_y1_comma_x2_comma_y2_close_bracket_in_resized_image_pixels",
+        "symbol": "OtherFormat",
+        "children": [
+          {"id": "open_bracket", "type": "literal", "text": "["},
+          {"id": "x1", "type": "literal", "text": "x1"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "y1", "type": "literal", "text": "y1"},
+          {"id": "comma5", "type": "literal", "text": ","},
+          {"id": "x2", "type": "literal", "text": "x2"},
+          {"id": "comma7", "type": "literal", "text": ","},
+          {"id": "y2", "type": "literal", "text": "y2"},
+          {"id": "close_bracket", "type": "literal", "text": "]"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "resized", "type": "literal", "text": "resized"},
+          {"id": "image", "type": "literal", "text": "image"},
+          {"id": "pixels", "type": "literal", "text": "pixels"}
+        ]
+      },
+      {
+        "id": "other_format.open_bracket_x1_comma_y1_comma_x2_comma_y2_close_bracket_in_normalized_coordinates",
+        "symbol": "OtherFormat",
+        "children": [
+          {"id": "open_bracket", "type": "literal", "text": "["},
+          {"id": "x1", "type": "literal", "text": "x1"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "y1", "type": "literal", "text": "y1"},
+          {"id": "comma5", "type": "literal", "text": ","},
+          {"id": "x2", "type": "literal", "text": "x2"},
+          {"id": "comma7", "type": "literal", "text": ","},
+          {"id": "y2", "type": "literal", "text": "y2"},
+          {"id": "close_bracket", "type": "literal", "text": "]"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "normalized", "type": "literal", "text": "normalized"},
+          {"id": "coordinates", "type": "literal", "text": "coordinates"}
+        ]
+      },
+      {
+        "id": "other_box_request.front_scope_box_lead_other_format_for_a_bounding_box_around_one_finding_term",
+        "symbol": "OtherBoxRequest",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "other_format", "type": "rule_ref", "ref": "OtherFormat"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "around", "type": "literal", "text": "around"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "other_box_request.front_scope_box_lead_a_bounding_box_for_one_finding_term_as_other_format",
+        "symbol": "OtherBoxRequest",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"},
+          {"id": "as", "type": "literal", "text": "as"},
+          {"id": "other_format", "type": "rule_ref", "ref": "OtherFormat"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "other_box_request.box_lead_a_bounding_box_for_one_finding_term_in_scope_as_other_format",
+        "symbol": "OtherBoxRequest",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "as", "type": "literal", "text": "as"},
+          {"id": "other_format", "type": "rule_ref", "ref": "OtherFormat"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      }
+    ],
+    "dependency_graph": {
+      "operation": "localize",
+      "reader": null,
+      "lexicon": {}
+    }
   }
 }

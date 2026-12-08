@@ -433,5 +433,332 @@
       "accepted": "Return validated candidates with the original question, candidate_question_sha256 and audit_id. Compute the question digest from the exact original UTF-8 bytes.",
       "limits": "Separate the wording-selection result from any subsequent authorization to export."
     }
+  },
+  "recognition": {
+    "schema_version": "mmvqa-question-recognition-v1",
+    "dependencies": [
+      "common_english.recognition.v1.json"
+    ],
+    "entry_rules": {
+      "Frame": {
+        "operation": "localize_evidence_frame",
+        "polarity": "positive",
+        "response_cardinality": 1,
+        "bindings": [
+          "FINDING",
+          "DISPLAY_SET"
+        ]
+      }
+    },
+    "diagnostic_rules": {},
+    "productions": [
+      {
+        "id": "evidence_participle.showing",
+        "symbol": "EvidenceParticiple",
+        "children": [
+          {"id": "showing", "type": "literal", "text": "showing"}
+        ]
+      },
+      {
+        "id": "evidence_participle.depicting",
+        "symbol": "EvidenceParticiple",
+        "children": [
+          {"id": "depicting", "type": "literal", "text": "depicting"}
+        ]
+      },
+      {
+        "id": "evidence_participle.with_visual_evidence_of",
+        "symbol": "EvidenceParticiple",
+        "children": [
+          {"id": "with", "type": "literal", "text": "with"},
+          {"id": "visual", "type": "literal", "text": "visual"},
+          {"id": "evidence", "type": "literal", "text": "evidence"},
+          {"id": "of", "type": "literal", "text": "of"}
+        ]
+      },
+      {
+        "id": "evidence_participle.containing_visual_evidence_of",
+        "symbol": "EvidenceParticiple",
+        "children": [
+          {"id": "containing", "type": "literal", "text": "containing"},
+          {"id": "visual", "type": "literal", "text": "visual"},
+          {"id": "evidence", "type": "literal", "text": "evidence"},
+          {"id": "of", "type": "literal", "text": "of"}
+        ]
+      },
+      {
+        "id": "frame.which_one_of_display_set_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.which_of_display_set_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.which_display_set_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.which_display_set_is_evidence_participle_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.out_of_display_set_comma_which_one_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "out", "type": "literal", "text": "out"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.out_of_display_set_comma_which_unit_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "out", "type": "literal", "text": "out"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.from_display_set_comma_which_one_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "from", "type": "literal", "text": "from"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.from_display_set_comma_which_unit_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "from", "type": "literal", "text": "from"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.among_display_set_comma_ask_one_that_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "among", "type": "literal", "text": "among"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "that", "type": "literal", "text": "that"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.among_display_set_comma_ask_the_one_evidence_participle_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "among", "type": "literal", "text": "among"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.among_display_set_comma_which_unit_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "among", "type": "literal", "text": "among"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.in_display_set_comma_which_unit_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.ask_single_of_display_set_that_evidence_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "single", "type": "rule_ref", "ref": "Single"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "that", "type": "literal", "text": "that"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      }
+    ],
+    "dependency_graph": {
+      "operation": "localize_evidence_frame",
+      "reader": "evidence_frame_graph_v1",
+      "lexicon": {
+        "set_prepositions": [
+          "among",
+          "from",
+          "of",
+          "in"
+        ],
+        "wh": [
+          "what",
+          "which"
+        ],
+        "articles": [
+          "a",
+          "an",
+          "the"
+        ],
+        "direct_verbs": [
+          "shows",
+          "depicts",
+          "contains",
+          "identifies"
+        ],
+        "evidence_only_verbs": [
+          "provides"
+        ]
+      }
+    }
   }
 }

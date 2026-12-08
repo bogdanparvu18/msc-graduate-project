@@ -421,5 +421,15 @@
     "permitted_operands": "The question may name the bound FINDING and the neutral display-set scope. The answering model may see neutrally labelled units throughout the visual presentation.",
     "forbidden": "Keep the positive-unit set, its canonical answer, per-unit annotations and any clue pointing to a particular winning unit private. Do not select or enumerate individual unit IDs in the question, present an answer as an example, or disclose target roles through captions, geometry, identifiers or filenames.",
     "checks": "Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v1",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": "FINDING",
+    "repair_missing_determiner": true
   }
 }

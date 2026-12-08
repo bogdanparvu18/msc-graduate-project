@@ -555,5 +555,15 @@
     "public_input_violation": "block_generation_for_invalid_projection",
     "candidate_question_violation": "rejected",
     "schema_projection": "The paired grammar carries equivalent self-contained string schemas for kind_surfaces, scope_surfaces and question. Validate their agreement with this policy when admitting the build. Do not trim, remove controls or silently repair the original text into an approved spelling."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v1",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": null,
+    "repair_missing_determiner": false
   }
 }

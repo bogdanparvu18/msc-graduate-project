@@ -441,5 +441,469 @@
       "accepted": "Return validated candidates with the original question, candidate_question_sha256 and audit_id. Compute the question digest from the exact original UTF-8 bytes.",
       "limits": "Separate the wording-selection result from any subsequent authorization to export."
     }
+  },
+  "recognition": {
+    "schema_version": "mmvqa-question-recognition-v1",
+    "dependencies": [
+      "common_english.recognition.v1.json"
+    ],
+    "entry_rules": {
+      "Classify": {
+        "operation": "classify_named_finding",
+        "polarity": "positive",
+        "response_cardinality": 1,
+        "bindings": [
+          "FINDING_TERM",
+          "SCOPE"
+        ],
+        "taxonomy_marker": "dataset"
+      }
+    },
+    "diagnostic_rules": {
+      "UserGroupRequest": "personal_group_assignment_instead_of_dataset_group"
+    },
+    "productions": [
+      {
+        "id": "named.article_finding_term",
+        "symbol": "Named",
+        "children": [
+          {"id": "determiner", "type": "rule_ref", "ref": "Article"},
+          {"id": "operand", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "syntax": {
+          "head_ref": "operand"
+        },
+        "exports": {
+          "FINDING_TERM": "operand"
+        }
+      },
+      {
+        "id": "group.which_dataset_clinical_group",
+        "symbol": "Group",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"}
+        ]
+      },
+      {
+        "id": "group.what_dataset_clinical_group",
+        "symbol": "Group",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"}
+        ]
+      },
+      {
+        "id": "group.which_clinical_group",
+        "symbol": "Group",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"}
+        ]
+      },
+      {
+        "id": "group.what_clinical_group",
+        "symbol": "Group",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"}
+        ]
+      },
+      {
+        "id": "category_operand.reference_article_finding_term",
+        "symbol": "CategoryOperand",
+        "children": [
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "operand", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "syntax": {
+          "head_ref": "operand"
+        },
+        "exports": {
+          "FINDING_TERM": "operand"
+        }
+      },
+      {
+        "id": "category_operand.the_finding_finding_term",
+        "symbol": "CategoryOperand",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "nominal_head", "type": "literal", "text": "finding"},
+          {"id": "operand", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "syntax": {
+          "head_ref": "nominal_head"
+        },
+        "exports": {
+          "FINDING_TERM": "operand"
+        }
+      },
+      {
+        "id": "category_operand.the_finding_of_finding_term",
+        "symbol": "CategoryOperand",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "nominal_head", "type": "literal", "text": "finding"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "operand", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "syntax": {
+          "head_ref": "nominal_head"
+        },
+        "exports": {
+          "FINDING_TERM": "operand"
+        }
+      },
+      {
+        "id": "category_operand.term_with_functional_head",
+        "symbol": "CategoryOperand",
+        "children": [
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "operand", "type": "role_ref", "role": "FINDING_TERM"},
+          {"id": "nominal_head", "type": "literal", "text": "finding"}
+        ],
+        "syntax": {
+          "head_ref": "nominal_head"
+        },
+        "exports": {
+          "FINDING_TERM": "operand"
+        }
+      },
+      {
+        "id": "category_operand.reference_article_finding_term_visible",
+        "symbol": "CategoryOperand",
+        "children": [
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "operand", "type": "role_ref", "role": "FINDING_TERM"},
+          {"id": "visible", "type": "rule_ref", "ref": "Visible"}
+        ],
+        "syntax": {
+          "head_ref": "operand"
+        },
+        "exports": {
+          "FINDING_TERM": "operand"
+        }
+      },
+      {
+        "id": "assign_group.which_clinical_group_does_the_dataset_assign_to_category_operand",
+        "symbol": "AssignGroup",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "does", "type": "literal", "text": "does"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "assign", "type": "literal", "text": "assign"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "category_operand", "type": "rule_ref", "ref": "CategoryOperand"}
+        ]
+      },
+      {
+        "id": "classify.front_scope_group_does_the_dataset_assign_to_named",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "does", "type": "literal", "text": "does"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "assign", "type": "literal", "text": "assign"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.which_dataset_clinical_group_contains_named_visible_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "contains", "type": "literal", "text": "contains"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"},
+          {"id": "visible", "type": "rule_ref", "ref": "Visible"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.what_is_the_dataset_clinical_group_of_named_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.what_is_the_dataset_clinical_group_for_named_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.which_dataset_clinical_group_does_named_in_scope_belong_to",
+        "symbol": "Classify",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "finite_verb", "type": "literal", "text": "does"},
+          {"id": "subject", "type": "rule_ref", "ref": "Named"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "scope", "type": "role_ref", "role": "SCOPE"},
+          {"id": "belong", "type": "literal", "text": "belong"},
+          {"id": "to", "type": "literal", "text": "to"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        },
+        "exports": {
+          "SCOPE": "scope"
+        }
+      },
+      {
+        "id": "classify.dataset_group_membership",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "does"},
+          {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
+          {"id": "belong", "type": "literal", "text": "belong"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.group_does_category_operand_in_scope_belong_to",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "does"},
+          {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "belong", "type": "literal", "text": "belong"},
+          {"id": "to", "type": "literal", "text": "to"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.front_scope_group_does_category_operand_belong_to",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "does"},
+          {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
+          {"id": "belong", "type": "literal", "text": "belong"},
+          {"id": "to", "type": "literal", "text": "to"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.group_in_the_dataset_is_associated_with_category_operand_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "associated", "type": "literal", "text": "associated"},
+          {"id": "with", "type": "literal", "text": "with"},
+          {"id": "category_operand", "type": "rule_ref", "ref": "CategoryOperand"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.group_is_assigned_to_category_operand_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "category_operand", "type": "rule_ref", "ref": "CategoryOperand"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.group_is_category_operand_assigned_to_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.assign_group_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "assign_group", "type": "rule_ref", "ref": "AssignGroup"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.front_scope_assign_group",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "assign_group", "type": "rule_ref", "ref": "AssignGroup"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "user_assign.which_clinical_group_would_you_assign_to_category_operand",
+        "symbol": "UserAssign",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "would", "type": "literal", "text": "would"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "assign", "type": "literal", "text": "assign"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "category_operand", "type": "rule_ref", "ref": "CategoryOperand"}
+        ]
+      },
+      {
+        "id": "user_group_request.user_assign_in_scope",
+        "symbol": "UserGroupRequest",
+        "children": [
+          {"id": "user_assign", "type": "rule_ref", "ref": "UserAssign"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ]
+      },
+      {
+        "id": "user_group_request.front_scope_user_assign",
+        "symbol": "UserGroupRequest",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "user_assign", "type": "rule_ref", "ref": "UserAssign"}
+        ]
+      }
+    ],
+    "dependency_graph": {
+      "operation": "classify_named_finding",
+      "reader": "clinical_group_graph_v1",
+      "fallback": "bounded_dependency_roles_v1",
+      "lexicon": {
+        "wh": [
+          "what",
+          "which"
+        ],
+        "articles": [
+          "a",
+          "an",
+          "the"
+        ],
+        "scope_prepositions": [
+          "in",
+          "within",
+          "for"
+        ],
+        "passive_scope_prepositions": [
+          "in",
+          "within"
+        ],
+        "group_prepositions": [
+          "of",
+          "for"
+        ],
+        "active_predicates": [
+          "classify",
+          "categorize"
+        ],
+        "membership_predicates": [
+          "fall",
+          "belong"
+        ],
+        "passive_predicates": [
+          "classified",
+          "categorized",
+          "assigned"
+        ],
+        "membership_prepositions": [
+          "into",
+          "under"
+        ],
+        "classification_prepositions": [
+          "into",
+          "under",
+          "in"
+        ],
+        "visible_participles": [
+          "shown",
+          "seen",
+          "depicted",
+          "observed"
+        ]
+      }
+    }
   }
 }

@@ -411,5 +411,15 @@
     "permitted_operands": "The source-backed finding name is a required public operand. The neutral scope and a generic column description such as clinical group are public.",
     "forbidden": "Do not reveal, suggest, list, negate, or embed the private category or an accepted rendering in the question, candidate options, labels, captions or scope wording. A compound finding expression must be screened even if the class itself is a permitted operand.",
     "checks": "Screen the exact public projection before dispatch and the whole candidate after generation against the frozen group and its accepted renderings. Evaluate overlap in context. If an authorized alternate query surface avoids actual disclosure and still resolves uniquely, it can be used. Withhold a candidate with confirmed disclosure and send an unresolved possible disclosure to review."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v1",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": "FINDING_TERM",
+    "repair_missing_determiner": true
   }
 }

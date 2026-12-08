@@ -434,5 +434,15 @@
     "permitted_operands": "Name the licensed finding and both neutral option surfaces exactly once each in the frozen neutral order; either option can be the private answer. Earlier is the requested comparison.",
     "forbidden": "Marking a particular option as earlier/later, leaking the answer or its ordering by a hint, exposing the private evaluator or numeric source order in the generated wording, or suggesting one option as the answer. Numeric IDs that are the supplied opaque unit names may still appear.",
     "checks": "Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v1",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": "FINDING",
+    "repair_missing_determiner": true
   }
 }
