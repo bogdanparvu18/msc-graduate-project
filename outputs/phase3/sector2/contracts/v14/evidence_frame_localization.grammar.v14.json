@@ -504,13 +504,13 @@
         }
       },
       {
-        "id": "frame.which_display_set_is_evidence_participle_finding",
+        "id": "frame.which_display_set_is_frame_complement_finding",
         "symbol": "Frame",
         "children": [
           {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
           {"id": "is", "type": "literal", "text": "is"},
-          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
+          {"id": "frame_complement", "type": "rule_ref", "ref": "FrameComplement"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
         ],
         "syntax": {

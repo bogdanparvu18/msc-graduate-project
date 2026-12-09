@@ -614,20 +614,6 @@
         ]
       },
       {
-        "id": "order_predicate.occurs",
-        "symbol": "OrderPredicate",
-        "children": [
-          {"id": "occurs", "type": "literal", "text": "occurs"}
-        ]
-      },
-      {
-        "id": "order_predicate.appeared",
-        "symbol": "OrderPredicate",
-        "children": [
-          {"id": "appeared", "type": "literal", "text": "appeared"}
-        ]
-      },
-      {
         "id": "order_predicate.happens",
         "symbol": "OrderPredicate",
         "children": [
@@ -653,6 +639,13 @@
         "symbol": "OrderPredicate",
         "children": [
           {"id": "came", "type": "literal", "text": "came"}
+        ]
+      },
+      {
+        "id": "order_predicate.frame_occurrence",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "frame_occurrence", "type": "rule_ref", "ref": "FrameOccurrence"}
         ]
       },
       {
@@ -687,21 +680,7 @@
         ]
       },
       {
-        "id": "observation_participle.observed",
-        "symbol": "ObservationParticiple",
-        "children": [
-          {"id": "observed", "type": "literal", "text": "observed"}
-        ]
-      },
-      {
-        "id": "observation_participle.seen",
-        "symbol": "ObservationParticiple",
-        "children": [
-          {"id": "seen", "type": "literal", "text": "seen"}
-        ]
-      },
-      {
-        "id": "order.between_options_comma_which_unit_frame_modifier_finding_acquisition",
+        "id": "order.between_options_comma_which_unit_evidence_participle_finding_acquisition",
         "symbol": "Order",
         "children": [
           {"id": "between", "type": "literal", "text": "between"},
@@ -709,7 +688,7 @@
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "which", "type": "literal", "text": "which"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
         ],
@@ -718,7 +697,7 @@
         }
       },
       {
-        "id": "order.of_options_comma_which_unit_frame_modifier_finding_acquisition",
+        "id": "order.of_options_comma_which_unit_evidence_participle_finding_acquisition",
         "symbol": "Order",
         "children": [
           {"id": "of", "type": "literal", "text": "of"},
@@ -726,7 +705,7 @@
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "which", "type": "literal", "text": "which"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
         ],
@@ -735,7 +714,7 @@
         }
       },
       {
-        "id": "order.which_unit_frame_modifier_finding_acquisition_option_sep_or_options",
+        "id": "order.which_unit_evidence_participle_finding_acquisition_option_sep_or_options",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
@@ -745,7 +724,7 @@
             "ref": "Unit",
             "dependency_prefix_end": true
           },
-          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"},
           {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
@@ -826,7 +805,7 @@
         }
       },
       {
-        "id": "order.which_of_the_two_unit_plural_frame_modifier_finding_acquisition_option_sep_or_options",
+        "id": "order.which_of_the_two_unit_plural_evidence_participle_finding_acquisition_option_sep_or_options",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
@@ -843,7 +822,7 @@
               "reason": "comparison_unit_number_mismatch"
             }
           },
-          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"},
           {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
@@ -854,7 +833,7 @@
         }
       },
       {
-        "id": "order.which_of_the_two_unit_plural_frame_modifier_finding_comma_or_options_comma_acquisition",
+        "id": "order.which_of_the_two_unit_plural_evidence_participle_finding_comma_or_options_comma_acquisition",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
@@ -871,7 +850,7 @@
               "reason": "comparison_unit_number_mismatch"
             }
           },
-          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"},

@@ -1560,7 +1560,11 @@
       "lexicon": {
         "request_verbs": [
           "identify",
-          "name"
+          "name",
+          "indicate",
+          "specify",
+          "state",
+          "provide"
         ],
         "wh": [
           "what",
@@ -1580,7 +1584,8 @@
           "state",
           "specify",
           "describe",
-          "report"
+          "report",
+          "provide"
         ],
         "additional_attributes": [
           "location",
@@ -1630,11 +1635,13 @@
           "shown",
           "depicted",
           "seen",
-          "observed"
+          "observed",
+          "displayed"
         ],
         "scope_prepositions": [
           "in",
-          "within"
+          "within",
+          "for"
         ]
       }
     }

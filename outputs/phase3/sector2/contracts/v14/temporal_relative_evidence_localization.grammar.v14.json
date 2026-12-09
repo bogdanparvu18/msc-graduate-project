@@ -679,19 +679,62 @@
         ]
       },
       {
-        "id": "relative_modifier.frame_modifier",
-        "symbol": "RelativeModifier",
+        "id": "observation_unit.in_which_unit",
+        "symbol": "ObservationUnit",
         "children": [
-          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"}
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"}
         ]
       },
       {
-        "id": "relative_modifier.with_evidence_of",
-        "symbol": "RelativeModifier",
+        "id": "scoped_observation_unit.front_scope_observation_unit",
+        "symbol": "ScopedObservationUnit",
         "children": [
-          {"id": "with", "type": "literal", "text": "with"},
-          {"id": "evidence", "type": "literal", "text": "evidence"},
-          {"id": "of", "type": "literal", "text": "of"}
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "observation_unit", "type": "rule_ref", "ref": "ObservationUnit"}
+        ]
+      },
+      {
+        "id": "scoped_observation_unit.observation_unit_in_scope",
+        "symbol": "ScopedObservationUnit",
+        "children": [
+          {"id": "observation_unit", "type": "rule_ref", "ref": "ObservationUnit"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ]
+      },
+      {
+        "id": "directional_unit.observation_unit_direction_reference",
+        "symbol": "DirectionalUnit",
+        "children": [
+          {"id": "observation_unit", "type": "rule_ref", "ref": "ObservationUnit"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "scoped_directional_unit.scoped_observation_unit_direction_reference",
+        "symbol": "ScopedDirectionalUnit",
+        "children": [
+          {"id": "scoped_observation_unit", "type": "rule_ref", "ref": "ScopedObservationUnit"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "scoped_directional_unit.directional_unit_in_scope",
+        "symbol": "ScopedDirectionalUnit",
+        "children": [
+          {"id": "directional_unit", "type": "rule_ref", "ref": "DirectionalUnit"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
         ]
       },
       {
@@ -709,6 +752,20 @@
         ]
       },
       {
+        "id": "relative_time.frame_acquisition",
+        "symbol": "RelativeTime",
+        "children": [
+          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"}
+        ]
+      },
+      {
+        "id": "relative_time.frame_occurrence",
+        "symbol": "RelativeTime",
+        "children": [
+          {"id": "frame_occurrence", "type": "rule_ref", "ref": "FrameOccurrence"}
+        ]
+      },
+      {
         "id": "relative_request.ask_single_unit",
         "symbol": "RelativeRequest",
         "children": [
@@ -718,12 +775,12 @@
         ]
       },
       {
-        "id": "relative.front_scope_relative_request_relative_modifier_finding_direction_reference",
+        "id": "relative.front_scope_relative_request_evidence_participle_finding_direction_reference",
         "symbol": "Relative",
         "children": [
           {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "relative_request", "type": "rule_ref", "ref": "RelativeRequest"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
@@ -737,12 +794,12 @@
         }
       },
       {
-        "id": "relative.relative_request_in_scope_relative_modifier_finding_direction_reference",
+        "id": "relative.relative_request_in_scope_evidence_participle_finding_direction_reference",
         "symbol": "Relative",
         "children": [
           {"id": "relative_request", "type": "rule_ref", "ref": "RelativeRequest"},
           {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
@@ -756,11 +813,11 @@
         }
       },
       {
-        "id": "relative.relative_request_relative_modifier_finding_direction_reference_in_scope",
+        "id": "relative.relative_request_evidence_participle_finding_direction_reference_in_scope",
         "symbol": "Relative",
         "children": [
           {"id": "relative_request", "type": "rule_ref", "ref": "RelativeRequest"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
@@ -775,10 +832,10 @@
         }
       },
       {
-        "id": "relative_acquisition.frame_acquisition_direction_reference_and_relative_evidence_finding",
+        "id": "relative_acquisition.relative_time_direction_reference_and_relative_evidence_finding",
         "symbol": "RelativeAcquisition",
         "children": [
-          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "relative_time", "type": "rule_ref", "ref": "RelativeTime"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
           {"id": "and", "type": "literal", "text": "and"},
@@ -846,13 +903,13 @@
         }
       },
       {
-        "id": "relative.relative_unit_relative_modifier_finding_frame_acquisition_direction_reference_in_scope",
+        "id": "relative.relative_unit_evidence_participle_finding_relative_time_direction_reference_in_scope",
         "symbol": "Relative",
         "children": [
           {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
-          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "relative_time", "type": "rule_ref", "ref": "RelativeTime"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
           {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
@@ -1006,15 +1063,15 @@
         }
       },
       {
-        "id": "relative.front_scope_which_unit_relative_modifier_finding_frame_acquisition_direction_reference",
+        "id": "relative.front_scope_which_unit_evidence_participle_finding_relative_time_direction_reference",
         "symbol": "Relative",
         "children": [
           {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
-          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "relative_time", "type": "rule_ref", "ref": "RelativeTime"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
         ],
@@ -1027,14 +1084,14 @@
         }
       },
       {
-        "id": "relative.relative_unit_in_scope_relative_modifier_finding_frame_acquisition_direction_reference",
+        "id": "relative.relative_unit_in_scope_evidence_participle_finding_relative_time_direction_reference",
         "symbol": "Relative",
         "children": [
           {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
           {"id": "scope", "type": "rule_ref", "ref": "InScope"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
-          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "relative_time", "type": "rule_ref", "ref": "RelativeTime"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
         ],
@@ -1047,16 +1104,177 @@
         }
       },
       {
-        "id": "relative_anchor_first.front_scope_reference_frame_acquisition_direction_which_unit_relative_modifier_finding",
+        "id": "relative.relative_unit_relative_time_direction_reference_in_scope_and_relative_evidence_finding",
+        "symbol": "Relative",
+        "children": [
+          {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
+          {"id": "relative_time", "type": "rule_ref", "ref": "RelativeTime"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "and", "type": "literal", "text": "and"},
+          {"id": "relative_evidence", "type": "rule_ref", "ref": "RelativeEvidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.scoped_observation_unit_is_finding_observation_participle_direction_reference",
+        "symbol": "Relative",
+        "children": [
+          {"id": "scoped_observation_unit", "type": "rule_ref", "ref": "ScopedObservationUnit"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "is",
+          "subject_ref": "finding"
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.scoped_observation_unit_was_finding_observation_participle_direction_reference",
+        "symbol": "Relative",
+        "children": [
+          {"id": "scoped_observation_unit", "type": "rule_ref", "ref": "ScopedObservationUnit"},
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "was",
+          "subject_ref": "finding"
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.observation_unit_is_finding_observation_participle_direction_reference_in_scope",
+        "symbol": "Relative",
+        "children": [
+          {"id": "observation_unit", "type": "rule_ref", "ref": "ObservationUnit"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "is",
+          "subject_ref": "finding"
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.observation_unit_was_finding_observation_participle_direction_reference_in_scope",
+        "symbol": "Relative",
+        "children": [
+          {"id": "observation_unit", "type": "rule_ref", "ref": "ObservationUnit"},
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "was",
+          "subject_ref": "finding"
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.scoped_directional_unit_is_finding_observation_participle",
+        "symbol": "Relative",
+        "children": [
+          {"id": "scoped_directional_unit", "type": "rule_ref", "ref": "ScopedDirectionalUnit"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "is",
+          "subject_ref": "finding"
+        }
+      },
+      {
+        "id": "relative.scoped_directional_unit_was_finding_observation_participle",
+        "symbol": "Relative",
+        "children": [
+          {"id": "scoped_directional_unit", "type": "rule_ref", "ref": "ScopedDirectionalUnit"},
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "was",
+          "subject_ref": "finding"
+        }
+      },
+      {
+        "id": "relative.directional_unit_is_finding_observation_participle_in_scope",
+        "symbol": "Relative",
+        "children": [
+          {"id": "directional_unit", "type": "rule_ref", "ref": "DirectionalUnit"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "is",
+          "subject_ref": "finding"
+        }
+      },
+      {
+        "id": "relative.directional_unit_was_finding_observation_participle_in_scope",
+        "symbol": "Relative",
+        "children": [
+          {"id": "directional_unit", "type": "rule_ref", "ref": "DirectionalUnit"},
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "was",
+          "subject_ref": "finding"
+        }
+      },
+      {
+        "id": "relative_anchor_first.front_scope_reference_relative_time_direction_which_unit_evidence_participle_finding",
         "symbol": "RelativeAnchorFirst",
         "children": [
           {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
-          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "relative_time", "type": "rule_ref", "ref": "RelativeTime"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "which", "type": "literal", "text": "which"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "relative_modifier", "type": "rule_ref", "ref": "RelativeModifier"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
         ],
         "syntax": {
@@ -1082,22 +1300,35 @@
           "depict",
           "contain",
           "exhibit",
-          "present"
+          "present",
+          "observe",
+          "see"
         ],
         "acquisition_lemmas": [
           "record",
           "acquire",
           "capture",
-          "take"
+          "take",
+          "occur",
+          "appear"
         ],
         "scope_prepositions": [
           "in",
-          "within"
+          "within",
+          "for"
         ],
         "articles": [
           "a",
           "an",
           "the"
+        ],
+        "passive_visual_lemmas": [
+          "observe",
+          "see"
+        ],
+        "direction_tokens": [
+          "before",
+          "after"
         ]
       }
     }

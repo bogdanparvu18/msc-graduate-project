@@ -464,25 +464,6 @@
     },
     "productions": [
       {
-        "id": "category_front_scope.front_scope",
-        "symbol": "CategoryFrontScope",
-        "children": [
-          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"}
-        ]
-      },
-      {
-        "id": "category_front_scope.for_scope_comma",
-        "symbol": "CategoryFrontScope",
-        "children": [
-          {"id": "for", "type": "literal", "text": "for"},
-          {"id": "scope", "type": "role_ref", "role": "SCOPE"},
-          {"id": "comma", "type": "literal", "text": ","}
-        ],
-        "exports": {
-          "SCOPE": "scope"
-        }
-      },
-      {
         "id": "named.article_finding_term",
         "symbol": "Named",
         "children": [
@@ -856,7 +837,7 @@
         "id": "classify.front_scope_group_does_the_dataset_assign_to_indefinite_named",
         "symbol": "Classify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
           {"id": "does", "type": "literal", "text": "does"},
           {"id": "the", "type": "literal", "text": "the"},
@@ -972,7 +953,7 @@
         "id": "classify.front_scope_group_does_category_operand_membership",
         "symbol": "Classify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
           {"id": "finite_verb", "type": "literal", "text": "does"},
           {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
@@ -1020,7 +1001,7 @@
         "id": "classify.front_scope_group_is_assigned_to_category_operand",
         "symbol": "Classify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
           {"id": "is", "type": "literal", "text": "is"},
           {"id": "assigned", "type": "literal", "text": "assigned"},
@@ -1050,7 +1031,7 @@
         "id": "classify.front_scope_group_is_category_operand_category_placement",
         "symbol": "Classify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
           {"id": "finite_verb", "type": "literal", "text": "is"},
           {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
@@ -1076,7 +1057,7 @@
         "id": "classify.front_scope_assign_group",
         "symbol": "Classify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "assign_group", "type": "rule_ref", "ref": "AssignGroup"}
         ],
         "syntax": {
@@ -1117,7 +1098,7 @@
         "id": "classify.front_scope_fall_group_does_category_operand_fall",
         "symbol": "Classify",
         "children": [
-          {"id": "front_scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "fall_group", "type": "rule_ref", "ref": "FallGroup"},
           {"id": "finite_verb", "type": "literal", "text": "does"},
           {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
@@ -1162,7 +1143,7 @@
         "id": "classify.front_scope_belong_group_does_category_operand_belong",
         "symbol": "Classify",
         "children": [
-          {"id": "front_scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "belong_group", "type": "rule_ref", "ref": "BelongGroup"},
           {"id": "finite_verb", "type": "literal", "text": "does"},
           {"id": "subject", "type": "rule_ref", "ref": "CategoryOperand"},
@@ -1210,7 +1191,7 @@
         "id": "user_group_request.front_scope_user_assign",
         "symbol": "UserGroupRequest",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "CategoryFrontScope"},
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "user_assign", "type": "rule_ref", "ref": "UserAssign"}
         ]
       }
@@ -1236,7 +1217,8 @@
         ],
         "passive_scope_prepositions": [
           "in",
-          "within"
+          "within",
+          "for"
         ],
         "group_prepositions": [
           "of",

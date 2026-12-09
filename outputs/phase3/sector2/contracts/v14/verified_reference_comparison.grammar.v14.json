@@ -862,10 +862,7 @@
           "shows",
           "depicts",
           "contains",
-          "exhibits",
-          "represents",
-          "meets",
-          "matches"
+          "exhibits"
         ],
         "units": [
           "panel",
@@ -877,6 +874,13 @@
           "in",
           "within",
           "from"
+        ],
+        "criterion_verbs": [
+          "represent",
+          "meet",
+          "match",
+          "serve",
+          "correspond"
         ]
       }
     }
