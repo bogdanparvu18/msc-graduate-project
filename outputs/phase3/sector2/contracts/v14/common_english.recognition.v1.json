@@ -157,6 +157,27 @@
       ]
     },
     {
+      "id": "see_v.see",
+      "symbol": "SeeV",
+      "children": [
+        {"id": "see", "type": "literal", "text": "see"}
+      ]
+    },
+    {
+      "id": "see_v.spot",
+      "symbol": "SeeV",
+      "children": [
+        {"id": "spot", "type": "literal", "text": "spot"}
+      ]
+    },
+    {
+      "id": "see_v.observe",
+      "symbol": "SeeV",
+      "children": [
+        {"id": "observe", "type": "literal", "text": "observe"}
+      ]
+    },
+    {
       "id": "ask_which.tell_me_which",
       "symbol": "AskWhich",
       "children": [
@@ -640,7 +661,7 @@
     "other_kind_roots": [
       "Identify",
       "IdentifyImperative",
-      "IdentifyWh"
+      "IdentifyWhCore"
     ],
     "other_kind_labels": [
       "finding",
