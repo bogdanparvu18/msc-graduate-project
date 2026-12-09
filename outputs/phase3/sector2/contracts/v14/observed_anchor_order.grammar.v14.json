@@ -536,9 +536,22 @@
     "diagnostic_rules": {},
     "productions": [
       {
+        "id": "optional_either.empty",
+        "symbol": "OptionalEither",
+        "children": []
+      },
+      {
+        "id": "optional_either.either",
+        "symbol": "OptionalEither",
+        "children": [
+          {"id": "either", "type": "literal", "text": "either"}
+        ]
+      },
+      {
         "id": "or_options.option_a_or_option_b",
         "symbol": "OrOptions",
         "children": [
+          {"id": "optional_either", "type": "rule_ref", "ref": "OptionalEither"},
           {"id": "option_a", "type": "role_ref", "role": "OPTION_A"},
           {"id": "or", "type": "literal", "text": "or"},
           {"id": "option_b", "type": "role_ref", "role": "OPTION_B"}
@@ -552,6 +565,7 @@
         "id": "or_options.option_a_comma_or_option_b",
         "symbol": "OrOptions",
         "children": [
+          {"id": "optional_either", "type": "rule_ref", "ref": "OptionalEither"},
           {"id": "option_a", "type": "role_ref", "role": "OPTION_A"},
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "or", "type": "literal", "text": "or"},
@@ -577,26 +591,83 @@
         ]
       },
       {
-        "id": "acquisition.frame_acquisition_earlier",
+        "id": "order_predicate.frame_acquisition",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"}
+        ]
+      },
+      {
+        "id": "order_predicate.was_obtained",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "obtained", "type": "literal", "text": "obtained"}
+        ]
+      },
+      {
+        "id": "order_predicate.was_shot",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "was", "type": "literal", "text": "was"},
+          {"id": "shot", "type": "literal", "text": "shot"}
+        ]
+      },
+      {
+        "id": "order_predicate.occurs",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "occurs", "type": "literal", "text": "occurs"}
+        ]
+      },
+      {
+        "id": "order_predicate.appeared",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "appeared", "type": "literal", "text": "appeared"}
+        ]
+      },
+      {
+        "id": "order_predicate.happens",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "happens", "type": "literal", "text": "happens"}
+        ]
+      },
+      {
+        "id": "order_predicate.happened",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "happened", "type": "literal", "text": "happened"}
+        ]
+      },
+      {
+        "id": "order_predicate.comes",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "comes", "type": "literal", "text": "comes"}
+        ]
+      },
+      {
+        "id": "order_predicate.came",
+        "symbol": "OrderPredicate",
+        "children": [
+          {"id": "came", "type": "literal", "text": "came"}
+        ]
+      },
+      {
+        "id": "acquisition.order_predicate_earlier",
         "symbol": "Acquisition",
         "children": [
-          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "order_predicate", "type": "rule_ref", "ref": "OrderPredicate"},
           {"id": "earlier", "type": "literal", "text": "earlier"}
         ]
       },
       {
-        "id": "acquisition.occurs_earlier",
+        "id": "acquisition.order_predicate_earlier_in_the_video",
         "symbol": "Acquisition",
         "children": [
-          {"id": "occurs", "type": "literal", "text": "occurs"},
-          {"id": "earlier", "type": "literal", "text": "earlier"}
-        ]
-      },
-      {
-        "id": "acquisition.occurs_earlier_in_the_video",
-        "symbol": "Acquisition",
-        "children": [
-          {"id": "occurs", "type": "literal", "text": "occurs"},
+          {"id": "order_predicate", "type": "rule_ref", "ref": "OrderPredicate"},
           {"id": "earlier", "type": "literal", "text": "earlier"},
           {"id": "in", "type": "literal", "text": "in"},
           {"id": "the", "type": "literal", "text": "the"},
@@ -604,33 +675,14 @@
         ]
       },
       {
-        "id": "acquisition.occurs_earlier_in_the_same_video",
+        "id": "acquisition.order_predicate_earlier_in_the_same_video",
         "symbol": "Acquisition",
         "children": [
-          {"id": "occurs", "type": "literal", "text": "occurs"},
+          {"id": "order_predicate", "type": "rule_ref", "ref": "OrderPredicate"},
           {"id": "earlier", "type": "literal", "text": "earlier"},
           {"id": "in", "type": "literal", "text": "in"},
           {"id": "the", "type": "literal", "text": "the"},
           {"id": "same", "type": "literal", "text": "same"},
-          {"id": "video", "type": "literal", "text": "video"}
-        ]
-      },
-      {
-        "id": "acquisition.appeared_earlier",
-        "symbol": "Acquisition",
-        "children": [
-          {"id": "appeared", "type": "literal", "text": "appeared"},
-          {"id": "earlier", "type": "literal", "text": "earlier"}
-        ]
-      },
-      {
-        "id": "acquisition.appeared_earlier_in_the_video",
-        "symbol": "Acquisition",
-        "children": [
-          {"id": "appeared", "type": "literal", "text": "appeared"},
-          {"id": "earlier", "type": "literal", "text": "earlier"},
-          {"id": "in", "type": "literal", "text": "in"},
-          {"id": "the", "type": "literal", "text": "the"},
           {"id": "video", "type": "literal", "text": "video"}
         ]
       },
@@ -969,13 +1021,17 @@
         ],
         "order_lemmas": [
           "occur",
-          "appear"
+          "appear",
+          "happen",
+          "come"
         ],
         "acquisition_lemmas": [
           "record",
           "acquire",
           "capture",
-          "take"
+          "take",
+          "obtain",
+          "shoot"
         ],
         "video_scopes": [
           "in the same video",
