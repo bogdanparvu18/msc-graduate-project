@@ -698,6 +698,114 @@
         {"id": "displayed", "type": "literal", "text": "displayed"},
         {"id": "views", "type": "literal", "text": "views"}
       ]
+    },
+    {
+      "id": "evidence_participle.showing",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "showing", "type": "literal", "text": "showing"}
+      ]
+    },
+    {
+      "id": "evidence_participle.depicting",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "depicting", "type": "literal", "text": "depicting"}
+      ]
+    },
+    {
+      "id": "evidence_participle.with_visual_evidence_of",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "with", "type": "literal", "text": "with"},
+        {"id": "visual", "type": "literal", "text": "visual"},
+        {"id": "evidence", "type": "literal", "text": "evidence"},
+        {"id": "of", "type": "literal", "text": "of"}
+      ]
+    },
+    {
+      "id": "evidence_participle.containing_visual_evidence_of",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "containing", "type": "literal", "text": "containing"},
+        {"id": "visual", "type": "literal", "text": "visual"},
+        {"id": "evidence", "type": "literal", "text": "evidence"},
+        {"id": "of", "type": "literal", "text": "of"}
+      ]
+    },
+    {
+      "id": "frame_modifier.evidence_participle",
+      "symbol": "FrameModifier",
+      "children": [
+        {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"}
+      ]
+    },
+    {
+      "id": "frame_modifier.with",
+      "symbol": "FrameModifier",
+      "children": [
+        {"id": "with", "type": "literal", "text": "with"}
+      ]
+    },
+    {
+      "id": "frame_modifier.containing",
+      "symbol": "FrameModifier",
+      "children": [
+        {"id": "containing", "type": "literal", "text": "containing"}
+      ]
+    },
+    {
+      "id": "frame_modifier.displaying",
+      "symbol": "FrameModifier",
+      "children": [
+        {"id": "displaying", "type": "literal", "text": "displaying"}
+      ]
+    },
+    {
+      "id": "frame_modifier.exhibiting",
+      "symbol": "FrameModifier",
+      "children": [
+        {"id": "exhibiting", "type": "literal", "text": "exhibiting"}
+      ]
+    },
+    {
+      "id": "frame_modifier.presenting",
+      "symbol": "FrameModifier",
+      "children": [
+        {"id": "presenting", "type": "literal", "text": "presenting"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_recorded",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "recorded", "type": "literal", "text": "recorded"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_acquired",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "acquired", "type": "literal", "text": "acquired"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_captured",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "captured", "type": "literal", "text": "captured"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_taken",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "taken", "type": "literal", "text": "taken"}
+      ]
     }
   ],
   "diagnostics": {

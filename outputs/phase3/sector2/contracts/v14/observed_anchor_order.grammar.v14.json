@@ -577,29 +577,10 @@
         ]
       },
       {
-        "id": "acquisition.was_recorded_earlier",
+        "id": "acquisition.frame_acquisition_earlier",
         "symbol": "Acquisition",
         "children": [
-          {"id": "was", "type": "literal", "text": "was"},
-          {"id": "recorded", "type": "literal", "text": "recorded"},
-          {"id": "earlier", "type": "literal", "text": "earlier"}
-        ]
-      },
-      {
-        "id": "acquisition.was_acquired_earlier",
-        "symbol": "Acquisition",
-        "children": [
-          {"id": "was", "type": "literal", "text": "was"},
-          {"id": "acquired", "type": "literal", "text": "acquired"},
-          {"id": "earlier", "type": "literal", "text": "earlier"}
-        ]
-      },
-      {
-        "id": "acquisition.was_captured_earlier",
-        "symbol": "Acquisition",
-        "children": [
-          {"id": "was", "type": "literal", "text": "was"},
-          {"id": "captured", "type": "literal", "text": "captured"},
+          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
           {"id": "earlier", "type": "literal", "text": "earlier"}
         ]
       },
@@ -654,7 +635,21 @@
         ]
       },
       {
-        "id": "order.between_options_comma_which_unit_showing_finding_acquisition",
+        "id": "observation_participle.observed",
+        "symbol": "ObservationParticiple",
+        "children": [
+          {"id": "observed", "type": "literal", "text": "observed"}
+        ]
+      },
+      {
+        "id": "observation_participle.seen",
+        "symbol": "ObservationParticiple",
+        "children": [
+          {"id": "seen", "type": "literal", "text": "seen"}
+        ]
+      },
+      {
+        "id": "order.between_options_comma_which_unit_frame_modifier_finding_acquisition",
         "symbol": "Order",
         "children": [
           {"id": "between", "type": "literal", "text": "between"},
@@ -662,7 +657,7 @@
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "which", "type": "literal", "text": "which"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
         ],
@@ -671,7 +666,7 @@
         }
       },
       {
-        "id": "order.of_options_comma_which_unit_showing_finding_acquisition",
+        "id": "order.of_options_comma_which_unit_frame_modifier_finding_acquisition",
         "symbol": "Order",
         "children": [
           {"id": "of", "type": "literal", "text": "of"},
@@ -679,7 +674,7 @@
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "which", "type": "literal", "text": "which"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"}
         ],
@@ -688,7 +683,7 @@
         }
       },
       {
-        "id": "order.which_unit_showing_finding_acquisition_option_sep_or_options",
+        "id": "order.which_unit_frame_modifier_finding_acquisition_option_sep_or_options",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
@@ -698,7 +693,7 @@
             "ref": "Unit",
             "dependency_prefix_end": true
           },
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"},
           {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
@@ -779,7 +774,7 @@
         }
       },
       {
-        "id": "order.which_of_the_two_unit_plural_showing_finding_acquisition_option_sep_or_options",
+        "id": "order.which_of_the_two_unit_plural_frame_modifier_finding_acquisition_option_sep_or_options",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
@@ -796,7 +791,7 @@
               "reason": "comparison_unit_number_mismatch"
             }
           },
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "acquisition", "type": "rule_ref", "ref": "Acquisition"},
           {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
@@ -807,7 +802,7 @@
         }
       },
       {
-        "id": "order.which_of_the_two_unit_plural_showing_finding_comma_or_options_comma_acquisition",
+        "id": "order.which_of_the_two_unit_plural_frame_modifier_finding_comma_or_options_comma_acquisition",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
@@ -824,7 +819,7 @@
               "reason": "comparison_unit_number_mismatch"
             }
           },
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"},
@@ -901,7 +896,7 @@
         }
       },
       {
-        "id": "order.in_which_unit_is_finding_observed_earlier_in_the_video_option_sep_or_options",
+        "id": "order.in_which_unit_is_finding_observation_participle_earlier_in_the_video_option_sep_or_options",
         "symbol": "Order",
         "children": [
           {"id": "in", "type": "literal", "text": "in"},
@@ -909,7 +904,29 @@
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "finite_verb", "type": "literal", "text": "is"},
           {"id": "subject", "type": "rule_ref", "ref": "Finding"},
-          {"id": "observed", "type": "literal", "text": "observed"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "in8", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "video", "type": "literal", "text": "video"},
+          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
+          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "order.in_which_unit_was_finding_observation_participle_earlier_in_the_video_option_sep_or_options",
+        "symbol": "Order",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "finite_verb", "type": "literal", "text": "was"},
+          {"id": "subject", "type": "rule_ref", "ref": "Finding"},
+          {"id": "observation_participle", "type": "rule_ref", "ref": "ObservationParticiple"},
           {"id": "earlier", "type": "literal", "text": "earlier"},
           {"id": "in8", "type": "literal", "text": "in"},
           {"id": "the", "type": "literal", "text": "the"},
@@ -943,7 +960,12 @@
         "visual_lemmas": [
           "show",
           "display",
-          "depict"
+          "depict",
+          "observe",
+          "see",
+          "contain",
+          "present",
+          "exhibit"
         ],
         "order_lemmas": [
           "occur",
@@ -952,7 +974,8 @@
         "acquisition_lemmas": [
           "record",
           "acquire",
-          "capture"
+          "capture",
+          "take"
         ],
         "video_scopes": [
           "in the same video",
@@ -962,6 +985,10 @@
           "a",
           "an",
           "the"
+        ],
+        "passive_visual_lemmas": [
+          "observe",
+          "see"
         ]
       }
     }

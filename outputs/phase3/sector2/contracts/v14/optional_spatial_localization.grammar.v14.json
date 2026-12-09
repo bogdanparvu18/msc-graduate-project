@@ -646,6 +646,43 @@
         ]
       },
       {
+        "id": "box_lead.give_me",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "give", "type": "literal", "text": "give"},
+          {"id": "me", "type": "literal", "text": "me"}
+        ]
+      },
+      {
+        "id": "box_lead.please_give_me",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "give", "type": "literal", "text": "give"},
+          {"id": "me", "type": "literal", "text": "me"}
+        ]
+      },
+      {
+        "id": "box_lead.can_you_give_me",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "give", "type": "literal", "text": "give"},
+          {"id": "me", "type": "literal", "text": "me"}
+        ]
+      },
+      {
+        "id": "box_lead.could_you_give_me",
+        "symbol": "BoxLead",
+        "children": [
+          {"id": "could", "type": "literal", "text": "could"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "give", "type": "literal", "text": "give"},
+          {"id": "me", "type": "literal", "text": "me"}
+        ]
+      },
+      {
         "id": "box_noun.a_bounding_box",
         "symbol": "BoxNoun",
         "children": [
@@ -683,148 +720,52 @@
         ]
       },
       {
-        "id": "box_target.box_noun_around_one_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_enclosure.enclosing",
+        "symbol": "BoxEnclosure",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "around", "type": "literal", "text": "around"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
+          {"id": "enclosing", "type": "literal", "text": "enclosing"}
+        ]
       },
       {
-        "id": "box_target.box_noun_around_any_one_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_relation.around",
+        "symbol": "BoxRelation",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "around", "type": "literal", "text": "around"},
-          {"id": "any", "type": "literal", "text": "any"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
+          {"id": "around", "type": "literal", "text": "around"}
+        ]
       },
       {
-        "id": "box_target.box_noun_around_a_single_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_relation.for",
+        "symbol": "BoxRelation",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "around", "type": "literal", "text": "around"},
-          {"id": "a", "type": "literal", "text": "a"},
-          {"id": "single", "type": "literal", "text": "single"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
+          {"id": "for", "type": "literal", "text": "for"}
+        ]
       },
       {
-        "id": "box_target.box_noun_around_one_instance_of_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_relation.enclosure",
+        "symbol": "BoxRelation",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "around", "type": "literal", "text": "around"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "instance", "type": "literal", "text": "instance"},
-          {"id": "of", "type": "literal", "text": "of"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
+          {"id": "box_enclosure", "type": "rule_ref", "ref": "BoxEnclosure"}
+        ]
       },
       {
-        "id": "box_target.box_noun_around_any_one_instance_of_finding_term",
+        "id": "box_target.box_noun_relation_locate_target",
         "symbol": "BoxTarget",
         "children": [
           {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "around", "type": "literal", "text": "around"},
-          {"id": "any", "type": "literal", "text": "any"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "instance", "type": "literal", "text": "instance"},
-          {"id": "of", "type": "literal", "text": "of"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"}
+        ]
       },
       {
-        "id": "box_target.box_noun_for_one_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_query.what_is_the_bounding_box",
+        "symbol": "BoxQuery",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "for", "type": "literal", "text": "for"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
-      },
-      {
-        "id": "box_target.box_noun_for_any_one_finding_term",
-        "symbol": "BoxTarget",
-        "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "for", "type": "literal", "text": "for"},
-          {"id": "any", "type": "literal", "text": "any"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
-      },
-      {
-        "id": "box_target.box_noun_for_a_single_finding_term",
-        "symbol": "BoxTarget",
-        "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "for", "type": "literal", "text": "for"},
-          {"id": "a", "type": "literal", "text": "a"},
-          {"id": "single", "type": "literal", "text": "single"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
-      },
-      {
-        "id": "box_target.box_noun_for_one_instance_of_finding_term",
-        "symbol": "BoxTarget",
-        "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "for", "type": "literal", "text": "for"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "instance", "type": "literal", "text": "instance"},
-          {"id": "of", "type": "literal", "text": "of"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
-      },
-      {
-        "id": "box_target.box_noun_for_any_one_instance_of_finding_term",
-        "symbol": "BoxTarget",
-        "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
-          {"id": "for", "type": "literal", "text": "for"},
-          {"id": "any", "type": "literal", "text": "any"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "instance", "type": "literal", "text": "instance"},
-          {"id": "of", "type": "literal", "text": "of"},
-          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
-        ],
-        "exports": {
-          "FINDING_TERM": "finding_term"
-        }
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
       },
       {
         "id": "box_target.box_noun_of_one_finding_term",
@@ -972,6 +913,96 @@
         ],
         "exports": {
           "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box.front_scope_query_target_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_query", "type": "rule_ref", "ref": "BoxQuery"},
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.query_target_scope_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_query", "type": "rule_ref", "ref": "BoxQuery"},
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.query_target_format_scope",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_query", "type": "rule_ref", "ref": "BoxQuery"},
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.query_scope_target_format",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_query", "type": "rule_ref", "ref": "BoxQuery"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.query_format_target_scope",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_query", "type": "rule_ref", "ref": "BoxQuery"},
+          {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "BOX_FORMAT": "box_format"
         }
       },
       {
@@ -1273,8 +1304,20 @@
     ],
     "dependency_graph": {
       "operation": "localize",
-      "reader": null,
-      "lexicon": {}
+      "reader": "spatial_box_graph_v1",
+      "lexicon": {
+        "box_heads": [
+          "box"
+        ],
+        "enclosure_lemmas": [
+          "enclose",
+          "surround"
+        ],
+        "relative_pronouns": [
+          "that",
+          "which"
+        ]
+      }
     }
   }
 }

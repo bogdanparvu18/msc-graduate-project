@@ -633,11 +633,14 @@
           "displays",
           "shows",
           "depicts",
-          "contains"
+          "contains",
+          "exhibits"
         ],
         "units": [
           "panel",
-          "frame"
+          "frame",
+          "image",
+          "view"
         ],
         "scope_prepositions": [
           "in",

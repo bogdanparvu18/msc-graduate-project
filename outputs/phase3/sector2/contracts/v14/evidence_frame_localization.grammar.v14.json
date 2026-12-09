@@ -453,40 +453,6 @@
     "diagnostic_rules": {},
     "productions": [
       {
-        "id": "evidence_participle.showing",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "showing", "type": "literal", "text": "showing"}
-        ]
-      },
-      {
-        "id": "evidence_participle.depicting",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "depicting", "type": "literal", "text": "depicting"}
-        ]
-      },
-      {
-        "id": "evidence_participle.with_visual_evidence_of",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "with", "type": "literal", "text": "with"},
-          {"id": "visual", "type": "literal", "text": "visual"},
-          {"id": "evidence", "type": "literal", "text": "evidence"},
-          {"id": "of", "type": "literal", "text": "of"}
-        ]
-      },
-      {
-        "id": "evidence_participle.containing_visual_evidence_of",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "containing", "type": "literal", "text": "containing"},
-          {"id": "visual", "type": "literal", "text": "visual"},
-          {"id": "evidence", "type": "literal", "text": "evidence"},
-          {"id": "of", "type": "literal", "text": "of"}
-        ]
-      },
-      {
         "id": "frame.which_one_of_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
@@ -779,32 +745,12 @@
         }
       },
       {
-        "id": "frame_perception.can_you_see_finding",
+        "id": "frame_perception.can_you_see_v_finding",
         "symbol": "FramePerception",
         "children": [
           {"id": "can", "type": "literal", "text": "can"},
           {"id": "you", "type": "literal", "text": "you"},
-          {"id": "see", "type": "literal", "text": "see"},
-          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
-        ]
-      },
-      {
-        "id": "frame_perception.can_you_spot_finding",
-        "symbol": "FramePerception",
-        "children": [
-          {"id": "can", "type": "literal", "text": "can"},
-          {"id": "you", "type": "literal", "text": "you"},
-          {"id": "spot", "type": "literal", "text": "spot"},
-          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
-        ]
-      },
-      {
-        "id": "frame_perception.can_you_observe_finding",
-        "symbol": "FramePerception",
-        "children": [
-          {"id": "can", "type": "literal", "text": "can"},
-          {"id": "you", "type": "literal", "text": "you"},
-          {"id": "observe", "type": "literal", "text": "observe"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
         ]
       },

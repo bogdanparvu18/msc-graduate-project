@@ -1230,6 +1230,20 @@
         }
       },
       {
+        "id": "identify_wh_core.which_kind_can_you_see_v",
+        "symbol": "IdentifyWhCore",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
         "id": "identify_wh_core.which_kind_do_you_see_v",
         "symbol": "IdentifyWhCore",
         "children": [
@@ -1366,6 +1380,20 @@
           {"id": "you", "type": "literal", "text": "you"},
           {"id": "can", "type": "literal", "text": "can"},
           {"id": "identify", "type": "literal", "text": "identify"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "embedded_identify_wh.embedded_lead_kind_you_can_see_v",
+        "symbol": "EmbeddedIdentifyWh",
+        "children": [
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
         ],
         "exports": {
           "KIND": "kind"

@@ -745,11 +745,49 @@
         }
       },
       {
+        "id": "relative.front_scope_relative_unit_evidence_finding_direction_reference",
+        "symbol": "Relative",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
         "id": "relative.relative_unit_in_scope_direction_reference_evidence_finding",
         "symbol": "Relative",
         "children": [
           {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
           {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.front_scope_relative_unit_direction_reference_evidence_finding",
+        "symbol": "Relative",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
@@ -804,16 +842,15 @@
         }
       },
       {
-        "id": "relative.front_scope_which_unit_showing_finding_was_recorded_direction_reference",
+        "id": "relative.front_scope_which_unit_frame_modifier_finding_frame_acquisition_direction_reference",
         "symbol": "Relative",
         "children": [
           {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},
-          {"id": "was", "type": "literal", "text": "was"},
-          {"id": "recorded", "type": "literal", "text": "recorded"},
+          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
         ],
@@ -826,17 +863,36 @@
         }
       },
       {
-        "id": "relative_anchor_first.front_scope_reference_was_recorded_direction_which_unit_showing_finding",
+        "id": "relative.relative_unit_in_scope_frame_modifier_finding_frame_acquisition_direction_reference",
+        "symbol": "Relative",
+        "children": [
+          {"id": "relative_unit", "type": "rule_ref", "ref": "RelativeUnit"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative_anchor_first.front_scope_reference_frame_acquisition_direction_which_unit_frame_modifier_finding",
         "symbol": "RelativeAnchorFirst",
         "children": [
           {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "reference", "type": "role_ref", "role": "REFERENCE"},
-          {"id": "was", "type": "literal", "text": "was"},
-          {"id": "recorded", "type": "literal", "text": "recorded"},
+          {"id": "frame_acquisition", "type": "rule_ref", "ref": "FrameAcquisition"},
           {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
           {"id": "which", "type": "literal", "text": "which"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "showing", "type": "literal", "text": "showing"},
+          {"id": "frame_modifier", "type": "rule_ref", "ref": "FrameModifier"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
         ],
         "syntax": {
@@ -850,8 +906,36 @@
     ],
     "dependency_graph": {
       "operation": "localize_relative_evidence",
-      "reader": null,
-      "lexicon": {}
+      "reader": "relative_frame_graph_v1",
+      "lexicon": {
+        "wh": [
+          "what",
+          "which"
+        ],
+        "visual_lemmas": [
+          "show",
+          "display",
+          "depict",
+          "contain",
+          "exhibit",
+          "present"
+        ],
+        "acquisition_lemmas": [
+          "record",
+          "acquire",
+          "capture",
+          "take"
+        ],
+        "scope_prepositions": [
+          "in",
+          "within"
+        ],
+        "articles": [
+          "a",
+          "an",
+          "the"
+        ]
+      }
     }
   }
 }
