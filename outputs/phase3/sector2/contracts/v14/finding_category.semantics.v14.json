@@ -1,11 +1,11 @@
 {
-  "schema_version": "mmvqa-task-semantics-v13",
+  "schema_version": "mmvqa-task-semantics-v14",
   "task_id": "finding_category",
-  "grammar_file": "finding_category.grammar.v13.json",
+  "grammar_file": "finding_category.grammar.v14.json",
   "definition_status": "proposed_for_review",
   "grammar_pairing": {
     "required_semantics_root": "this_document",
-    "required_grammar_schema_version": "mmvqa-task-grammar-v13",
+    "required_grammar_schema_version": "mmvqa-task-grammar-v14",
     "require_matching_task_id": true,
     "require_reciprocal_file_references": true,
     "on_mismatched_peer": "block_execution",
@@ -170,7 +170,7 @@
       "physical_positive_observations"
     ],
     "overlapping_evidence_states": "Preserve provenance for every supporting matched cell; overlapping states alone do not create a new semantic instance. Retain distinct public operands and physical evidence in the semantic key.",
-    "wording_variation_policy_ref": "finding_category.grammar.v13.json#/variation_policy"
+    "wording_variation_policy_ref": "finding_category.grammar.v14.json#/variation_policy"
   },
   "question_constraints": {
     "required_meaning": "Ask for the single original dataset clinical group of one named, positively supported finding in a specific displayed scope.",
@@ -411,5 +411,14 @@
     "permitted_operands": "The source-backed finding name is a required public operand. The neutral scope and a generic column description such as clinical group are public.",
     "forbidden": "Do not reveal, suggest, list, negate, or embed the private category or an accepted rendering in the question, candidate options, labels, captions or scope wording. A compound finding expression must be screened even if the class itself is a permitted operand.",
     "checks": "Screen the exact public projection before dispatch and the whole candidate after generation against the frozen group and its accepted renderings. Evaluate overlap in context. If an authorized alternate query surface avoids actual disclosure and still resolves uniquely, it can be used. Withhold a candidate with confirmed disclosure and send an unresolved possible disclosure to review."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v2",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": "FINDING_TERM"
   }
 }

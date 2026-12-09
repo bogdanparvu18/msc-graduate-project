@@ -1,11 +1,11 @@
 {
-  "schema_version": "mmvqa-task-semantics-v13",
-  "task_id": "observed_anchor_order",
-  "grammar_file": "observed_anchor_order.grammar.v13.json",
+  "schema_version": "mmvqa-task-semantics-v14",
+  "task_id": "verified_reference_comparison",
+  "grammar_file": "verified_reference_comparison.grammar.v14.json",
   "definition_status": "proposed_for_review",
   "grammar_pairing": {
     "required_semantics_root": "this_document",
-    "required_grammar_schema_version": "mmvqa-task-grammar-v13",
+    "required_grammar_schema_version": "mmvqa-task-grammar-v14",
     "require_matching_task_id": true,
     "require_reciprocal_file_references": true,
     "on_mismatched_peer": "block_execution",
@@ -17,8 +17,7 @@
     "semantic_question_validation",
     "answer_disclosure_detection",
     "compiled_profile_registry_enforcement",
-    "bounded_distinct_question_generation",
-    "public_query_finding_resolution"
+    "bounded_distinct_question_generation"
   ],
   "capability_resolution": {
     "scope": "every_profile",
@@ -31,14 +30,12 @@
   },
   "source_binding": {
     "source_id": "phase3_sector1",
-    "rule_id": "temporal_observed_order_v1",
+    "rule_id": "comparison_reference_v1",
     "required_artifacts": {
       "coverage_contract": "Select the applicable evidence-state and variant for this task.",
       "task_contract": "Resolve and enforce the original task, recipe and evidence-state rules.",
       "class_crosswalk": "Verify class/concept mappings applicable to instance observations.",
-      "terminology_terms": "Verify terminology references against the admitted source release.",
-      "distinct_class_vocabulary": "Resolve source-attested English spellings for the queried finding.",
-      "approved_class_synonyms": "Verify exact lexical and contextual approval for an additional finding spelling used as a public operand."
+      "terminology_terms": "Verify terminology references against the admitted source release."
     },
     "resolution": "All resource names are logical keys in the same immutable build-level Sector 1 source binding. required_artifacts values describe purpose; they are not paths or artifact payloads. Resolve an artifact_key through this verified binding and require that key to be declared in required_artifacts. The common loader verifies the release and records its identity and the resolved artifact digests in the compiled registry.",
     "authorization": {
@@ -55,7 +52,7 @@
       "artifact_key": "coverage_contract"
     },
     "selection": {
-      "task": "observed_anchor_order",
+      "task": "verified_reference_comparison",
       "original_policy_code": "A",
       "expected_status": "applicable"
     },
@@ -71,80 +68,64 @@
     "runtime_failure_preserves_original_matrix_status": true
   },
   "task_semantics": {
-    "intent": "Select the earlier of two named displayed observations of the same finding in one video.",
-    "original_sector1_reference": "At least two displayed positive anchors of the queried finding in one video; observed order only.",
+    "intent": "Select one displayed visual unit that renders the comparison recipe’s explicitly verified normal reference.",
+    "original_sector1_reference": "Explicit verified normal reference, distinct source and visible role-to-panel mapping.",
     "clinical_slots": [
-      "same_finding_positive_anchors"
+      "normal_reference_finding"
     ],
     "internal_to_public_operation": {
-      "select_earlier_observed_anchor": "select_earlier_observed_frame"
+      "select_verified_normal_reference": "select_reference_panel"
     },
     "scope": "The selected presentation and its verified evidence define the question. Preserve the selected original matrix cell and the public visual referents."
   },
   "profiles": [
     {
-      "profile_id": "observed_anchor_order.select_earlier_anchor.v1",
-      "public_operation": "select_earlier_observed_frame",
+      "profile_id": "verified_reference_comparison.select_normal_reference_unit.v1",
+      "public_operation": "select_reference_panel",
       "plan_constants": {
-        "operation": "select_earlier_observed_anchor",
-        "answer_type": "temporal_unit",
+        "operation": "select_verified_normal_reference",
+        "answer_type": "comparison_unit",
         "response_cardinality": 1,
-        "polarity": "positive"
+        "polarity": "positive",
+        "comparison_role": "verified_normal_reference"
       },
       "parameters_schema": {
         "type": "object",
         "properties": {
-          "finding_class_id": {
+          "comparison_scope_id": {
             "type": "string",
             "minLength": 1
-          },
-          "option_a_unit_id": {
-            "type": "string",
-            "pattern": "^image_[1-9][0-9]*(/panel_[1-9][0-9]*)?$"
-          },
-          "option_b_unit_id": {
-            "type": "string",
-            "pattern": "^image_[1-9][0-9]*(/panel_[1-9][0-9]*)?$"
           }
         },
         "required": [
-          "finding_class_id",
-          "option_a_unit_id",
-          "option_b_unit_id"
+          "comparison_scope_id"
         ],
         "additionalProperties": false
       },
       "public_roles": [
-        "FINDING",
-        "OPTION_A",
-        "OPTION_B"
+        "COMPARISON_SCOPE",
+        "REFERENCE_CRITERION"
       ],
-      "scope_instruction": "Compare just the two named units in their frozen neutral option order. Each must resolve once to a different physical source frame in the same video. The ordinal comparison is about acquisition of those frames, without a conclusion about disease onset.",
+      "scope_instruction": "Refer to the complete displayed comparison, so the respondent can choose one of its neutral panel identifiers.",
       "extra_requirements": [
-        "Both compared frames have independent, visible positive support for the same queried class.",
-        "The answering model receives the two units and their correctly bound observed chronology."
+        "The original recipe provides a target and an explicitly verified comparison reference on distinct frames of the same video.",
+        "The finding asked about is the source-approved normal-reference criterion. The answer is the displayed unit identifier."
       ],
       "terminology_representation": {
         "type": "existing_concept_references",
         "allow_postcoordination": false
       },
       "public_operand_bindings": {
-        "FINDING": {
+        "COMPARISON_SCOPE": {
           "root": "selected_instance_parameters",
           "path": [
-            "finding_class_id"
+            "comparison_scope_id"
           ]
         },
-        "OPTION_A": {
-          "root": "selected_instance_parameters",
+        "REFERENCE_CRITERION": {
+          "root": "selected_profile_constants",
           "path": [
-            "option_a_unit_id"
-          ]
-        },
-        "OPTION_B": {
-          "root": "selected_instance_parameters",
-          "path": [
-            "option_b_unit_id"
+            "comparison_role"
           ]
         }
       }
@@ -153,10 +134,10 @@
   "answer_contract": {
     "answer_owner": "trusted_code",
     "answer_generated_by_llm": false,
-    "derivation": "Compare the two verified integer source frame indices of the same video. Return the unit ID linked to the smaller index. Use the actual unit-to-source bindings regardless of layout, option order, lexical sorting of IDs or annotation insertion order.",
-    "accepted_values": "Exactly the displayed temporal unit with the smaller verified source index.",
-    "grading": "Resolve one response to a displayed unit ID using the presentation's unambiguous unit names. Accept an exact match with the frozen earlier unit. A different named unit is incorrect. An ambiguous, multiple or unresolvable response cannot earn an automatic positive score.",
-    "on_unresolved": "Hold an unresolved source, label, geometry, ordering, or public unit binding for review. A tied index or two views of the same physical frame supplies no eligible comparison. An instance that fails evidence binding produces no question or reference answer.",
+    "derivation": "Use the subject’s verified reference source and nonempty verified normal labels. In the recipe’s actual displayed units, match the comparison_reference role, verified source image, positive annotation and complete normalized reference label set. Retain each grounded rendered unit ID. Freeze the sorted distinct set, a canonical member and its full evidence before wording.",
+    "accepted_values": "One visual unit ID from the nonempty set. Multiple panels can render the same verified reference frame. For stable serialization choose the first sorted accepted unit ID as the canonical example; each grounded member is equally acceptable.",
+    "grading": "Resolve the response to exactly one neutral display unit in this comparison and check membership of its ID in the frozen reference set. Give the answering model all candidate images and neutral panel identifiers. Keep the internal target/reference assignment private.",
+    "on_unresolved": "Hold the instance for review when the normal annotation, source identity, configured normal-label policy, role, distinct frames or visible unit mapping cannot be verified. An unresolved respondent reference also requires review.",
     "freeze_before_generation": [
       "selected task and operation parameters",
       "answer and eligible reference alternatives",
@@ -175,30 +156,30 @@
       "operation",
       "presentation_recipe",
       "stable_physical_presentation",
-      "task and profile",
-      "operation and positive queried class",
-      "source recipe and physical display scope",
-      "same video and unordered pair of distinct physical anchors with their original frame indices",
-      "positive source evidence for each option"
+      "comparison recipe and scope",
+      "same-video physical target and reference identities",
+      "explicit reference-label and observation identities",
+      "displayed unit-to-source mapping"
     ],
     "overlapping_evidence_states": "Preserve provenance for every supporting matched cell; overlapping states alone do not create a new semantic instance. Retain distinct public operands and physical evidence in the semantic key.",
-    "wording_variation_policy_ref": "observed_anchor_order.grammar.v13.json#/variation_policy"
+    "wording_variation_policy_ref": "verified_reference_comparison.grammar.v14.json#/variation_policy"
   },
   "question_constraints": {
-    "required_meaning": "Select the earlier of two named displayed observations of the same finding in one video.",
+    "required_meaning": "Select one displayed visual unit that renders the comparison recipe’s explicitly verified normal reference.",
     "recoverable_from_question": [
-      "one earlier-of-two observed-order choice",
-      "public finding",
-      "two distinct displayed choices",
-      "positive association of both choices with that finding",
-      "same-video acquisition direction (earlier)",
-      "one response and no additional requests"
+      "select_reference_panel operation",
+      "comparison scope",
+      "normal-reference criterion",
+      "one visual unit requested",
+      "positive polarity",
+      "absence of extra requested acts, attributes or temporal direction"
     ],
     "preserved_by_trusted_runtime": [
-      "class, video and physical source identifiers",
-      "both verified original frame indices and evidence bindings for the evaluator",
-      "chosen winner, reference answer and any accepted response aliases",
-      "original frozen option-to-source linkage"
+      "winning panel ID and display aliases",
+      "full accepted reference-unit set",
+      "unit-to-role assignment",
+      "reference source, annotation and mapping records",
+      "source labels and provenance except the authorized public criterion"
     ],
     "disclosure_policy_ref": "#/answer_disclosure",
     "full_text_coverage_required": true,
@@ -211,20 +192,16 @@
       "SNOMED_CT"
     ],
     "language": "en",
-    "task_policy": "FINDING is a public query operand. Resolve the source label or a role-licensed English exact equivalent from the source-approved MST, CEST or SNOMED CT bindings for that observed class. The named finding must identify one intended concept in the presented context. Both option phrases are neutral display references; chronology uses ordinary observational language.",
+    "task_policy": "Allow the approved normal-reference criterion for normal_reference_finding. Bind any clinical surface to that public role and the current verified source labels. Ordinary grammatical words and neutral displayed identifiers have separate roles. No term or missing annotation creates new positive evidence, normality or a diagnosis.",
     "approval_authority": "existing_sector1_approvals",
     "public_role_sources": {
-      "FINDING": {
-        "type": "query_finding",
-        "eligibility": "An unambiguous approved public name of the finding supported in both displayed observations."
-      },
-      "OPTION_A": {
+      "COMPARISON_SCOPE": {
         "type": "displayed_reference",
-        "eligibility": "Neutral public reference to the first option in the frozen comparison presentation."
+        "eligibility": "A neutral reference to the complete comparison whose candidate units have visible, unique identifiers. It must not select or imply a winning panel."
       },
-      "OPTION_B": {
-        "type": "displayed_reference",
-        "eligibility": "Neutral public reference to the other option in the frozen comparison presentation."
+      "REFERENCE_CRITERION": {
+        "type": "public_task_operand",
+        "eligibility": "The publicly licensed clinical role of the explicitly verified normal reference, tied to the selected source comparison and its verified reference labels. The panel assignment is private."
       }
     },
     "compiled_registry": {
@@ -248,102 +225,97 @@
       "on_new_concept_or_representation": "rebuild_and_readmit_registry_before_use",
       "rebuild_rule": "A changed vocabulary, peer definition, source release or representation requires a new verified build and profile admission before use. Never append an unknown concept to a previously admitted allowlist or reuse an old admission result for the modified build.",
       "visibility": "Keep the report, allowlists and admission metadata private."
-    },
-    "query_finding_policy": {
-      "required_capability": "public_query_finding_resolution",
-      "allowed": "Use the eligible original dataset label licensed by this task as its query operand, or an exact interchangeable English spelling admitted for this class, public role and instance. Require evidence of the class and resolve contextual forms using public information. An unresolved public meaning prevents dispatch.",
-      "source_approval": "The common resolver verifies the existing source terminology and full lexical provenance. A private answer alias alone does not grant public query-role use. The additional role check includes context, unambiguous reference and the task disclosure screen.",
-      "new_concepts": "forbidden"
     }
   },
   "visibility": {
     "public": "Only the selected public operation, response cardinality, polarity and eligible role surfaces are variable generator inputs. Use the verified presentation accessible to the eventual respondent for visual disambiguation.",
     "private": [
-      "class, video and physical source identifiers",
-      "both verified original frame indices and evidence bindings for the evaluator",
-      "chosen winner, reference answer and any accepted response aliases",
-      "original frozen option-to-source linkage"
+      "winning panel ID and display aliases",
+      "full accepted reference-unit set",
+      "unit-to-role assignment",
+      "reference source, annotation and mapping records",
+      "source labels and provenance except the authorized public criterion"
     ],
     "screen": "Screen the full assembled public request before dispatch and the complete wording after generation. Apply the selected task’s disclosure policy separately from the ordinary meaning of its public operands.",
     "on_unresolved_possible_disclosure": "review"
   },
   "check_registry": {
-    "observed_anchor_order.two_observed_anchors": {
+    "verified_reference_comparison.dedicated_comparison_recipe": {
       "criteria_by_stage": {
-        "before_generation": "Bind both named options to separate verified positive observations of the same resolved dataset class in the actual displayed content. Keep both source annotation references, including the later comparison witness."
+        "before_generation": "Verify the selected final A row for the comparison recipe and explicit_normal_reference evidence state. A comparison-compatible preparation hint alone is insufficient."
       },
-      "failure_code": "two_observed_anchors_unverified"
+      "failure_code": "dedicated_comparison_recipe_unverified"
     },
-    "observed_anchor_order.strict_same_video_order": {
+    "verified_reference_comparison.explicit_normal_source_binding": {
       "criteria_by_stage": {
-        "before_generation": "Use a verified source video identity and an integer original frame index for each option. Require the same video, distinct physical frame keys, and a strict inequality. Different views, crops or panels of one physical frame do not establish two anchors."
+        "before_generation": "Require the subject’s declared reference source, a nonempty explicitly verified normal-label set and matching per-class positive evidence on the selected frame. Require the reference_annotation_verified attestation and successful source terminology/normal-reference-role binding. Validate the normal-label configuration and enforce its allowed labels when supplied."
       },
-      "failure_code": "strict_same_video_order_unverified"
+      "failure_code": "explicit_normal_source_binding_unverified"
     },
-    "observed_anchor_order.display_support": {
+    "verified_reference_comparison.distinct_same_video_roles": {
       "criteria_by_stage": {
-        "before_generation": "Resolve each option uniquely in the answering model's actual views. A source-level finding must be visibly supported in that rendering; verify any required geometry if only part of the frame is shown."
+        "before_generation": "Resolve target and comparison_reference roles through the recipe and panel provenance. Confirm one physical reference source and at least one target. Each target belongs to the same video at a different verified frame index. Several renditions of one frame cannot establish the pair."
       },
-      "failure_code": "display_support_unverified"
+      "failure_code": "distinct_same_video_roles_unverified"
     },
-    "observed_anchor_order.recoverable_order": {
+    "verified_reference_comparison.reference_label_agreement": {
       "criteria_by_stage": {
-        "before_generation": "The answering model's public presentation must convey the source chronology for both units through verified unit-to-index metadata or an explicitly bound chronological sequence. Pixels or an unexplained sequence of panel names alone do not establish acquisition order."
+        "before_generation": "For each admitted reference panel, verify its source against the subject’s reference path and the same complete supported reference label set. Review comparisons where any target shares a verified reference label or where role or source assignments conflict."
       },
-      "failure_code": "recoverable_order_unverified"
+      "failure_code": "reference_label_agreement_unverified"
     },
-    "observed_anchor_order.symmetric_choices": {
+    "verified_reference_comparison.panel_evidence_visible": {
       "criteria_by_stage": {
-        "before_generation": "Freeze the source recipe's counterbalanced option order independently of wording. Both unit surfaces must be neutral; withhold winner markers and the evaluator's outcome from the generator request."
+        "before_generation": "Verify the supplied images, named comparison scope and actual unit labels. Each eligible unit ID must map to the reference source and exported positive evidence. Target and reference assignments must be recoverable privately regardless of panel ordering. Hold instances with role-revealing captions, panel labels or overlays."
       },
-      "failure_code": "symmetric_choices_unverified"
+      "failure_code": "panel_evidence_visible_unverified"
     },
-    "observed_anchor_order.question_json_shape": {
+    "verified_reference_comparison.question_json_shape": {
       "criteria_by_stage": {
         "after_generation": "Require exactly the question field in the original JSON object, reject duplicate keys and validate the exact decoded text against the paired grammar output schema and text hygiene policy."
       },
       "failure_code": "invalid_model_response"
     },
-    "observed_anchor_order.question_semantic_form": {
+    "verified_reference_comparison.question_semantic_form": {
       "criteria_by_stage": {
         "after_generation": "The complete text expresses exactly one requested act for the selected operation, including all trailing and coordinated clauses."
       },
       "failure_code": "operation_changed"
     },
-    "observed_anchor_order.public_roles_grounded": {
+    "verified_reference_comparison.public_roles_grounded": {
       "criteria_by_stage": {
         "before_generation": "Resolve every required public role in the selected instance. Validate lexical provenance, authorization for the selected role, projection and text hygiene before dispatch.",
         "after_generation": "Evaluate every clinical phrase and operand in the entire original wording against the licensed role surfaces and their selected referents."
       },
       "failure_code": "public_operand_not_grounded"
     },
-    "observed_anchor_order.public_referents_unambiguous": {
+    "verified_reference_comparison.public_referents_unambiguous": {
       "criteria_by_stage": {
         "before_generation": "Uniquely resolve each public operand to its intended referent or declared collection using the actual presentation.",
         "after_generation": "Resolve each referring expression against the presentation. Hold genuinely ambiguous references for review and reject a definite change of referent."
       },
       "failure_code": "referent_unresolved_or_changed"
     },
-    "observed_anchor_order.paraphrase_equivalence": {
+    "verified_reference_comparison.paraphrase_equivalence": {
       "criteria_by_stage": {
         "after_generation": "Compare every reading with the public projection of the frozen plan using the recovery rules. A definite conflict across all readings rejects. Unresolved meaning, added assertions or ambiguous readings cannot silently pass."
       },
       "failure_code": "plan_not_preserved"
     },
-    "observed_anchor_order.question_language_quality": {
+    "verified_reference_comparison.question_language_quality": {
       "criteria_by_stage": {
         "after_generation": "Require independent full-text English quality under the common policy. Novel syntax is allowed. Reject confirmed errors and refer unresolved wording for review."
       },
       "failure_code": "language_quality_not_passed"
     },
-    "observed_anchor_order.answer_not_disclosed": {
+    "verified_reference_comparison.answer_not_disclosed": {
       "criteria_by_stage": {
-        "before_generation": "Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator.",
-        "after_generation": "Marking a particular option as earlier/later, leaking the answer or its ordering by a hint, exposing the private evaluator or numeric source order in the generated wording, or suggesting one option as the answer. Numeric IDs that are the supplied opaque unit names may still appear. Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator."
+        "before_generation": "Screen the complete public request, question and presentation annotations for all accepted unit IDs and display aliases in context, including indirect disclosure by exclusion. A complete neutral set of candidate labels can be visible to the respondent. An explicit or implicit assignment of either role that determines the answer is disallowed. Review unresolved clues.",
+        "after_generation": "A winning panel ID, location or visual description tied to the reference role; target-to-panel mappings that single out the other panel; named source paths or captions resolving the answer; examples, negated mentions or answer suggestions that reveal the assignment. Screen the complete public request, question and presentation annotations for all accepted unit IDs and display aliases in context, including indirect disclosure by exclusion. A complete neutral set of candidate labels can be visible to the respondent. An explicit or implicit assignment of either role that determines the answer is disallowed. Review unresolved clues."
       },
       "failure_code": "answer_disclosure"
     },
-    "observed_anchor_order.generation_preflight": {
+    "verified_reference_comparison.generation_preflight": {
       "criteria_by_stage": {
         "before_generation": "Require an admitted profile, matched applicable cell, passing instance checks, a frozen answer and upstream permission. Verify the exact public projection and its screening before any generation call."
       },
@@ -353,22 +325,22 @@
   "required_checks": {
     "registry_ref": "#/check_registry",
     "common": [
-      "observed_anchor_order.two_observed_anchors",
-      "observed_anchor_order.strict_same_video_order",
-      "observed_anchor_order.display_support",
-      "observed_anchor_order.recoverable_order",
-      "observed_anchor_order.symmetric_choices",
-      "observed_anchor_order.question_json_shape",
-      "observed_anchor_order.question_semantic_form",
-      "observed_anchor_order.public_roles_grounded",
-      "observed_anchor_order.public_referents_unambiguous",
-      "observed_anchor_order.paraphrase_equivalence",
-      "observed_anchor_order.question_language_quality",
-      "observed_anchor_order.answer_not_disclosed",
-      "observed_anchor_order.generation_preflight"
+      "verified_reference_comparison.dedicated_comparison_recipe",
+      "verified_reference_comparison.explicit_normal_source_binding",
+      "verified_reference_comparison.distinct_same_video_roles",
+      "verified_reference_comparison.reference_label_agreement",
+      "verified_reference_comparison.panel_evidence_visible",
+      "verified_reference_comparison.question_json_shape",
+      "verified_reference_comparison.question_semantic_form",
+      "verified_reference_comparison.public_roles_grounded",
+      "verified_reference_comparison.public_referents_unambiguous",
+      "verified_reference_comparison.paraphrase_equivalence",
+      "verified_reference_comparison.question_language_quality",
+      "verified_reference_comparison.answer_not_disclosed",
+      "verified_reference_comparison.generation_preflight"
     ],
     "additional_by_profile": {
-      "observed_anchor_order.select_earlier_anchor.v1": []
+      "verified_reference_comparison.select_normal_reference_unit.v1": []
     },
     "selection": "Execute the common task checks and the selected profile requirements at their declared stages, together with the inherited common-engine baseline.",
     "acceptance": "Automatic acceptance requires all selected, applicable checks to pass at their declared stages, including the inherited common-engine baseline. A definite candidate violation rejects the wording. If no definite violation has been established but a required decision is unresolved or was not completed, the candidate cannot be accepted and requires review under the common fail-closed reporting policy. Fatal build or execution errors remain errors and block the corresponding action; they are not semantic review verdicts."
@@ -383,10 +355,10 @@
     ],
     "full_text_coverage_required": true,
     "shared_interpretation_consumers": [
-      "observed_anchor_order.question_semantic_form",
-      "observed_anchor_order.public_roles_grounded",
-      "observed_anchor_order.public_referents_unambiguous",
-      "observed_anchor_order.paraphrase_equivalence"
+      "verified_reference_comparison.question_semantic_form",
+      "verified_reference_comparison.public_roles_grounded",
+      "verified_reference_comparison.public_referents_unambiguous",
+      "verified_reference_comparison.paraphrase_equivalence"
     ],
     "consumer_registry_ref": "#/check_registry",
     "comparison_input": "observable projection of the frozen plan and displayed context",
@@ -396,9 +368,8 @@
   },
   "text_hygiene_policy": {
     "applies_to": [
-      "public_FINDING_surfaces",
-      "public_OPTION_A_surfaces",
-      "public_OPTION_B_surfaces",
+      "public_COMPARISON_SCOPE_surfaces",
+      "public_REFERENCE_CRITERION_surfaces",
       "decoded_question"
     ],
     "require_nonblank": true,
@@ -424,15 +395,23 @@
     "selected_profile_constants": "The plan_constants object of the selected semantic profile."
   },
   "enumeration": {
-    "candidate_unit": "The source policy yields one deterministic observed-order pair for the queried finding in an eligible recipe, provided a pair exists.",
-    "finding_selection": "Prefer the subject source label when present among the supported labels, otherwise take the first supported normalized label in the source's stable order.",
-    "pair_selection": "For that finding, sort the supported units by (video identity, original frame index, unit ID), keep one unit per physical frame key and choose the first distinct pair with the same video identity and a strict order. Derive one private comparison, retaining both anchor observations.",
-    "option_order": "Use the deterministic, counterbalanced public option ordering of the source recipe; freeze it across paraphrases. Do not enumerate reversed candidate lists as additional observations.",
-    "scope": "Relative localization over every possible reference and direction belongs to the separate temporal-relative task."
+    "candidate_unit": "One selected profile with verified public operands and an eligible evidence-supported answer in its original Sector 1 cell."
   },
   "answer_disclosure": {
-    "permitted_operands": "Name the licensed finding and both neutral option surfaces exactly once each in the frozen neutral order; either option can be the private answer. Earlier is the requested comparison.",
-    "forbidden": "Marking a particular option as earlier/later, leaking the answer or its ordering by a hint, exposing the private evaluator or numeric source order in the generated wording, or suggesting one option as the answer. Numeric IDs that are the supplied opaque unit names may still appear.",
-    "checks": "Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator."
+    "permitted_operands": "The complete comparison scope and the approved normal-reference selection criterion may appear together. The word normal is necessary for this task and need not be masked. The neutral visual unit identifiers must be readable from the actual presentation.",
+    "forbidden": "A winning panel ID, location or visual description tied to the reference role; target-to-panel mappings that single out the other panel; named source paths or captions resolving the answer; examples, negated mentions or answer suggestions that reveal the assignment.",
+    "checks": "Screen the complete public request, question and presentation annotations for all accepted unit IDs and display aliases in context, including indirect disclosure by exclusion. A complete neutral set of candidate labels can be visible to the respondent. An explicit or implicit assignment of either role that determines the answer is disallowed. Review unresolved clues."
+  },
+  "task_notes": [
+    "Only explicit-reference selection is approved for this task. No unlabelled comparator, left/right heuristic, deterioration inference or patient-level normality claim is eligible."
+  ],
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v2",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": null
   }
 }

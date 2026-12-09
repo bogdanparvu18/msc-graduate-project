@@ -1,11 +1,11 @@
 {
-  "schema_version": "mmvqa-task-semantics-v13",
-  "task_id": "evidence_frame_localization",
-  "grammar_file": "evidence_frame_localization.grammar.v13.json",
+  "schema_version": "mmvqa-task-semantics-v14",
+  "task_id": "observed_anchor_order",
+  "grammar_file": "observed_anchor_order.grammar.v14.json",
   "definition_status": "proposed_for_review",
   "grammar_pairing": {
     "required_semantics_root": "this_document",
-    "required_grammar_schema_version": "mmvqa-task-grammar-v13",
+    "required_grammar_schema_version": "mmvqa-task-grammar-v14",
     "require_matching_task_id": true,
     "require_reciprocal_file_references": true,
     "on_mismatched_peer": "block_execution",
@@ -31,7 +31,7 @@
   },
   "source_binding": {
     "source_id": "phase3_sector1",
-    "rule_id": "evidence_frame_v1",
+    "rule_id": "temporal_observed_order_v1",
     "required_artifacts": {
       "coverage_contract": "Select the applicable evidence-state and variant for this task.",
       "task_contract": "Resolve and enforce the original task, recipe and evidence-state rules.",
@@ -55,7 +55,7 @@
       "artifact_key": "coverage_contract"
     },
     "selection": {
-      "task": "evidence_frame_localization",
+      "task": "observed_anchor_order",
       "original_policy_code": "A",
       "expected_status": "applicable"
     },
@@ -71,53 +71,58 @@
     "runtime_failure_preserves_original_matrix_status": true
   },
   "task_semantics": {
-    "intent": "Ask for the identifier of any one displayed frame or panel providing positive visual evidence for the specified finding.",
-    "original_sector1_reference": "An explicit positive annotation linked to a displayed frame/panel; geometry is optional.",
+    "intent": "Select the earlier of two named displayed observations of the same finding in one video.",
+    "original_sector1_reference": "At least two displayed positive anchors of the queried finding in one video; observed order only.",
     "clinical_slots": [
-      "observed_finding"
+      "same_finding_positive_anchors"
     ],
     "internal_to_public_operation": {
-      "select_one_positive_displayed_unit": "localize_evidence_frame"
+      "select_earlier_observed_anchor": "select_earlier_observed_frame"
     },
     "scope": "The selected presentation and its verified evidence define the question. Preserve the selected original matrix cell and the public visual referents."
   },
   "profiles": [
     {
-      "profile_id": "evidence_frame_localization.any_one_positive_display_unit.v1",
-      "public_operation": "localize_evidence_frame",
+      "profile_id": "observed_anchor_order.select_earlier_anchor.v1",
+      "public_operation": "select_earlier_observed_frame",
       "plan_constants": {
-        "operation": "select_one_positive_displayed_unit",
-        "answer_type": "evidence_unit",
+        "operation": "select_earlier_observed_anchor",
+        "answer_type": "temporal_unit",
         "response_cardinality": 1,
         "polarity": "positive"
       },
       "parameters_schema": {
         "type": "object",
         "properties": {
-          "presentation_id": {
+          "finding_class_id": {
             "type": "string",
-            "minLength": 1,
-            "description": "Trusted identifier of the actual multi-frame display and its unit map."
+            "minLength": 1
           },
-          "query_class_id": {
+          "option_a_unit_id": {
             "type": "string",
-            "minLength": 1,
-            "description": "Trusted source class whose public FINDING wording resolves unambiguously for this task."
+            "pattern": "^image_[1-9][0-9]*(/panel_[1-9][0-9]*)?$"
+          },
+          "option_b_unit_id": {
+            "type": "string",
+            "pattern": "^image_[1-9][0-9]*(/panel_[1-9][0-9]*)?$"
           }
         },
         "required": [
-          "presentation_id",
-          "query_class_id"
+          "finding_class_id",
+          "option_a_unit_id",
+          "option_b_unit_id"
         ],
         "additionalProperties": false
       },
       "public_roles": [
         "FINDING",
-        "DISPLAY_SET"
+        "OPTION_A",
+        "OPTION_B"
       ],
-      "scope_instruction": "Address the entire verified multi-frame presentation using the licensed neutral display-set expression. The requested output names one selectable displayed unit.",
+      "scope_instruction": "Compare just the two named units in their frozen neutral option order. Each must resolve once to a different physical source frame in the same video. The ordinal comparison is about acquisition of those frames, without a conclusion about disease onset.",
       "extra_requirements": [
-        "More than one selectable source frame must actually be shown, and at least one selectable unit must have verified positive evidence for this particular finding."
+        "Both compared frames have independent, visible positive support for the same queried class.",
+        "The answering model receives the two units and their correctly bound observed chronology."
       ],
       "terminology_representation": {
         "type": "existing_concept_references",
@@ -127,13 +132,19 @@
         "FINDING": {
           "root": "selected_instance_parameters",
           "path": [
-            "query_class_id"
+            "finding_class_id"
           ]
         },
-        "DISPLAY_SET": {
+        "OPTION_A": {
           "root": "selected_instance_parameters",
           "path": [
-            "presentation_id"
+            "option_a_unit_id"
+          ]
+        },
+        "OPTION_B": {
+          "root": "selected_instance_parameters",
+          "path": [
+            "option_b_unit_id"
           ]
         }
       }
@@ -142,12 +153,10 @@
   "answer_contract": {
     "answer_owner": "trusted_code",
     "answer_generated_by_llm": false,
-    "derivation": "For each selectable unit, resolve its private physical source identity (source video and verified frame index). Match an explicit positive source annotation of the bound query class to that physical frame and to the visible content of the rendered unit. Collect distinct publicly addressable unit IDs with a valid evidence link. Freeze this nonempty set; the respondent need name only one member.",
-    "accepted_values": "Any one public unit identifier in the frozen set, or an authorized unambiguous presentation label for that same unit. If one serialization requires a canonical answer, use the first eligible unit in the actual public display order and preserve the remaining supported unit IDs as equally valid alternatives.",
-    "grading": "Resolve the response to exactly one displayed unit in this presentation and test membership in the frozen positive unit set. A response giving a finding label, coordinates, a timestamp or a list does not satisfy the requested answer type. For an addressable unit outside the known-positive set, return review with no automatic score: the source reference is non-exhaustive and an absent annotation does not license a clinical absence claim.",
-    "answer_policy": "any_one_known_positive",
-    "non_exhaustive": true,
-    "on_unresolved": "Withhold the instance when presentation mapping, queried finding, positive observation or visible support cannot be verified, or when fewer than two physical frames are displayed. Never infer the designated target from a view's filename, ordering or metadata hint.",
+    "derivation": "Compare the two verified integer source frame indices of the same video. Return the unit ID linked to the smaller index. Use the actual unit-to-source bindings regardless of layout, option order, lexical sorting of IDs or annotation insertion order.",
+    "accepted_values": "Exactly the displayed temporal unit with the smaller verified source index.",
+    "grading": "Resolve one response to a displayed unit ID using the presentation's unambiguous unit names. Accept an exact match with the frozen earlier unit. A different named unit is incorrect. An ambiguous, multiple or unresolvable response cannot earn an automatic positive score.",
+    "on_unresolved": "Hold an unresolved source, label, geometry, ordering, or public unit binding for review. A tied index or two views of the same physical frame supplies no eligible comparison. An instance that fails evidence binding produces no question or reference answer.",
     "freeze_before_generation": [
       "selected task and operation parameters",
       "answer and eligible reference alternatives",
@@ -166,32 +175,30 @@
       "operation",
       "presentation_recipe",
       "stable_physical_presentation",
-      "bound query class",
-      "presentation recipe",
-      "ordered displayed physical frame identities and rendering geometry",
-      "public unit-to-position mapping",
-      "positive per-class evidence identities"
+      "task and profile",
+      "operation and positive queried class",
+      "source recipe and physical display scope",
+      "same video and unordered pair of distinct physical anchors with their original frame indices",
+      "positive source evidence for each option"
     ],
     "overlapping_evidence_states": "Preserve provenance for every supporting matched cell; overlapping states alone do not create a new semantic instance. Retain distinct public operands and physical evidence in the semantic key.",
-    "wording_variation_policy_ref": "evidence_frame_localization.grammar.v13.json#/variation_policy"
+    "wording_variation_policy_ref": "observed_anchor_order.grammar.v14.json#/variation_policy"
   },
   "question_constraints": {
-    "required_meaning": "Ask for the identifier of any one displayed frame or panel providing positive visual evidence for the specified finding.",
+    "required_meaning": "Select the earlier of two named displayed observations of the same finding in one video.",
     "recoverable_from_question": [
-      "public operation",
-      "positive polarity",
-      "exact queried finding",
-      "reference to the whole displayed candidate set",
-      "one displayed frame or panel as the response",
-      "absence of ordering, coordinate, ranking or diagnostic requests"
+      "one earlier-of-two observed-order choice",
+      "public finding",
+      "two distinct displayed choices",
+      "positive association of both choices with that finding",
+      "same-video acquisition direction (earlier)",
+      "one response and no additional requests"
     ],
     "preserved_by_trusted_runtime": [
-      "physical source keys",
-      "annotation and mapping IDs",
-      "positive unit set",
-      "selected canonical unit ID",
-      "per-unit evidence links",
-      "proof of source-to-render visibility"
+      "class, video and physical source identifiers",
+      "both verified original frame indices and evidence bindings for the evaluator",
+      "chosen winner, reference answer and any accepted response aliases",
+      "original frozen option-to-source linkage"
     ],
     "disclosure_policy_ref": "#/answer_disclosure",
     "full_text_coverage_required": true,
@@ -204,16 +211,20 @@
       "SNOMED_CT"
     ],
     "language": "en",
-    "task_policy": "FINDING is a public query operand. Its original verified source label or an exact interchangeable English expression from MST, CEST or SNOMED CT requires authorization for this class, instance and public query role. A private answer-equivalent approval alone cannot license a public expression. DISPLAY_SET is neutral presentation vocabulary.",
+    "task_policy": "FINDING is a public query operand. Resolve the source label or a role-licensed English exact equivalent from the source-approved MST, CEST or SNOMED CT bindings for that observed class. The named finding must identify one intended concept in the presented context. Both option phrases are neutral display references; chronology uses ordinary observational language.",
     "approval_authority": "existing_sector1_approvals",
     "public_role_sources": {
       "FINDING": {
         "type": "query_finding",
-        "eligibility": "Licensed English noun phrase for the exact queried finding class; its concept and role must be unambiguous in public context."
+        "eligibility": "An unambiguous approved public name of the finding supported in both displayed observations."
       },
-      "DISPLAY_SET": {
+      "OPTION_A": {
         "type": "displayed_reference",
-        "eligibility": "Neutral collective reference to all selectable frames or panels in the actual presentation. The phrase must not point to a winning unit."
+        "eligibility": "Neutral public reference to the first option in the frozen comparison presentation."
+      },
+      "OPTION_B": {
+        "type": "displayed_reference",
+        "eligibility": "Neutral public reference to the other option in the frozen comparison presentation."
       }
     },
     "compiled_registry": {
@@ -248,93 +259,91 @@
   "visibility": {
     "public": "Only the selected public operation, response cardinality, polarity and eligible role surfaces are variable generator inputs. Use the verified presentation accessible to the eventual respondent for visual disambiguation.",
     "private": [
-      "physical source keys",
-      "annotation and mapping IDs",
-      "positive unit set",
-      "selected canonical unit ID",
-      "per-unit evidence links",
-      "proof of source-to-render visibility"
+      "class, video and physical source identifiers",
+      "both verified original frame indices and evidence bindings for the evaluator",
+      "chosen winner, reference answer and any accepted response aliases",
+      "original frozen option-to-source linkage"
     ],
     "screen": "Screen the full assembled public request before dispatch and the complete wording after generation. Apply the selected task’s disclosure policy separately from the ordinary meaning of its public operands.",
     "on_unresolved_possible_disclosure": "review"
   },
   "check_registry": {
-    "evidence_frame_localization.physical_frame_discrimination": {
+    "observed_anchor_order.two_observed_anchors": {
       "criteria_by_stage": {
-        "before_generation": "After resolving repeated renderings by original (video identity, frame index), at least two distinct physical frames are displayed. Multiple panels cut from one frame do not pass."
+        "before_generation": "Bind both named options to separate verified positive observations of the same resolved dataset class in the actual displayed content. Keep both source annotation references, including the later comparison witness."
       },
-      "failure_code": "physical_frame_discrimination_unverified"
+      "failure_code": "two_observed_anchors_unverified"
     },
-    "evidence_frame_localization.addressable_unit_map": {
+    "observed_anchor_order.strict_same_video_order": {
       "criteria_by_stage": {
-        "before_generation": "The answering model receives the exact frozen images and display labels. Every candidate unit has one public identifier that maps unambiguously to one displayed position and its source frame; resolve aliases only through this presentation."
+        "before_generation": "Use a verified source video identity and an integer original frame index for each option. Require the same video, distinct physical frame keys, and a strict inequality. Different views, crops or panels of one physical frame do not establish two anchors."
       },
-      "failure_code": "addressable_unit_map_unverified"
+      "failure_code": "strict_same_video_order_unverified"
     },
-    "evidence_frame_localization.positive_class_to_unit": {
+    "observed_anchor_order.display_support": {
       "criteria_by_stage": {
-        "before_generation": "For every accepted unit, retain a class-specific positive annotation and source-to-render binding for the named finding. Use class identity, not a shared group or a visually similar neighbouring frame. Retain all verified alternatives."
+        "before_generation": "Resolve each option uniquely in the answering model's actual views. A source-level finding must be visibly supported in that rendering; verify any required geometry if only part of the frame is shown."
       },
-      "failure_code": "positive_class_to_unit_unverified"
+      "failure_code": "display_support_unverified"
     },
-    "evidence_frame_localization.visible_support": {
+    "observed_anchor_order.recoverable_order": {
       "criteria_by_stage": {
-        "before_generation": "An uncropped positive source frame may support a unit without a box. If a rendering excludes part of a source frame, establish that supporting content is retained using verified geometry or explicit render-specific evidence. A positive annotation elsewhere in that frame is insufficient."
+        "before_generation": "The answering model's public presentation must convey the source chronology for both units through verified unit-to-index metadata or an explicitly bound chronological sequence. Pixels or an unexplained sequence of panel names alone do not establish acquisition order."
       },
-      "failure_code": "visible_support_unverified"
+      "failure_code": "recoverable_order_unverified"
     },
-    "evidence_frame_localization.display_assistance": {
+    "observed_anchor_order.symmetric_choices": {
       "criteria_by_stage": {
-        "before_generation": "Account for an assisted presentation using its original instance binding. A label-bearing caption, answer-linked highlight convention or metadata that singles out the winning unit cannot substitute for visual evidence."
+        "before_generation": "Freeze the source recipe's counterbalanced option order independently of wording. Both unit surfaces must be neutral; withhold winner markers and the evaluator's outcome from the generator request."
       },
-      "failure_code": "display_assistance_unverified"
+      "failure_code": "symmetric_choices_unverified"
     },
-    "evidence_frame_localization.question_json_shape": {
+    "observed_anchor_order.question_json_shape": {
       "criteria_by_stage": {
         "after_generation": "Require exactly the question field in the original JSON object, reject duplicate keys and validate the exact decoded text against the paired grammar output schema and text hygiene policy."
       },
       "failure_code": "invalid_model_response"
     },
-    "evidence_frame_localization.question_semantic_form": {
+    "observed_anchor_order.question_semantic_form": {
       "criteria_by_stage": {
         "after_generation": "The complete text expresses exactly one requested act for the selected operation, including all trailing and coordinated clauses."
       },
       "failure_code": "operation_changed"
     },
-    "evidence_frame_localization.public_roles_grounded": {
+    "observed_anchor_order.public_roles_grounded": {
       "criteria_by_stage": {
         "before_generation": "Resolve every required public role in the selected instance. Validate lexical provenance, authorization for the selected role, projection and text hygiene before dispatch.",
         "after_generation": "Evaluate every clinical phrase and operand in the entire original wording against the licensed role surfaces and their selected referents."
       },
       "failure_code": "public_operand_not_grounded"
     },
-    "evidence_frame_localization.public_referents_unambiguous": {
+    "observed_anchor_order.public_referents_unambiguous": {
       "criteria_by_stage": {
         "before_generation": "Uniquely resolve each public operand to its intended referent or declared collection using the actual presentation.",
         "after_generation": "Resolve each referring expression against the presentation. Hold genuinely ambiguous references for review and reject a definite change of referent."
       },
       "failure_code": "referent_unresolved_or_changed"
     },
-    "evidence_frame_localization.paraphrase_equivalence": {
+    "observed_anchor_order.paraphrase_equivalence": {
       "criteria_by_stage": {
         "after_generation": "Compare every reading with the public projection of the frozen plan using the recovery rules. A definite conflict across all readings rejects. Unresolved meaning, added assertions or ambiguous readings cannot silently pass."
       },
       "failure_code": "plan_not_preserved"
     },
-    "evidence_frame_localization.question_language_quality": {
+    "observed_anchor_order.question_language_quality": {
       "criteria_by_stage": {
         "after_generation": "Require independent full-text English quality under the common policy. Novel syntax is allowed. Reject confirmed errors and refer unresolved wording for review."
       },
       "failure_code": "language_quality_not_passed"
     },
-    "evidence_frame_localization.answer_not_disclosed": {
+    "observed_anchor_order.answer_not_disclosed": {
       "criteria_by_stage": {
-        "before_generation": "Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review.",
-        "after_generation": "Keep the positive-unit set, its canonical answer, per-unit annotations and any clue pointing to a particular winning unit private. Do not select or enumerate individual unit IDs in the question, present an answer as an example, or disclose target roles through captions, geometry, identifiers or filenames. Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review."
+        "before_generation": "Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator.",
+        "after_generation": "Marking a particular option as earlier/later, leaking the answer or its ordering by a hint, exposing the private evaluator or numeric source order in the generated wording, or suggesting one option as the answer. Numeric IDs that are the supplied opaque unit names may still appear. Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator."
       },
       "failure_code": "answer_disclosure"
     },
-    "evidence_frame_localization.generation_preflight": {
+    "observed_anchor_order.generation_preflight": {
       "criteria_by_stage": {
         "before_generation": "Require an admitted profile, matched applicable cell, passing instance checks, a frozen answer and upstream permission. Verify the exact public projection and its screening before any generation call."
       },
@@ -344,22 +353,22 @@
   "required_checks": {
     "registry_ref": "#/check_registry",
     "common": [
-      "evidence_frame_localization.physical_frame_discrimination",
-      "evidence_frame_localization.addressable_unit_map",
-      "evidence_frame_localization.positive_class_to_unit",
-      "evidence_frame_localization.visible_support",
-      "evidence_frame_localization.display_assistance",
-      "evidence_frame_localization.question_json_shape",
-      "evidence_frame_localization.question_semantic_form",
-      "evidence_frame_localization.public_roles_grounded",
-      "evidence_frame_localization.public_referents_unambiguous",
-      "evidence_frame_localization.paraphrase_equivalence",
-      "evidence_frame_localization.question_language_quality",
-      "evidence_frame_localization.answer_not_disclosed",
-      "evidence_frame_localization.generation_preflight"
+      "observed_anchor_order.two_observed_anchors",
+      "observed_anchor_order.strict_same_video_order",
+      "observed_anchor_order.display_support",
+      "observed_anchor_order.recoverable_order",
+      "observed_anchor_order.symmetric_choices",
+      "observed_anchor_order.question_json_shape",
+      "observed_anchor_order.question_semantic_form",
+      "observed_anchor_order.public_roles_grounded",
+      "observed_anchor_order.public_referents_unambiguous",
+      "observed_anchor_order.paraphrase_equivalence",
+      "observed_anchor_order.question_language_quality",
+      "observed_anchor_order.answer_not_disclosed",
+      "observed_anchor_order.generation_preflight"
     ],
     "additional_by_profile": {
-      "evidence_frame_localization.any_one_positive_display_unit.v1": []
+      "observed_anchor_order.select_earlier_anchor.v1": []
     },
     "selection": "Execute the common task checks and the selected profile requirements at their declared stages, together with the inherited common-engine baseline.",
     "acceptance": "Automatic acceptance requires all selected, applicable checks to pass at their declared stages, including the inherited common-engine baseline. A definite candidate violation rejects the wording. If no definite violation has been established but a required decision is unresolved or was not completed, the candidate cannot be accepted and requires review under the common fail-closed reporting policy. Fatal build or execution errors remain errors and block the corresponding action; they are not semantic review verdicts."
@@ -374,10 +383,10 @@
     ],
     "full_text_coverage_required": true,
     "shared_interpretation_consumers": [
-      "evidence_frame_localization.question_semantic_form",
-      "evidence_frame_localization.public_roles_grounded",
-      "evidence_frame_localization.public_referents_unambiguous",
-      "evidence_frame_localization.paraphrase_equivalence"
+      "observed_anchor_order.question_semantic_form",
+      "observed_anchor_order.public_roles_grounded",
+      "observed_anchor_order.public_referents_unambiguous",
+      "observed_anchor_order.paraphrase_equivalence"
     ],
     "consumer_registry_ref": "#/check_registry",
     "comparison_input": "observable projection of the frozen plan and displayed context",
@@ -388,7 +397,8 @@
   "text_hygiene_policy": {
     "applies_to": [
       "public_FINDING_surfaces",
-      "public_DISPLAY_SET_surfaces",
+      "public_OPTION_A_surfaces",
+      "public_OPTION_B_surfaces",
       "decoded_question"
     ],
     "require_nonblank": true,
@@ -414,12 +424,24 @@
     "selected_profile_constants": "The plan_constants object of the selected semantic profile."
   },
   "enumeration": {
-    "unit": "One bound query class and the complete verified selectable display for this profile and recipe.",
-    "alternatives": "Multiple verified positive units extend the alternative answer set of this instance. Distinct renderings of one physical frame do not by themselves establish frame discrimination."
+    "candidate_unit": "The source policy yields one deterministic observed-order pair for the queried finding in an eligible recipe, provided a pair exists.",
+    "finding_selection": "Prefer the subject source label when present among the supported labels, otherwise take the first supported normalized label in the source's stable order.",
+    "pair_selection": "For that finding, sort the supported units by (video identity, original frame index, unit ID), keep one unit per physical frame key and choose the first distinct pair with the same video identity and a strict order. Derive one private comparison, retaining both anchor observations.",
+    "option_order": "Use the deterministic, counterbalanced public option ordering of the source recipe; freeze it across paraphrases. Do not enumerate reversed candidate lists as additional observations.",
+    "scope": "Relative localization over every possible reference and direction belongs to the separate temporal-relative task."
   },
   "answer_disclosure": {
-    "permitted_operands": "The question may name the bound FINDING and the neutral display-set scope. The answering model may see neutrally labelled units throughout the visual presentation.",
-    "forbidden": "Keep the positive-unit set, its canonical answer, per-unit annotations and any clue pointing to a particular winning unit private. Do not select or enumerate individual unit IDs in the question, present an answer as an example, or disclose target roles through captions, geometry, identifiers or filenames.",
-    "checks": "Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review."
+    "permitted_operands": "Name the licensed finding and both neutral option surfaces exactly once each in the frozen neutral order; either option can be the private answer. Earlier is the requested comparison.",
+    "forbidden": "Marking a particular option as earlier/later, leaking the answer or its ordering by a hint, exposing the private evaluator or numeric source order in the generated wording, or suggesting one option as the answer. Numeric IDs that are the supplied opaque unit names may still appear.",
+    "checks": "Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator."
+  },
+  "recognition_policy": {
+    "schema_version": "mmvqa-recognition-policy-v2",
+    "constraints_ref": "#/question_constraints",
+    "full_text_required": true,
+    "ambiguous_or_unresolved": "review",
+    "all_readings_conflict": "rejected",
+    "proven_violation": "rejected",
+    "definite_role": "FINDING"
   }
 }

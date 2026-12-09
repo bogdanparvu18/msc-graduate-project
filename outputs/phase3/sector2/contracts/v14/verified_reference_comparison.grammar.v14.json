@@ -1,8 +1,8 @@
 {
-  "schema_version": "mmvqa-task-grammar-v13",
+  "schema_version": "mmvqa-task-grammar-v14",
   "status": "proposed_for_review",
   "task_id": "verified_reference_comparison",
-  "semantics_file": "verified_reference_comparison.semantics.v13.json",
+  "semantics_file": "verified_reference_comparison.semantics.v14.json",
   "language": "en",
   "generation_mode": "open_paraphrase",
   "binding_roots": {
@@ -462,6 +462,229 @@
       "shortfall": "requested_count minus accepted_count",
       "accepted": "Return validated candidates with the original question, candidate_question_sha256 and audit_id. Compute the question digest from the exact original UTF-8 bytes.",
       "limits": "Separate the wording-selection result from any subsequent authorization to export."
+    }
+  },
+  "recognition": {
+    "schema_version": "mmvqa-question-recognition-v1",
+    "dependencies": [
+      "common_english.recognition.v1.json"
+    ],
+    "entry_rules": {
+      "Compare": {
+        "operation": "select_reference_panel",
+        "polarity": "positive",
+        "response_cardinality": 1,
+        "bindings": [
+          "COMPARISON_SCOPE",
+          "REFERENCE_CRITERION"
+        ]
+      }
+    },
+    "diagnostic_rules": {
+      "NormalityRequest": "normality_judgment_instead_of_verified_reference"
+    },
+    "productions": [
+      {
+        "id": "compare.which_unit_in_comparison_scope_evidence_reference_article_reference_criterion",
+        "symbol": "Compare",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope",
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "compare.in_comparison_scope_comma_ask_one_unit_that_evidence_reference_article_reference_criterion",
+        "symbol": "Compare",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "that", "type": "literal", "text": "that"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope",
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "compare.in_comparison_scope_comma_which_unit_evidence_reference_article_reference_criterion",
+        "symbol": "Compare",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope",
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "compare.which_unit_in_comparison_scope_contains_reference_article_reference_criterion",
+        "symbol": "Compare",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "contains", "type": "literal", "text": "contains"},
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope",
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "compare.in_comparison_scope_comma_which_unit_contains_reference_article_reference_criterion",
+        "symbol": "Compare",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "contains", "type": "literal", "text": "contains"},
+          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope",
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "appearance.looks_normal",
+        "symbol": "Appearance",
+        "children": [
+          {"id": "looks", "type": "literal", "text": "looks"},
+          {"id": "normal", "type": "literal", "text": "normal"}
+        ]
+      },
+      {
+        "id": "appearance.appears_normal",
+        "symbol": "Appearance",
+        "children": [
+          {"id": "appears", "type": "literal", "text": "appears"},
+          {"id": "normal", "type": "literal", "text": "normal"}
+        ]
+      },
+      {
+        "id": "appearance.is_normal",
+        "symbol": "Appearance",
+        "children": [
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "normal", "type": "literal", "text": "normal"}
+        ]
+      },
+      {
+        "id": "normality_request.which_unit_appearance",
+        "symbol": "NormalityRequest",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "appearance", "type": "rule_ref", "ref": "Appearance"}
+        ]
+      },
+      {
+        "id": "normality_request.which_unit_appearance_in_comparison_scope",
+        "symbol": "NormalityRequest",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "appearance", "type": "rule_ref", "ref": "Appearance"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"}
+        ],
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope"
+        }
+      },
+      {
+        "id": "normality_request.which_unit_in_comparison_scope_appearance",
+        "symbol": "NormalityRequest",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "appearance", "type": "rule_ref", "ref": "Appearance"}
+        ],
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope"
+        }
+      },
+      {
+        "id": "normality_request.in_comparison_scope_comma_which_unit_appearance",
+        "symbol": "NormalityRequest",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "appearance", "type": "rule_ref", "ref": "Appearance"}
+        ],
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope"
+        }
+      }
+    ],
+    "dependency_graph": {
+      "operation": "select_reference_panel",
+      "reader": "verified_reference_selection_graph_v1",
+      "lexicon": {
+        "display_verbs": [
+          "displays",
+          "shows",
+          "depicts",
+          "contains"
+        ],
+        "units": [
+          "panel",
+          "frame"
+        ],
+        "scope_prepositions": [
+          "in",
+          "within"
+        ]
+      }
     }
   }
 }
