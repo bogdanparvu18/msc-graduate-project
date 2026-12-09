@@ -19,6 +19,32 @@
     "images": "plural",
     "views": "plural"
   },
+  "display_modifiers": {
+    "primary": "displayed",
+    "alternatives": [
+      "shown",
+      "presented",
+      "available",
+      "visible"
+    ],
+    "plural_only": [
+      "available"
+    ],
+    "units": {
+      "panel": "panels",
+      "frame": "frames"
+    },
+    "aliases": {
+      "frame": {
+        "singular": "image",
+        "plural": "images",
+        "modifiers": [
+          "displayed",
+          "shown"
+        ]
+      }
+    }
+  },
   "productions": [
     {
       "id": "ask.name_v",
