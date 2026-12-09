@@ -406,13 +406,12 @@
     "Only explicit-reference selection is approved for this task. No unlabelled comparator, left/right heuristic, deterioration inference or patient-level normality claim is eligible."
   ],
   "recognition_policy": {
-    "schema_version": "mmvqa-recognition-policy-v1",
+    "schema_version": "mmvqa-recognition-policy-v2",
     "constraints_ref": "#/question_constraints",
     "full_text_required": true,
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": null,
-    "repair_missing_determiner": false
+    "definite_role": null
   }
 }

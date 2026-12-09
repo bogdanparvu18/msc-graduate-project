@@ -426,13 +426,12 @@
     "checks": "Screen the rendered question and the allowed public presentation independently. Public mention of the named finding is required. Distinguish symbolic variables and the public image ID from numeric answers. Reject position hints or regions derived from the reference even without a full coordinate tuple. An uncertain leak requires review."
   },
   "recognition_policy": {
-    "schema_version": "mmvqa-recognition-policy-v1",
+    "schema_version": "mmvqa-recognition-policy-v2",
     "constraints_ref": "#/question_constraints",
     "full_text_required": true,
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": null,
-    "repair_missing_determiner": false
+    "definite_role": null
   }
 }

@@ -423,13 +423,12 @@
     "checks": "Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review."
   },
   "recognition_policy": {
-    "schema_version": "mmvqa-recognition-policy-v1",
+    "schema_version": "mmvqa-recognition-policy-v2",
     "constraints_ref": "#/question_constraints",
     "full_text_required": true,
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": "FINDING",
-    "repair_missing_determiner": true
+    "definite_role": "FINDING"
   }
 }

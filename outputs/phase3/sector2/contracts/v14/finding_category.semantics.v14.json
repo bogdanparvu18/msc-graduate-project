@@ -413,13 +413,12 @@
     "checks": "Screen the exact public projection before dispatch and the whole candidate after generation against the frozen group and its accepted renderings. Evaluate overlap in context. If an authorized alternate query surface avoids actual disclosure and still resolves uniquely, it can be used. Withhold a candidate with confirmed disclosure and send an unresolved possible disclosure to review."
   },
   "recognition_policy": {
-    "schema_version": "mmvqa-recognition-policy-v1",
+    "schema_version": "mmvqa-recognition-policy-v2",
     "constraints_ref": "#/question_constraints",
     "full_text_required": true,
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": "FINDING_TERM",
-    "repair_missing_determiner": true
+    "definite_role": "FINDING_TERM"
   }
 }

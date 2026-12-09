@@ -436,13 +436,12 @@
     "checks": "Screen the entire public generator request and the candidate for answer-directed cues. Permit mentions of both neutral choices symmetrically; reject an asserted or implied ordering between them. The answerer separately needs the authentic public acquisition order bound to both images. Never copy that data into an answer-bearing description for the generator."
   },
   "recognition_policy": {
-    "schema_version": "mmvqa-recognition-policy-v1",
+    "schema_version": "mmvqa-recognition-policy-v2",
     "constraints_ref": "#/question_constraints",
     "full_text_required": true,
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": "FINDING",
-    "repair_missing_determiner": true
+    "definite_role": "FINDING"
   }
 }

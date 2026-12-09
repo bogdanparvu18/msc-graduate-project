@@ -15,12 +15,14 @@ Release-ul se află în `outputs/phase3/sector2/contracts/v14/` și conține cel
 | Schema principală a gramaticii | `mmvqa-task-grammar-v14` |
 | Schema principală semantică | `mmvqa-task-semantics-v14` |
 | Schema internă de recunoaștere | `mmvqa-question-recognition-v1` |
+| Politica de recunoaștere | `mmvqa-recognition-policy-v2` |
+| Interfața validatorului | `mmvqa-v14-recognition-runtime-v2` |
 | Schema gramaticii comune | `mmvqa-common-english-v1` |
 | Manifestul release-ului | `contracts.v14.manifest.json`, `contracts_version: "v14"` |
 
 Dacă repository-ul nu publică un manifest separat, motorul construiește manifestul SHA-256 din cele 15 fișiere verificate față de obiectele Git ale commitului selectat. Auditul se generează la import, nu se completează manual în JSON-urile taskurilor.
 
-Schemele interne își păstrează versiunea deoarece limbajul lor declarativ rămâne același. Motorul verifică explicit schemele principale și asocierea dintre fișiere. Documentele V14 nu sunt acceptate drept documente V13; nu există o retrogradare automată.
+Producțiile gramaticale își păstrează schema. Politica de recunoaștere v2 cere păstrarea textului original și respinge vechea opțiune de rescriere automată. Motorul verifică explicit schemele principale și asocierea dintre fișiere. Documentele V14 nu sunt acceptate drept documente V13; nu există o retrogradare automată.
 
 ## Cele două etape de acceptare
 
@@ -65,9 +67,9 @@ Eșecul salvării blochează rularea. Finalizarea verifică existența auditului
 
 ## Migrarea inventarului și păstrarea comportamentului QA
 
-V14 păstrează operațiile, răspunsurile fixate și regulile lingvistice din PR32. Schimbarea adaugă compatibilitate explicită și dovada acceptării regulilor. Tranzițiile `rejected → review` deja acceptate în PR32 rămân comportamente valide.
+Politica v2 păstrează operațiile și răspunsurile fixate. Un termen autorizat din `FINDING` sau `FINDING_TERM` poate apărea fără determinant. Absența acestuia nu declanșează `review`, `rejected` sau inserarea lui „the”. Articolele prezente, acordul cu subiectul, numărul cadrelor și referințele ambigue se verifică în continuare. La asamblare, textul și digestul întrebării trebuie să coincidă cu originalul primit de la model.
 
-Proiecția pentru census exclude stratul de recunoaștere și auditul său, dar păstrează versiunile principale și numele perechilor V14. Prin urmare, migrarea produce o identitate nouă a inventarului. Nu se normalizează documentele V14 la V13 pentru a reutiliza implicit un inventar vechi.
+Proiecția pentru census exclude stratul de recunoaștere și auditul său, dar păstrează versiunile principale și numele perechilor V14. Migrarea V13 → V14 produce o identitate nouă a inventarului. Schimbarea politicii de recunoaștere în cadrul V14 modifică build-ul de generare și păstrează proiecția contractelor pentru census. Nu se normalizează documentele V14 la V13 pentru a reutiliza implicit un inventar vechi.
 
 Replay-ul unui build istoric folosește commitul codului și commitul contractelor cu care a fost creat. Păstrarea acelor revizii permite reproducerea comportamentului V13. Motorul V14 cere release-ul său complet, inclusiv gramatica comună, identitatea recunoașterii și digestul auditului de acceptare.
 
@@ -78,14 +80,14 @@ Replay-ul unui build istoric folosește commitul codului și commitul contractel
 - Lipsa unei intrări din audit, o intrare suplimentară sau modificarea unei legări sursă/compilat sunt detectate.
 - Modificarea auditului, absența lui sau eșecul persistării blochează acțiunea corespunzătoare.
 - Interfața efectivă a validatorului trebuie să corespundă release-ului acceptat înainte de census sau generare.
-- Întrebările de regresie PR32 păstrează verdictul în V14; versiunea și auditul nu extind vocabularul și nu schimbă sensul întrebărilor.
+- Întrebările acceptate păstrează formularea originală. Politica v2 nu extinde vocabularul autorizat.
 - Identitatea censusului nu depinde de digestul auditului, iar build-ul de generare îl păstrează.
 
 Testele completează verificarea de producție. Raportul vizibil din notebook-ul principal trebuie să arate ce release a fost acceptat, ce reguli au fost compilate și unde poate fi verificat auditul exact al rulării.
 
-## Rezultatele verificării acestei migrații
+## Rezultatele migrării inițiale V13 → V14 cu politica v1
 
-Verificarea din 9 decembrie 2026 a folosit notebookurile efective și contractele locale V14. Baza comparației este commitul PR32 `abf8779f3063d0b5b61245fac356db37143fd92c`. Resursele lingvistice au rămas la versiunile fixate de proiect; transporturile de rețea și LLM au fost blocate în teste.
+Rezultatele din această secțiune se referă la commitul `9ffdfce5`, anterior eliminării rescrierii automate. Verificarea din 9 decembrie 2026 a folosit notebookurile efective și contractele locale V14. Baza comparației este commitul PR32 `abf8779f3063d0b5b61245fac356db37143fd92c`. Resursele lingvistice au rămas la versiunile fixate de proiect; transporturile de rețea și LLM au fost blocate în teste.
 
 | Verificare | Rezultat |
 | --- | ---: |
