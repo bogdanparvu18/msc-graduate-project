@@ -1,11 +1,11 @@
 {
-  "schema_version": "mmvqa-task-semantics-v13",
-  "task_id": "evidence_frame_localization",
-  "grammar_file": "evidence_frame_localization.grammar.v13.json",
+  "schema_version": "mmvqa-task-semantics-v14",
+  "task_id": "optional_spatial_localization",
+  "grammar_file": "optional_spatial_localization.grammar.v14.json",
   "definition_status": "proposed_for_review",
   "grammar_pairing": {
     "required_semantics_root": "this_document",
-    "required_grammar_schema_version": "mmvqa-task-grammar-v13",
+    "required_grammar_schema_version": "mmvqa-task-grammar-v14",
     "require_matching_task_id": true,
     "require_reciprocal_file_references": true,
     "on_mismatched_peer": "block_execution",
@@ -31,7 +31,7 @@
   },
   "source_binding": {
     "source_id": "phase3_sector1",
-    "rule_id": "evidence_frame_v1",
+    "rule_id": "spatial_localization_v1",
     "required_artifacts": {
       "coverage_contract": "Select the applicable evidence-state and variant for this task.",
       "task_contract": "Resolve and enforce the original task, recipe and evidence-state rules.",
@@ -55,7 +55,7 @@
       "artifact_key": "coverage_contract"
     },
     "selection": {
-      "task": "evidence_frame_localization",
+      "task": "optional_spatial_localization",
       "original_policy_code": "A",
       "expected_status": "applicable"
     },
@@ -71,69 +71,76 @@
     "runtime_failure_preserves_original_matrix_status": true
   },
   "task_semantics": {
-    "intent": "Ask for the identifier of any one displayed frame or panel providing positive visual evidence for the specified finding.",
-    "original_sector1_reference": "An explicit positive annotation linked to a displayed frame/panel; geometry is optional.",
+    "intent": "Ask the respondent to locate any one instance of a named, positively supported finding with a single bounding box in original displayed image pixels.",
+    "original_sector1_reference": "Valid same-class geometric reference in the coordinates of the evaluated image.",
     "clinical_slots": [
-      "observed_finding"
+      "indicated_region_finding"
     ],
     "internal_to_public_operation": {
-      "select_one_positive_displayed_unit": "localize_evidence_frame"
+      "localize_one_instance": "localize"
     },
     "scope": "The selected presentation and its verified evidence define the question. Preserve the selected original matrix cell and the public visual referents."
   },
   "profiles": [
     {
-      "profile_id": "evidence_frame_localization.any_one_positive_display_unit.v1",
-      "public_operation": "localize_evidence_frame",
+      "profile_id": "optional_spatial_localization.locate_one_bbox.v1",
+      "public_operation": "localize",
       "plan_constants": {
-        "operation": "select_one_positive_displayed_unit",
-        "answer_type": "evidence_unit",
+        "operation": "localize_one_instance",
+        "answer_type": "bbox",
         "response_cardinality": 1,
-        "polarity": "positive"
+        "polarity": "positive",
+        "coordinate_system": "displayed_original_pixels_xyxy"
       },
       "parameters_schema": {
         "type": "object",
         "properties": {
-          "presentation_id": {
+          "finding_class_id": {
             "type": "string",
-            "minLength": 1,
-            "description": "Trusted identifier of the actual multi-frame display and its unit map."
+            "minLength": 1
           },
-          "query_class_id": {
+          "image_ref": {
             "type": "string",
-            "minLength": 1,
-            "description": "Trusted source class whose public FINDING wording resolves unambiguously for this task."
+            "pattern": "^image_[1-9][0-9]*$"
           }
         },
         "required": [
-          "presentation_id",
-          "query_class_id"
+          "finding_class_id",
+          "image_ref"
         ],
         "additionalProperties": false
       },
       "public_roles": [
-        "FINDING",
-        "DISPLAY_SET"
+        "FINDING_TERM",
+        "SCOPE",
+        "BOX_FORMAT"
       ],
-      "scope_instruction": "Address the entire verified multi-frame presentation using the licensed neutral display-set expression. The requested output names one selectable displayed unit.",
+      "scope_instruction": "Refer to the entire original, unassisted displayed frame by its neutral image reference. Resolve that image to the evaluated physical source frame.",
       "extra_requirements": [
-        "More than one selectable source frame must actually be shown, and at least one selectable unit must have verified positive evidence for this particular finding."
+        "One respondent box localizes any one instance of the named class; all independently supported same-class boxes are eligible evaluation references.",
+        "Use original displayed-image pixel corners in [x1, y1, x2, y2] order. State this convention or use a public response-format surface expressing it unambiguously."
       ],
       "terminology_representation": {
         "type": "existing_concept_references",
         "allow_postcoordination": false
       },
       "public_operand_bindings": {
-        "FINDING": {
+        "FINDING_TERM": {
           "root": "selected_instance_parameters",
           "path": [
-            "query_class_id"
+            "finding_class_id"
           ]
         },
-        "DISPLAY_SET": {
+        "SCOPE": {
           "root": "selected_instance_parameters",
           "path": [
-            "presentation_id"
+            "image_ref"
+          ]
+        },
+        "BOX_FORMAT": {
+          "root": "selected_profile_constants",
+          "path": [
+            "coordinate_system"
           ]
         }
       }
@@ -142,12 +149,16 @@
   "answer_contract": {
     "answer_owner": "trusted_code",
     "answer_generated_by_llm": false,
-    "derivation": "For each selectable unit, resolve its private physical source identity (source video and verified frame index). Match an explicit positive source annotation of the bound query class to that physical frame and to the visible content of the rendered unit. Collect distinct publicly addressable unit IDs with a valid evidence link. Freeze this nonempty set; the respondent need name only one member.",
-    "accepted_values": "Any one public unit identifier in the frozen set, or an authorized unambiguous presentation label for that same unit. If one serialization requires a canonical answer, use the first eligible unit in the actual public display order and preserve the remaining supported unit IDs as equally valid alternatives.",
-    "grading": "Resolve the response to exactly one displayed unit in this presentation and test membership in the frozen positive unit set. A response giving a finding label, coordinates, a timestamp or a list does not satisfy the requested answer type. For an addressable unit outside the known-positive set, return review with no automatic score: the source reference is non-exhaustive and an absent annotation does not license a clinical absence claim.",
-    "answer_policy": "any_one_known_positive",
-    "non_exhaustive": true,
-    "on_unresolved": "Withhold the instance when presentation mapping, queried finding, positive observation or visible support cannot be verified, or when fewer than two physical frames are displayed. Never infer the designated target from a view's filename, ordering or metadata hint.",
+    "derivation": "Bind the subject's verified source class and physical frame to the actual single input. Select every positive truth on that frame with that class and valid source bbox_xyxy. Deduplicate identical ordered corner tuples and sort the reference set deterministically; preserve each contributing annotation identity privately.",
+    "accepted_values": "Return one box as four finite JSON numbers (integer or fractional; booleans and strings are invalid) [x1, y1, x2, y2] in original image pixels. Retain the complete private set in boxes_xyxy. For a deterministic single training surface use its lexicographically first tuple; evaluation accepts a qualifying prediction against any reference. The legacy geometric evaluator may have an empty textual accepted_answers list.",
+    "grading": "When references exist, reject a malformed or out-of-bounds box or an explicitly mismatched class or image. Otherwise compute maximum area intersection-over-union against all valid same-class boxes in the same image. Report the maximum and hits at 0.50 and 0.75 inclusive. The primary pass threshold is 0.50.",
+    "on_unresolved": "A missing, ambiguous or mismatched target, coordinate system or empty valid reference set prevents emission. Missing ground truth is unevaluated, never zero IoU. Keep the source matrix verdict and preserve other tasks' eligibility.",
+    "coordinate_system": "displayed_original_pixels_xyxy",
+    "box_validity": "0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height; x increases to the right and y down from the top-left. Use widths x2-x1 and heights y2-y1 for IoU.",
+    "iou_thresholds": [
+      0.5,
+      0.75
+    ],
     "freeze_before_generation": [
       "selected task and operation parameters",
       "answer and eligible reference alternatives",
@@ -166,32 +177,29 @@
       "operation",
       "presentation_recipe",
       "stable_physical_presentation",
-      "bound query class",
-      "presentation recipe",
-      "ordered displayed physical frame identities and rendering geometry",
-      "public unit-to-position mapping",
-      "positive per-class evidence identities"
+      "queried source class ID",
+      "evaluated physical frame identity",
+      "native image coordinate system and dimensions",
+      "supported same-class ground-truth geometry and contributing observation identities"
     ],
     "overlapping_evidence_states": "Preserve provenance for every supporting matched cell; overlapping states alone do not create a new semantic instance. Retain distinct public operands and physical evidence in the semantic key.",
-    "wording_variation_policy_ref": "evidence_frame_localization.grammar.v13.json#/variation_policy"
+    "wording_variation_policy_ref": "optional_spatial_localization.grammar.v14.json#/variation_policy"
   },
   "question_constraints": {
-    "required_meaning": "Ask for the identifier of any one displayed frame or panel providing positive visual evidence for the specified finding.",
+    "required_meaning": "Ask the respondent to locate any one instance of a named, positively supported finding with a single bounding box in original displayed image pixels.",
     "recoverable_from_question": [
-      "public operation",
-      "positive polarity",
-      "exact queried finding",
-      "reference to the whole displayed candidate set",
-      "one displayed frame or panel as the response",
-      "absence of ordering, coordinate, ranking or diagnostic requests"
+      "localize operation",
+      "queried finding",
+      "evaluated image",
+      "one positive instance",
+      "one bbox in native pixels",
+      "xyxy coordinate order"
     ],
     "preserved_by_trusted_runtime": [
-      "physical source keys",
-      "annotation and mapping IDs",
-      "positive unit set",
-      "selected canonical unit ID",
-      "per-unit evidence links",
-      "proof of source-to-render visibility"
+      "same-class reference boxes",
+      "source annotation and physical frame identities",
+      "frozen output grounding and grading data",
+      "maximum IoU of a submitted prediction"
     ],
     "disclosure_policy_ref": "#/answer_disclosure",
     "full_text_coverage_required": true,
@@ -204,16 +212,20 @@
       "SNOMED_CT"
     ],
     "language": "en",
-    "task_policy": "FINDING is a public query operand. Its original verified source label or an exact interchangeable English expression from MST, CEST or SNOMED CT requires authorization for this class, instance and public query role. A private answer-equivalent approval alone cannot license a public expression. DISPLAY_SET is neutral presentation vocabulary.",
+    "task_policy": "FINDING_TERM is a permitted operand. Resolve its surface against the approved original class or approved exact, context-applicable English equivalents for the localization-query role. An unrelated class, broader category, inferred morphology, or an answer-role approval alone cannot substitute. Geometry and image references are neutral task and presentation roles.",
     "approval_authority": "existing_sector1_approvals",
     "public_role_sources": {
-      "FINDING": {
+      "FINDING_TERM": {
         "type": "query_finding",
-        "eligibility": "Licensed English noun phrase for the exact queried finding class; its concept and role must be unambiguous in public context."
+        "eligibility": "A public, unambiguous English surface approved for the named positive finding class in the localization query."
       },
-      "DISPLAY_SET": {
+      "SCOPE": {
         "type": "displayed_reference",
-        "eligibility": "Neutral collective reference to all selectable frames or panels in the actual presentation. The phrase must not point to a winning unit."
+        "eligibility": "A neutral public reference resolving to exactly the single original full image in its native coordinate system."
+      },
+      "BOX_FORMAT": {
+        "type": "public_task_operand",
+        "eligibility": "An instance-independent public instruction requesting one axis-aligned original-image pixel bounding box in xyxy order. Symbols x1, y1, x2 and y2 denote coordinate variables."
       }
     },
     "compiled_registry": {
@@ -248,93 +260,85 @@
   "visibility": {
     "public": "Only the selected public operation, response cardinality, polarity and eligible role surfaces are variable generator inputs. Use the verified presentation accessible to the eventual respondent for visual disambiguation.",
     "private": [
-      "physical source keys",
-      "annotation and mapping IDs",
-      "positive unit set",
-      "selected canonical unit ID",
-      "per-unit evidence links",
-      "proof of source-to-render visibility"
+      "same-class reference boxes",
+      "source annotation and physical frame identities",
+      "frozen output grounding and grading data",
+      "maximum IoU of a submitted prediction"
     ],
     "screen": "Screen the full assembled public request before dispatch and the complete wording after generation. Apply the selected task’s disclosure policy separately from the ordinary meaning of its public operands.",
     "on_unresolved_possible_disclosure": "review"
   },
   "check_registry": {
-    "evidence_frame_localization.physical_frame_discrimination": {
+    "optional_spatial_localization.unassisted_original_frame": {
       "criteria_by_stage": {
-        "before_generation": "After resolving repeated renderings by original (video identity, frame index), at least two distinct physical frames are displayed. Multiple panels cut from one frame do not pass."
+        "before_generation": "Require the full, unassisted recipe, exactly one displayed original-source unit with operation full, no panel transform and physical frame identity equal to the subject. Verify native width and height from the actual supplied input. Geometry for a transformed or assisted view cannot substitute."
       },
-      "failure_code": "physical_frame_discrimination_unverified"
+      "failure_code": "unassisted_original_frame_unverified"
     },
-    "evidence_frame_localization.addressable_unit_map": {
+    "optional_spatial_localization.same_class_observation": {
       "criteria_by_stage": {
-        "before_generation": "The answering model receives the exact frozen images and display labels. Every candidate unit has one public identifier that maps unambiguously to one displayed position and its source frame; resolve aliases only through this presentation."
+        "before_generation": "Bind the named finding and its public surface to the same resolved class as the original positive frame annotation using the verified instance evidence. A missing clinical_group does not invalidate a class with verified positive geometry."
       },
-      "failure_code": "addressable_unit_map_unverified"
+      "failure_code": "same_class_observation_unverified"
     },
-    "evidence_frame_localization.positive_class_to_unit": {
+    "optional_spatial_localization.native_geometry_set": {
       "criteria_by_stage": {
-        "before_generation": "For every accepted unit, retain a class-specific positive annotation and source-to-render binding for the named finding. Use class identity, not a shared group or a visually similar neighbouring frame. Retain all verified alternatives."
+        "before_generation": "Bind every retained reference box to a source annotation, source frame and class; validate finite native-pixel corner order and bounds against the actual width and height. Exclude boxes of other classes and invalid geometries. A malformed box on its own does not invalidate a different valid, independently supported box for the queried class. Require at least one valid same-class box; a frame label or a neighboring frame’s box is insufficient."
       },
-      "failure_code": "positive_class_to_unit_unverified"
+      "failure_code": "native_geometry_set_unverified"
     },
-    "evidence_frame_localization.visible_support": {
+    "optional_spatial_localization.answer_free_display": {
       "criteria_by_stage": {
-        "before_generation": "An uncropped positive source frame may support a unit without a box. If a rendering excludes part of a source frame, establish that supporting content is retained using verified geometry or explicit render-specific evidence. A positive annotation elsewhere in that frame is insufficient."
+        "before_generation": "Validate that the pixels, caption and neutral image designation shown to the respondent provide the original view without annotation marks, bounding boxes, derived crops or positional labels that identify a target region."
       },
-      "failure_code": "visible_support_unverified"
+      "failure_code": "answer_free_display_unverified"
     },
-    "evidence_frame_localization.display_assistance": {
-      "criteria_by_stage": {
-        "before_generation": "Account for an assisted presentation using its original instance binding. A label-bearing caption, answer-linked highlight convention or metadata that singles out the winning unit cannot substitute for visual evidence."
-      },
-      "failure_code": "display_assistance_unverified"
-    },
-    "evidence_frame_localization.question_json_shape": {
+    "optional_spatial_localization.question_json_shape": {
       "criteria_by_stage": {
         "after_generation": "Require exactly the question field in the original JSON object, reject duplicate keys and validate the exact decoded text against the paired grammar output schema and text hygiene policy."
       },
       "failure_code": "invalid_model_response"
     },
-    "evidence_frame_localization.question_semantic_form": {
+    "optional_spatial_localization.question_semantic_form": {
       "criteria_by_stage": {
         "after_generation": "The complete text expresses exactly one requested act for the selected operation, including all trailing and coordinated clauses."
       },
       "failure_code": "operation_changed"
     },
-    "evidence_frame_localization.public_roles_grounded": {
+    "optional_spatial_localization.public_roles_grounded": {
       "criteria_by_stage": {
         "before_generation": "Resolve every required public role in the selected instance. Validate lexical provenance, authorization for the selected role, projection and text hygiene before dispatch.",
         "after_generation": "Evaluate every clinical phrase and operand in the entire original wording against the licensed role surfaces and their selected referents."
       },
       "failure_code": "public_operand_not_grounded"
     },
-    "evidence_frame_localization.public_referents_unambiguous": {
+    "optional_spatial_localization.public_referents_unambiguous": {
       "criteria_by_stage": {
         "before_generation": "Uniquely resolve each public operand to its intended referent or declared collection using the actual presentation.",
         "after_generation": "Resolve each referring expression against the presentation. Hold genuinely ambiguous references for review and reject a definite change of referent."
       },
       "failure_code": "referent_unresolved_or_changed"
     },
-    "evidence_frame_localization.paraphrase_equivalence": {
+    "optional_spatial_localization.paraphrase_equivalence": {
       "criteria_by_stage": {
         "after_generation": "Compare every reading with the public projection of the frozen plan using the recovery rules. A definite conflict across all readings rejects. Unresolved meaning, added assertions or ambiguous readings cannot silently pass."
       },
       "failure_code": "plan_not_preserved"
     },
-    "evidence_frame_localization.question_language_quality": {
+    "optional_spatial_localization.question_language_quality": {
       "criteria_by_stage": {
         "after_generation": "Require independent full-text English quality under the common policy. Novel syntax is allowed. Reject confirmed errors and refer unresolved wording for review."
       },
       "failure_code": "language_quality_not_passed"
     },
-    "evidence_frame_localization.answer_not_disclosed": {
+    "optional_spatial_localization.answer_not_disclosed": {
       "criteria_by_stage": {
-        "before_generation": "Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review.",
-        "after_generation": "Keep the positive-unit set, its canonical answer, per-unit annotations and any clue pointing to a particular winning unit private. Do not select or enumerate individual unit IDs in the question, present an answer as an example, or disclose target roles through captions, geometry, identifiers or filenames. Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review."
+        "before_generation": "Screen the rendered question and the allowed public presentation independently. Public mention of the named finding is required. Distinguish symbolic variables and the public image ID from numeric answers. Reject position hints or regions derived from the reference even without a full coordinate tuple. An uncertain leak requires review.",
+        "after_generation": "Reference or hinted coordinate values, a known corner, point or extent, a target quadrant or direction, reference box count, a drawn box, answer-bearing region labels and private annotation metadata. Screen the rendered question and the allowed public presentation independently. Public mention of the named finding is required. Distinguish symbolic variables and the public image ID from numeric answers. Reject position hints or regions derived from the reference even without a full coordinate tuple. An uncertain leak requires review."
       },
       "failure_code": "answer_disclosure"
     },
-    "evidence_frame_localization.generation_preflight": {
+    "optional_spatial_localization.generation_preflight": {
       "criteria_by_stage": {
         "before_generation": "Require an admitted profile, matched applicable cell, passing instance checks, a frozen answer and upstream permission. Verify the exact public projection and its screening before any generation call."
       },
@@ -344,22 +348,21 @@
   "required_checks": {
     "registry_ref": "#/check_registry",
     "common": [
-      "evidence_frame_localization.physical_frame_discrimination",
-      "evidence_frame_localization.addressable_unit_map",
-      "evidence_frame_localization.positive_class_to_unit",
-      "evidence_frame_localization.visible_support",
-      "evidence_frame_localization.display_assistance",
-      "evidence_frame_localization.question_json_shape",
-      "evidence_frame_localization.question_semantic_form",
-      "evidence_frame_localization.public_roles_grounded",
-      "evidence_frame_localization.public_referents_unambiguous",
-      "evidence_frame_localization.paraphrase_equivalence",
-      "evidence_frame_localization.question_language_quality",
-      "evidence_frame_localization.answer_not_disclosed",
-      "evidence_frame_localization.generation_preflight"
+      "optional_spatial_localization.unassisted_original_frame",
+      "optional_spatial_localization.same_class_observation",
+      "optional_spatial_localization.native_geometry_set",
+      "optional_spatial_localization.answer_free_display",
+      "optional_spatial_localization.question_json_shape",
+      "optional_spatial_localization.question_semantic_form",
+      "optional_spatial_localization.public_roles_grounded",
+      "optional_spatial_localization.public_referents_unambiguous",
+      "optional_spatial_localization.paraphrase_equivalence",
+      "optional_spatial_localization.question_language_quality",
+      "optional_spatial_localization.answer_not_disclosed",
+      "optional_spatial_localization.generation_preflight"
     ],
     "additional_by_profile": {
-      "evidence_frame_localization.any_one_positive_display_unit.v1": []
+      "optional_spatial_localization.locate_one_bbox.v1": []
     },
     "selection": "Execute the common task checks and the selected profile requirements at their declared stages, together with the inherited common-engine baseline.",
     "acceptance": "Automatic acceptance requires all selected, applicable checks to pass at their declared stages, including the inherited common-engine baseline. A definite candidate violation rejects the wording. If no definite violation has been established but a required decision is unresolved or was not completed, the candidate cannot be accepted and requires review under the common fail-closed reporting policy. Fatal build or execution errors remain errors and block the corresponding action; they are not semantic review verdicts."
@@ -374,10 +377,10 @@
     ],
     "full_text_coverage_required": true,
     "shared_interpretation_consumers": [
-      "evidence_frame_localization.question_semantic_form",
-      "evidence_frame_localization.public_roles_grounded",
-      "evidence_frame_localization.public_referents_unambiguous",
-      "evidence_frame_localization.paraphrase_equivalence"
+      "optional_spatial_localization.question_semantic_form",
+      "optional_spatial_localization.public_roles_grounded",
+      "optional_spatial_localization.public_referents_unambiguous",
+      "optional_spatial_localization.paraphrase_equivalence"
     ],
     "consumer_registry_ref": "#/check_registry",
     "comparison_input": "observable projection of the frozen plan and displayed context",
@@ -387,8 +390,9 @@
   },
   "text_hygiene_policy": {
     "applies_to": [
-      "public_FINDING_surfaces",
-      "public_DISPLAY_SET_surfaces",
+      "public_FINDING_TERM_surfaces",
+      "public_SCOPE_surfaces",
+      "public_BOX_FORMAT_surfaces",
       "decoded_question"
     ],
     "require_nonblank": true,
@@ -414,13 +418,12 @@
     "selected_profile_constants": "The plan_constants object of the selected semantic profile."
   },
   "enumeration": {
-    "unit": "One bound query class and the complete verified selectable display for this profile and recipe.",
-    "alternatives": "Multiple verified positive units extend the alternative answer set of this instance. Distinct renderings of one physical frame do not by themselves establish frame discrimination."
+    "candidate_unit": "One selected profile with verified public operands and an eligible evidence-supported answer in its original Sector 1 cell."
   },
   "answer_disclosure": {
-    "permitted_operands": "The question may name the bound FINDING and the neutral display-set scope. The answering model may see neutrally labelled units throughout the visual presentation.",
-    "forbidden": "Keep the positive-unit set, its canonical answer, per-unit annotations and any clue pointing to a particular winning unit private. Do not select or enumerate individual unit IDs in the question, present an answer as an example, or disclose target roles through captions, geometry, identifiers or filenames.",
-    "checks": "Screen dynamic surfaces and the full public request before generation and the entire resulting question afterwards. Resolve unit labels and positional descriptions against the actual layout, including indirect and negated suggestions. The permitted query class is not the answer to frame localization. An unresolved potential identifying clue requires review."
+    "permitted_operands": "The named finding, a neutral reference to the full image, symbolic corner variables, native pixel units and single-box response format.",
+    "forbidden": "Reference or hinted coordinate values, a known corner, point or extent, a target quadrant or direction, reference box count, a drawn box, answer-bearing region labels and private annotation metadata.",
+    "checks": "Screen the rendered question and the allowed public presentation independently. Public mention of the named finding is required. Distinguish symbolic variables and the public image ID from numeric answers. Reject position hints or regions derived from the reference even without a full coordinate tuple. An uncertain leak requires review."
   },
   "recognition_policy": {
     "schema_version": "mmvqa-recognition-policy-v1",
@@ -429,7 +432,7 @@
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": "FINDING",
-    "repair_missing_determiner": true
+    "definite_role": null,
+    "repair_missing_determiner": false
   }
 }

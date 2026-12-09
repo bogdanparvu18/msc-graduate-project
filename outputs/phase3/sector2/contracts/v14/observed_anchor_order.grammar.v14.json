@@ -1,8 +1,8 @@
 {
-  "schema_version": "mmvqa-task-grammar-v13",
+  "schema_version": "mmvqa-task-grammar-v14",
   "status": "proposed_for_review",
   "task_id": "observed_anchor_order",
-  "semantics_file": "observed_anchor_order.semantics.v13.json",
+  "semantics_file": "observed_anchor_order.semantics.v14.json",
   "language": "en",
   "generation_mode": "open_paraphrase",
   "binding_roots": {

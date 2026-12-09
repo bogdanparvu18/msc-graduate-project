@@ -1,8 +1,8 @@
 {
-  "schema_version": "mmvqa-task-grammar-v13",
+  "schema_version": "mmvqa-task-grammar-v14",
   "status": "proposed_for_review",
   "task_id": "finding_category",
-  "semantics_file": "finding_category.semantics.v13.json",
+  "semantics_file": "finding_category.semantics.v14.json",
   "language": "en",
   "generation_mode": "open_paraphrase",
   "binding_roots": {

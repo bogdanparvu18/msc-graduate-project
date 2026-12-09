@@ -1,11 +1,11 @@
 {
-  "schema_version": "mmvqa-task-semantics-v13",
+  "schema_version": "mmvqa-task-semantics-v14",
   "task_id": "finding_identification",
-  "grammar_file": "finding_identification.grammar.v13.json",
+  "grammar_file": "finding_identification.grammar.v14.json",
   "definition_status": "proposed_for_review",
   "grammar_pairing": {
     "required_semantics_root": "this_document",
-    "required_grammar_schema_version": "mmvqa-task-grammar-v13",
+    "required_grammar_schema_version": "mmvqa-task-grammar-v14",
     "require_matching_task_id": true,
     "require_reciprocal_file_references": true,
     "on_mismatched_peer": "block_execution",
@@ -213,7 +213,7 @@
       "distinct valid English paraphrases on the same physical evidence"
     ],
     "scope_id_semantics": "parameters.scope_id selects a public scope within this presentation. Its display label alone cannot identify the same physical scope across runs.",
-    "wording_variation_policy_ref": "finding_identification.grammar.v13.json#/variation_policy"
+    "wording_variation_policy_ref": "finding_identification.grammar.v14.json#/variation_policy"
   },
   "question_constraints": {
     "required_meaning": "One naming or identification request compatible with the selected profile and frozen scope. A positive-plan match requires coverage of the complete text, including coordinated or trailing clauses.",

@@ -9,3 +9,8 @@ This directory contains the published Phase 3 outputs, organized by sector. Each
 ## Architecture mind maps
 
 - [Sector 2 — Article-validation flow](mindmaps/article_validation_flow.md): original diagram and editable Mermaid source connecting the clinical vocabulary, linguistic resources and candidate-validation outcomes.
+
+## Sector 2 contract acceptance
+
+- [V14 — explicit engine acceptance and audit](sector2/V14_ACCEPTANCE_AUDIT.md): supported contract versions, rule compilation coverage, runtime compatibility checks, persisted receipts and migration guidance.
+
