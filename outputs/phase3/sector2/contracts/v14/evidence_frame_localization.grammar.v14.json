@@ -728,6 +728,119 @@
         "exports": {
           "DISPLAY_SET": "display_set"
         }
+      },
+      {
+        "id": "frame_selection.which_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_selection.which_of_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_selection.which_one_of_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_selection.which_unit_of_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_perception.can_you_see_finding",
+        "symbol": "FramePerception",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "see", "type": "literal", "text": "see"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ]
+      },
+      {
+        "id": "frame_perception.can_you_spot_finding",
+        "symbol": "FramePerception",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "spot", "type": "literal", "text": "spot"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ]
+      },
+      {
+        "id": "frame_perception.can_you_observe_finding",
+        "symbol": "FramePerception",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "observe", "type": "literal", "text": "observe"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ]
+      },
+      {
+        "id": "frame_perception.can_finding_be_seen",
+        "symbol": "FramePerception",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "be", "type": "literal", "text": "be"},
+          {"id": "seen", "type": "literal", "text": "seen"}
+        ]
+      },
+      {
+        "id": "frame.in_frame_selection_frame_perception",
+        "symbol": "Frame",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "frame_selection", "type": "rule_ref", "ref": "FrameSelection"},
+          {"id": "frame_perception", "type": "rule_ref", "ref": "FramePerception"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "frame.frame_selection_frame_perception_in",
+        "symbol": "Frame",
+        "children": [
+          {"id": "frame_selection", "type": "rule_ref", "ref": "FrameSelection"},
+          {"id": "frame_perception", "type": "rule_ref", "ref": "FramePerception"},
+          {"id": "in", "type": "literal", "text": "in"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
       }
     ],
     "dependency_graph": {
@@ -753,7 +866,9 @@
           "shows",
           "depicts",
           "contains",
-          "identifies"
+          "identifies",
+          "displays",
+          "exhibits"
         ],
         "evidence_only_verbs": [
           "provides"
