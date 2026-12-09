@@ -642,7 +642,7 @@
         "id": "relative_unit.which_unit",
         "symbol": "RelativeUnit",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "which", "type": "rule_ref", "ref": "RelativeWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"}
         ]
       },
@@ -650,7 +650,7 @@
         "id": "relative_unit.which_one_unit",
         "symbol": "RelativeUnit",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "which", "type": "rule_ref", "ref": "RelativeWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"}
         ]
@@ -659,9 +659,23 @@
         "id": "relative_unit.which_single_unit",
         "symbol": "RelativeUnit",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "which", "type": "rule_ref", "ref": "RelativeWhich"},
           {"id": "single", "type": "literal", "text": "single"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"}
+        ]
+      },
+      {
+        "id": "relative_which.which",
+        "symbol": "RelativeWhich",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"}
+        ]
+      },
+      {
+        "id": "relative_which.ask_which",
+        "symbol": "RelativeWhich",
+        "children": [
+          {"id": "ask_which", "type": "rule_ref", "ref": "AskWhich"}
         ]
       },
       {
@@ -691,7 +705,7 @@
         "id": "relative.which_one_of_the_displayed_frames_in_scope_evidence_finding_direction_reference",
         "symbol": "Relative",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "the", "type": "literal", "text": "the"},
@@ -794,7 +808,7 @@
         "symbol": "Relative",
         "children": [
           {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "showing", "type": "literal", "text": "showing"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"},

@@ -490,7 +490,7 @@
         "id": "frame.which_one_of_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
@@ -508,7 +508,7 @@
         "id": "frame.which_of_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
@@ -525,7 +525,7 @@
         "id": "frame.which_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -541,7 +541,7 @@
         "id": "frame.which_display_set_is_evidence_participle_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
           {"id": "is", "type": "literal", "text": "is"},
           {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
@@ -562,7 +562,7 @@
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -582,7 +582,7 @@
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -601,7 +601,7 @@
           {"id": "from", "type": "literal", "text": "from"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -620,7 +620,7 @@
           {"id": "from", "type": "literal", "text": "from"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -679,7 +679,7 @@
           {"id": "among", "type": "literal", "text": "among"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -698,7 +698,7 @@
           {"id": "in", "type": "literal", "text": "in"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}

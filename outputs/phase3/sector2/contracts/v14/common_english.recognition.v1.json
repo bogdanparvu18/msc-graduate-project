@@ -13,9 +13,11 @@
     "panel": "singular",
     "frame": "singular",
     "image": "singular",
+    "view": "singular",
     "panels": "plural",
     "frames": "plural",
-    "images": "plural"
+    "images": "plural",
+    "views": "plural"
   },
   "productions": [
     {
@@ -85,6 +87,25 @@
       ]
     },
     {
+      "id": "ask.would_you_name_v",
+      "symbol": "Ask",
+      "children": [
+        {"id": "would", "type": "literal", "text": "would"},
+        {"id": "you", "type": "literal", "text": "you"},
+        {"id": "name_v", "type": "rule_ref", "ref": "NameV"}
+      ]
+    },
+    {
+      "id": "ask.would_you_please_name_v",
+      "symbol": "Ask",
+      "children": [
+        {"id": "would", "type": "literal", "text": "would"},
+        {"id": "you", "type": "literal", "text": "you"},
+        {"id": "please", "type": "literal", "text": "please"},
+        {"id": "name_v", "type": "rule_ref", "ref": "NameV"}
+      ]
+    },
+    {
       "id": "name_v.name",
       "symbol": "NameV",
       "children": [
@@ -96,6 +117,74 @@
       "symbol": "NameV",
       "children": [
         {"id": "identify", "type": "literal", "text": "identify"}
+      ]
+    },
+    {
+      "id": "name_v.indicate",
+      "symbol": "NameV",
+      "children": [
+        {"id": "indicate", "type": "literal", "text": "indicate"}
+      ]
+    },
+    {
+      "id": "name_v.specify",
+      "symbol": "NameV",
+      "children": [
+        {"id": "specify", "type": "literal", "text": "specify"}
+      ]
+    },
+    {
+      "id": "name_v.state",
+      "symbol": "NameV",
+      "children": [
+        {"id": "state", "type": "literal", "text": "state"}
+      ]
+    },
+    {
+      "id": "name_v.tell_me",
+      "symbol": "NameV",
+      "children": [
+        {"id": "tell", "type": "literal", "text": "tell"},
+        {"id": "me", "type": "literal", "text": "me"}
+      ]
+    },
+    {
+      "id": "name_v.point_out",
+      "symbol": "NameV",
+      "children": [
+        {"id": "point", "type": "literal", "text": "point"},
+        {"id": "out", "type": "literal", "text": "out"}
+      ]
+    },
+    {
+      "id": "ask_which.tell_me_which",
+      "symbol": "AskWhich",
+      "children": [
+        {"id": "tell", "type": "literal", "text": "tell"},
+        {"id": "me", "type": "literal", "text": "me"},
+        {"id": "which", "type": "literal", "text": "which"}
+      ]
+    },
+    {
+      "id": "ask_which.indicate_which",
+      "symbol": "AskWhich",
+      "children": [
+        {"id": "indicate", "type": "literal", "text": "indicate"},
+        {"id": "which", "type": "literal", "text": "which"}
+      ]
+    },
+    {
+      "id": "select_which.which",
+      "symbol": "SelectWhich",
+      "children": [
+        {"id": "which", "type": "literal", "text": "which"}
+      ]
+    },
+    {
+      "id": "select_which.ask_which",
+      "symbol": "SelectWhich",
+      "children": [
+        {"id": "ask_which", "type": "rule_ref", "ref": "AskWhich"}
       ]
     },
     {
@@ -174,6 +263,27 @@
       "symbol": "Visible",
       "children": [
         {"id": "pictured", "type": "literal", "text": "pictured"}
+      ]
+    },
+    {
+      "id": "visible.observed",
+      "symbol": "Visible",
+      "children": [
+        {"id": "observed", "type": "literal", "text": "observed"}
+      ]
+    },
+    {
+      "id": "visible.displayed",
+      "symbol": "Visible",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"}
+      ]
+    },
+    {
+      "id": "visible.present",
+      "symbol": "Visible",
+      "children": [
+        {"id": "present", "type": "literal", "text": "present"}
       ]
     },
     {
@@ -337,6 +447,36 @@
       ]
     },
     {
+      "id": "unit.image",
+      "symbol": "Unit",
+      "children": [
+        {"id": "image", "type": "literal", "text": "image"}
+      ]
+    },
+    {
+      "id": "unit.displayed_image",
+      "symbol": "Unit",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "image", "type": "literal", "text": "image"}
+      ]
+    },
+    {
+      "id": "unit.view",
+      "symbol": "Unit",
+      "children": [
+        {"id": "view", "type": "literal", "text": "view"}
+      ]
+    },
+    {
+      "id": "unit.displayed_view",
+      "symbol": "Unit",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "view", "type": "literal", "text": "view"}
+      ]
+    },
+    {
       "id": "evidence.shows",
       "symbol": "Evidence",
       "children": [
@@ -400,6 +540,27 @@
       ]
     },
     {
+      "id": "evidence.displays",
+      "symbol": "Evidence",
+      "children": [
+        {"id": "displays", "type": "literal", "text": "displays"}
+      ]
+    },
+    {
+      "id": "evidence.exhibits",
+      "symbol": "Evidence",
+      "children": [
+        {"id": "exhibits", "type": "literal", "text": "exhibits"}
+      ]
+    },
+    {
+      "id": "evidence.contains",
+      "symbol": "Evidence",
+      "children": [
+        {"id": "contains", "type": "literal", "text": "contains"}
+      ]
+    },
+    {
       "id": "finding.article_finding",
       "symbol": "Finding",
       "children": [
@@ -441,6 +602,36 @@
       "children": [
         {"id": "displayed", "type": "literal", "text": "displayed"},
         {"id": "frames", "type": "literal", "text": "frames"}
+      ]
+    },
+    {
+      "id": "unit_plural.images",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "images", "type": "literal", "text": "images"}
+      ]
+    },
+    {
+      "id": "unit_plural.displayed_images",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "images", "type": "literal", "text": "images"}
+      ]
+    },
+    {
+      "id": "unit_plural.views",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "views", "type": "literal", "text": "views"}
+      ]
+    },
+    {
+      "id": "unit_plural.displayed_views",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "views", "type": "literal", "text": "views"}
       ]
     }
   ],
@@ -527,7 +718,9 @@
             "@finding_term",
             "finding",
             "frame",
-            "panel"
+            "panel",
+            "image",
+            "view"
           ]
         ],
         [
@@ -537,7 +730,10 @@
             "give",
             "identify",
             "show",
-            "locate"
+            "locate",
+            "indicate",
+            "specify",
+            "state"
           ],
           [
             "all",
@@ -552,7 +748,10 @@
             "give",
             "identify",
             "show",
-            "locate"
+            "locate",
+            "indicate",
+            "specify",
+            "state"
           ],
           "them",
           [
@@ -564,6 +763,44 @@
         [
           "how",
           "many"
+        ],
+        [
+          "tell",
+          "me",
+          [
+            "all",
+            "both",
+            "many"
+          ]
+        ],
+        [
+          "tell",
+          "me",
+          "them",
+          [
+            "all",
+            "both",
+            "many"
+          ]
+        ],
+        [
+          "point",
+          "out",
+          [
+            "all",
+            "both",
+            "many"
+          ]
+        ],
+        [
+          "point",
+          "out",
+          "them",
+          [
+            "all",
+            "both",
+            "many"
+          ]
         ]
       ],
       "ranking_or_uniqueness": [
@@ -622,7 +859,24 @@
           ]
         ],
         [
-          "give",
+          [
+            "give",
+            "indicate",
+            "specify",
+            "state"
+          ],
+          "its",
+          "location"
+        ],
+        [
+          "tell",
+          "me",
+          "its",
+          "location"
+        ],
+        [
+          "point",
+          "out",
           "its",
           "location"
         ]
@@ -654,6 +908,8 @@
             "the",
             "panel",
             "frame",
+            "image",
+            "view",
             "this",
             "that",
             "there"
@@ -672,6 +928,10 @@
             "panels",
             "frame",
             "frames",
+            "image",
+            "images",
+            "view",
+            "views",
             "@option_a",
             "@option_b"
           ]
@@ -697,7 +957,9 @@
         [
           [
             "panel",
-            "frame"
+            "frame",
+            "image",
+            "view"
           ],
           "$label"
         ]
@@ -706,7 +968,9 @@
         [
           [
             "panel",
-            "frame"
+            "frame",
+            "image",
+            "view"
           ],
           "$label",
           "is",

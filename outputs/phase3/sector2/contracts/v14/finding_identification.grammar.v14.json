@@ -1241,10 +1241,25 @@
         ]
       },
       {
-        "id": "embedded_identify_wh.which_kind_you_see",
+        "id": "embedded_lead.tell_me_which",
+        "symbol": "EmbeddedLead",
+        "children": [
+          {"id": "tell_me", "type": "rule_ref", "ref": "TellMe"},
+          {"id": "which", "type": "rule_ref", "ref": "Which"}
+        ]
+      },
+      {
+        "id": "embedded_lead.ask_which",
+        "symbol": "EmbeddedLead",
+        "children": [
+          {"id": "ask_which", "type": "rule_ref", "ref": "AskWhich"}
+        ]
+      },
+      {
+        "id": "embedded_identify_wh.embedded_lead_kind_you_see",
         "symbol": "EmbeddedIdentifyWh",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "you", "type": "literal", "text": "you"},
           {"id": "see", "type": "literal", "text": "see"}
@@ -1254,10 +1269,10 @@
         }
       },
       {
-        "id": "embedded_identify_wh.which_kind_you_can_identify",
+        "id": "embedded_identify_wh.embedded_lead_kind_you_can_identify",
         "symbol": "EmbeddedIdentifyWh",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "you", "type": "literal", "text": "you"},
           {"id": "can", "type": "literal", "text": "can"},
@@ -1268,10 +1283,10 @@
         }
       },
       {
-        "id": "embedded_identify_wh.which_kind_is_visible",
+        "id": "embedded_identify_wh.embedded_lead_kind_is_visible",
         "symbol": "EmbeddedIdentifyWh",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "is", "type": "literal", "text": "is"},
           {"id": "visible", "type": "rule_ref", "ref": "Visible"}
@@ -1330,10 +1345,9 @@
         }
       },
       {
-        "id": "identify.tell_me_embedded_identify_wh_in_scope",
+        "id": "identify.embedded_identify_wh_in_scope",
         "symbol": "Identify",
         "children": [
-          {"id": "tell_me", "type": "rule_ref", "ref": "TellMe"},
           {"id": "embedded_identify_wh", "type": "rule_ref", "ref": "EmbeddedIdentifyWh"},
           {"id": "scope", "type": "rule_ref", "ref": "InScope"}
         ],
