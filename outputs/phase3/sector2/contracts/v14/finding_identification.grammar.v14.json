@@ -1313,6 +1313,23 @@
         ]
       },
       {
+        "id": "tell_me.tell_me",
+        "symbol": "TellMe",
+        "children": [
+          {"id": "tell", "type": "literal", "text": "tell"},
+          {"id": "me", "type": "literal", "text": "me"}
+        ]
+      },
+      {
+        "id": "tell_me.let_me_know",
+        "symbol": "TellMe",
+        "children": [
+          {"id": "let", "type": "literal", "text": "let"},
+          {"id": "me", "type": "literal", "text": "me"},
+          {"id": "know", "type": "literal", "text": "know"}
+        ]
+      },
+      {
         "id": "embedded_lead.tell_me_which",
         "symbol": "EmbeddedLead",
         "children": [
@@ -1321,10 +1338,10 @@
         ]
       },
       {
-        "id": "embedded_lead.ask_which",
+        "id": "embedded_lead.indicate_which",
         "symbol": "EmbeddedLead",
         "children": [
-          {"id": "ask_which", "type": "rule_ref", "ref": "AskWhich"}
+          {"id": "indicate_which", "type": "rule_ref", "ref": "IndicateWhich"}
         ]
       },
       {
@@ -1383,6 +1400,47 @@
         ]
       },
       {
+        "id": "identify_wh.which_kind_in_scope_identification_predicate",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh.which_kind_in_scope_do_you_see_v",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "do", "type": "literal", "text": "do"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh.embedded_lead_kind_in_scope_identification_predicate",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
         "id": "identify_wh.which_kind_does_scope_display_v",
         "symbol": "IdentifyWh",
         "children": [
@@ -1433,19 +1491,14 @@
         }
       },
       {
-        "id": "identify.front_scope_ask_single_kind",
+        "id": "identify.front_scope_identify_imperative",
         "symbol": "Identify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
-          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
-          {"id": "single", "type": "rule_ref", "ref": "Single"},
-          {"id": "kind", "type": "role_ref", "role": "KIND"}
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "identify_imperative", "type": "rule_ref", "ref": "IdentifyImperative"}
         ],
         "syntax": {
           "clinical_subject": false
-        },
-        "exports": {
-          "KIND": "kind"
         }
       },
       {
@@ -1454,6 +1507,17 @@
         "children": [
           {"id": "embedded_identify_wh", "type": "rule_ref", "ref": "EmbeddedIdentifyWh"},
           {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "identify.front_scope_embedded_identify_wh",
+        "symbol": "Identify",
+        "children": [
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "embedded_identify_wh", "type": "rule_ref", "ref": "EmbeddedIdentifyWh"}
         ],
         "syntax": {
           "clinical_subject": false

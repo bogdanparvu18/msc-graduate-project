@@ -74,13 +74,10 @@
       ]
     },
     {
-      "id": "ask.could_you_give_me_the_name_of",
+      "id": "ask.naming_request_the_name_of",
       "symbol": "Ask",
       "children": [
-        {"id": "could", "type": "literal", "text": "could"},
-        {"id": "you", "type": "literal", "text": "you"},
-        {"id": "give", "type": "literal", "text": "give"},
-        {"id": "me", "type": "literal", "text": "me"},
+        {"id": "naming_request", "type": "rule_ref", "ref": "NamingRequest"},
         {"id": "the", "type": "literal", "text": "the"},
         {"id": "name", "type": "literal", "text": "name"},
         {"id": "of", "type": "literal", "text": "of"}
@@ -103,6 +100,46 @@
         {"id": "you", "type": "literal", "text": "you"},
         {"id": "please", "type": "literal", "text": "please"},
         {"id": "name_v", "type": "rule_ref", "ref": "NameV"}
+      ]
+    },
+    {
+      "id": "naming_request.could_you_give_me",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "could", "type": "literal", "text": "could"},
+        {"id": "you", "type": "literal", "text": "you"},
+        {"id": "give", "type": "literal", "text": "give"},
+        {"id": "me", "type": "literal", "text": "me"}
+      ]
+    },
+    {
+      "id": "naming_request.give_me",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "give", "type": "literal", "text": "give"},
+        {"id": "me", "type": "literal", "text": "me"}
+      ]
+    },
+    {
+      "id": "naming_request.give",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "give", "type": "literal", "text": "give"}
+      ]
+    },
+    {
+      "id": "naming_request.please_give",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "please", "type": "literal", "text": "please"},
+        {"id": "give", "type": "literal", "text": "give"}
+      ]
+    },
+    {
+      "id": "naming_request.provide",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "provide", "type": "literal", "text": "provide"}
       ]
     },
     {
@@ -189,6 +226,13 @@
     {
       "id": "ask_which.indicate_which",
       "symbol": "AskWhich",
+      "children": [
+        {"id": "indicate_which", "type": "rule_ref", "ref": "IndicateWhich"}
+      ]
+    },
+    {
+      "id": "indicate_which.indicate_which",
+      "symbol": "IndicateWhich",
       "children": [
         {"id": "indicate", "type": "literal", "text": "indicate"},
         {"id": "which", "type": "literal", "text": "which"}
