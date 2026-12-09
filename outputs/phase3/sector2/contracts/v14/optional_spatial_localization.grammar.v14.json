@@ -720,6 +720,87 @@
         ]
       },
       {
+        "id": "box_noun.a_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.one_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.the_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.a_dimension_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "dimension", "type": "literal", "text": "2d"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.one_dimension_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "dimension", "type": "literal", "text": "2d"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.the_dimension_bounding_box",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dimension", "type": "literal", "text": "2d"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_noun.a_rectangular_region",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "rectangular", "type": "literal", "text": "rectangular"},
+          {"id": "region", "type": "literal", "text": "region"}
+        ]
+      },
+      {
+        "id": "box_noun.one_rectangular_region",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "rectangular", "type": "literal", "text": "rectangular"},
+          {"id": "region", "type": "literal", "text": "region"}
+        ]
+      },
+      {
+        "id": "box_noun.the_rectangular_region",
+        "symbol": "BoxNoun",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "rectangular", "type": "literal", "text": "rectangular"},
+          {"id": "region", "type": "literal", "text": "region"}
+        ]
+      },
+      {
         "id": "box_enclosure.enclosing",
         "symbol": "BoxEnclosure",
         "children": [
@@ -748,6 +829,27 @@
         ]
       },
       {
+        "id": "box_relation.surrounding",
+        "symbol": "BoxRelation",
+        "children": [
+          {"id": "surrounding", "type": "literal", "text": "surrounding"}
+        ]
+      },
+      {
+        "id": "box_relation.containing",
+        "symbol": "BoxRelation",
+        "children": [
+          {"id": "containing", "type": "literal", "text": "containing"}
+        ]
+      },
+      {
+        "id": "box_relation.covering",
+        "symbol": "BoxRelation",
+        "children": [
+          {"id": "covering", "type": "literal", "text": "covering"}
+        ]
+      },
+      {
         "id": "box_target.box_noun_relation_locate_target",
         "symbol": "BoxTarget",
         "children": [
@@ -757,21 +859,186 @@
         ]
       },
       {
-        "id": "box_query.what_is_the_bounding_box",
+        "id": "box_target.box_noun_box_of_target",
+        "symbol": "BoxTarget",
+        "children": [
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "box_of_target", "type": "rule_ref", "ref": "BoxOfTarget"}
+        ]
+      },
+      {
+        "id": "box_query.what_is_box_noun",
         "symbol": "BoxQuery",
         "children": [
           {"id": "what", "type": "literal", "text": "what"},
           {"id": "is", "type": "literal", "text": "is"},
-          {"id": "the", "type": "literal", "text": "the"},
-          {"id": "bounding", "type": "literal", "text": "bounding"},
-          {"id": "box", "type": "literal", "text": "box"}
+          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"}
         ]
       },
       {
-        "id": "box_target.box_noun_of_one_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_coordinates.bounding_box_coordinates",
+        "symbol": "BoxCoordinates",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "coordinates", "type": "literal", "text": "coordinates"}
+        ]
+      },
+      {
+        "id": "box_coordinates.coordinates",
+        "symbol": "BoxCoordinates",
+        "children": [
+          {"id": "coordinates", "type": "literal", "text": "coordinates"}
+        ]
+      },
+      {
+        "id": "box_coordinate_lead.what_are_the_box_coordinates",
+        "symbol": "BoxCoordinateLead",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "are", "type": "literal", "text": "are"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "box_coordinates", "type": "rule_ref", "ref": "BoxCoordinates"}
+        ]
+      },
+      {
+        "id": "box_coordinate_lead.what_are_box_coordinates",
+        "symbol": "BoxCoordinateLead",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "are", "type": "literal", "text": "are"},
+          {"id": "box_coordinates", "type": "rule_ref", "ref": "BoxCoordinates"}
+        ]
+      },
+      {
+        "id": "box_coordinate_lead.box_lead_box_coordinates",
+        "symbol": "BoxCoordinateLead",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "box_coordinates", "type": "rule_ref", "ref": "BoxCoordinates"}
+        ]
+      },
+      {
+        "id": "box_coordinate_lead.box_lead_the_box_coordinates",
+        "symbol": "BoxCoordinateLead",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "box_coordinates", "type": "rule_ref", "ref": "BoxCoordinates"}
+        ]
+      },
+      {
+        "id": "box_coordinate_target.box_coordinate_lead_box_relation_locate_target",
+        "symbol": "BoxCoordinateTarget",
+        "children": [
+          {"id": "box_coordinate_lead", "type": "rule_ref", "ref": "BoxCoordinateLead"},
+          {"id": "box_relation", "type": "rule_ref", "ref": "BoxRelation"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"}
+        ]
+      },
+      {
+        "id": "box_coordinate_target.box_coordinate_lead_of_locate_target",
+        "symbol": "BoxCoordinateTarget",
+        "children": [
+          {"id": "box_coordinate_lead", "type": "rule_ref", "ref": "BoxCoordinateLead"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"}
+        ]
+      },
+      {
+        "id": "box_draw_lead.draw",
+        "symbol": "BoxDrawLead",
+        "children": [
+          {"id": "draw", "type": "literal", "text": "draw"}
+        ]
+      },
+      {
+        "id": "box_draw_lead.please_draw",
+        "symbol": "BoxDrawLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "draw", "type": "literal", "text": "draw"}
+        ]
+      },
+      {
+        "id": "box_request.box_query_box_of_target",
+        "symbol": "BoxRequest",
+        "children": [
+          {"id": "box_query", "type": "rule_ref", "ref": "BoxQuery"},
+          {"id": "box_of_target", "type": "rule_ref", "ref": "BoxOfTarget"}
+        ]
+      },
+      {
+        "id": "box_request.box_lead_box_target",
+        "symbol": "BoxRequest",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"}
+        ]
+      },
+      {
+        "id": "box_request.box_draw_lead_box_target",
+        "symbol": "BoxRequest",
+        "children": [
+          {"id": "box_draw_lead", "type": "rule_ref", "ref": "BoxDrawLead"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"}
+        ]
+      },
+      {
+        "id": "box_request.box_coordinate_target",
+        "symbol": "BoxRequest",
+        "children": [
+          {"id": "box_coordinate_target", "type": "rule_ref", "ref": "BoxCoordinateTarget"}
+        ]
+      },
+      {
+        "id": "box_format_query.what_are_the_box_format_for_locate_target",
+        "symbol": "BoxFormatQuery",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "are", "type": "literal", "text": "are"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"}
+        ],
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box_format_query.box_lead_the_box_format_for_locate_target",
+        "symbol": "BoxFormatQuery",
+        "children": [
+          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"}
+        ],
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box_format_query.what_are_the_box_format_for_box_target",
+        "symbol": "BoxFormatQuery",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "are", "type": "literal", "text": "are"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"}
+        ],
+        "exports": {
+          "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box_of_target.of_one_finding_term",
+        "symbol": "BoxOfTarget",
+        "children": [
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
@@ -781,10 +1048,9 @@
         }
       },
       {
-        "id": "box_target.box_noun_of_one_instance_of_finding_term",
-        "symbol": "BoxTarget",
+        "id": "box_of_target.of_one_instance_of_finding_term",
+        "symbol": "BoxOfTarget",
         "children": [
-          {"id": "box_noun", "type": "rule_ref", "ref": "BoxNoun"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "instance", "type": "literal", "text": "instance"},
@@ -851,6 +1117,13 @@
         "symbol": "LocateVerb",
         "children": [
           {"id": "find", "type": "literal", "text": "find"}
+        ]
+      },
+      {
+        "id": "locate_verb.detect",
+        "symbol": "LocateVerb",
+        "children": [
+          {"id": "detect", "type": "literal", "text": "detect"}
         ]
       },
       {
@@ -1023,12 +1296,11 @@
         }
       },
       {
-        "id": "box.front_scope_box_lead_box_target_format_prep_box_format",
+        "id": "box.front_scope_box_request_format_prep_box_format",
         "symbol": "Box",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
-          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
-          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"},
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_request", "type": "rule_ref", "ref": "BoxRequest"},
           {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
           {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
         ],
@@ -1040,12 +1312,11 @@
         }
       },
       {
-        "id": "box.box_lead_box_target_in_scope_format_prep_box_format",
+        "id": "box.box_request_in_scope_format_prep_box_format",
         "symbol": "Box",
         "children": [
-          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
-          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"},
-          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "box_request", "type": "rule_ref", "ref": "BoxRequest"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
           {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
           {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
         ],
@@ -1057,14 +1328,13 @@
         }
       },
       {
-        "id": "box.box_lead_box_target_format_prep_box_format_in_scope",
+        "id": "box.box_request_format_prep_box_format_in_scope",
         "symbol": "Box",
         "children": [
-          {"id": "box_lead", "type": "rule_ref", "ref": "BoxLead"},
-          {"id": "box_target", "type": "rule_ref", "ref": "BoxTarget"},
+          {"id": "box_request", "type": "rule_ref", "ref": "BoxRequest"},
           {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
           {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"},
-          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
         ],
         "syntax": {
           "clinical_subject": false
@@ -1153,6 +1423,28 @@
         },
         "exports": {
           "BOX_FORMAT": "box_format"
+        }
+      },
+      {
+        "id": "box.front_scope_box_format_query",
+        "symbol": "Box",
+        "children": [
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "box_format_query", "type": "rule_ref", "ref": "BoxFormatQuery"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "box.box_format_query_in_scope",
+        "symbol": "Box",
+        "children": [
+          {"id": "box_format_query", "type": "rule_ref", "ref": "BoxFormatQuery"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
         }
       },
       {
@@ -1306,12 +1598,38 @@
       "operation": "localize",
       "reader": "spatial_box_graph_v1",
       "lexicon": {
-        "box_heads": [
-          "box"
+        "request_verbs": [
+          "give",
+          "provide",
+          "return",
+          "specify",
+          "output",
+          "locate",
+          "identify",
+          "find",
+          "draw",
+          "detect"
+        ],
+        "box_nouns": [
+          "box",
+          "bounding box",
+          "coordinates",
+          "region"
+        ],
+        "enclosing_prepositions": [
+          "around",
+          "for",
+          "of",
+          "enclosing",
+          "surrounding",
+          "covering",
+          "containing"
         ],
         "enclosure_lemmas": [
           "enclose",
-          "surround"
+          "surround",
+          "cover",
+          "contain"
         ],
         "relative_pronouns": [
           "that",
