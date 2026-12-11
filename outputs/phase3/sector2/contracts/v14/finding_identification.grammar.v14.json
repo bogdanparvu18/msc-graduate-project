@@ -1128,22 +1128,96 @@
         }
       },
       {
-        "id": "identify_imperative.ask_single_kind_you_see",
+        "id": "identify_imperative.ask_single_kind_you_see_v",
         "symbol": "IdentifyImperative",
         "children": [
           {"id": "ask", "type": "rule_ref", "ref": "Ask"},
           {"id": "single", "type": "rule_ref", "ref": "Single"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "you", "type": "literal", "text": "you"},
-          {"id": "see", "type": "literal", "text": "see"}
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
         ],
         "exports": {
           "KIND": "kind"
         }
       },
       {
-        "id": "identify_wh.which_kind_can_you_identify",
-        "symbol": "IdentifyWh",
+        "id": "identification_ability.seen",
+        "symbol": "IdentificationAbility",
+        "children": [
+          {"id": "seen", "type": "literal", "text": "seen"}
+        ]
+      },
+      {
+        "id": "identification_ability.observed",
+        "symbol": "IdentificationAbility",
+        "children": [
+          {"id": "observed", "type": "literal", "text": "observed"}
+        ]
+      },
+      {
+        "id": "identification_ability.identified",
+        "symbol": "IdentificationAbility",
+        "children": [
+          {"id": "identified", "type": "literal", "text": "identified"}
+        ]
+      },
+      {
+        "id": "identification_predicate.is_visible",
+        "symbol": "IdentificationPredicate",
+        "children": [
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "visible", "type": "rule_ref", "ref": "Visible"}
+        ]
+      },
+      {
+        "id": "identification_predicate.is_identified",
+        "symbol": "IdentificationPredicate",
+        "children": [
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "identified", "type": "literal", "text": "identified"}
+        ]
+      },
+      {
+        "id": "identification_predicate.can_be_identification_ability",
+        "symbol": "IdentificationPredicate",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "be", "type": "literal", "text": "be"},
+          {"id": "identification_ability", "type": "rule_ref", "ref": "IdentificationAbility"}
+        ]
+      },
+      {
+        "id": "display_v.show",
+        "symbol": "DisplayV",
+        "children": [
+          {"id": "show", "type": "literal", "text": "show"}
+        ]
+      },
+      {
+        "id": "display_v.depict",
+        "symbol": "DisplayV",
+        "children": [
+          {"id": "depict", "type": "literal", "text": "depict"}
+        ]
+      },
+      {
+        "id": "singular_display_v.shows",
+        "symbol": "SingularDisplayV",
+        "children": [
+          {"id": "shows", "type": "literal", "text": "shows"}
+        ]
+      },
+      {
+        "id": "singular_display_v.depicts",
+        "symbol": "SingularDisplayV",
+        "children": [
+          {"id": "depicts", "type": "literal", "text": "depicts"}
+        ]
+      },
+      {
+        "id": "identify_wh_core.which_kind_can_you_identify",
+        "symbol": "IdentifyWhCore",
         "children": [
           {"id": "which", "type": "rule_ref", "ref": "Which"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
@@ -1156,49 +1230,61 @@
         }
       },
       {
-        "id": "identify_wh.which_kind_do_you_see",
-        "symbol": "IdentifyWh",
+        "id": "identify_wh_core.which_kind_can_you_see_v",
+        "symbol": "IdentifyWhCore",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh_core.which_kind_do_you_see_v",
+        "symbol": "IdentifyWhCore",
         "children": [
           {"id": "which", "type": "rule_ref", "ref": "Which"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "do", "type": "literal", "text": "do"},
           {"id": "you", "type": "literal", "text": "you"},
-          {"id": "see", "type": "literal", "text": "see"}
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
         ],
         "exports": {
           "KIND": "kind"
         }
       },
       {
-        "id": "identify_wh.which_kind_is_visible",
-        "symbol": "IdentifyWh",
+        "id": "identify_wh_core.which_kind_identification_predicate",
+        "symbol": "IdentifyWhCore",
         "children": [
           {"id": "which", "type": "rule_ref", "ref": "Which"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
-          {"id": "is", "type": "literal", "text": "is"},
-          {"id": "visible", "type": "rule_ref", "ref": "Visible"}
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
         ],
         "exports": {
           "KIND": "kind"
         }
       },
       {
-        "id": "identify_wh.which_single_kind_is_visible",
-        "symbol": "IdentifyWh",
+        "id": "identify_wh_core.which_single_kind_identification_predicate",
+        "symbol": "IdentifyWhCore",
         "children": [
           {"id": "which", "type": "rule_ref", "ref": "Which"},
           {"id": "single", "type": "rule_ref", "ref": "Single"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
-          {"id": "is", "type": "literal", "text": "is"},
-          {"id": "visible", "type": "rule_ref", "ref": "Visible"}
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
         ],
         "exports": {
           "KIND": "kind"
         }
       },
       {
-        "id": "identify_wh.what_is_single_kind_visible",
-        "symbol": "IdentifyWh",
+        "id": "identify_wh_core.what_is_single_kind_visible",
+        "symbol": "IdentifyWhCore",
         "children": [
           {"id": "what", "type": "literal", "text": "what"},
           {"id": "is", "type": "literal", "text": "is"},
@@ -1241,23 +1327,55 @@
         ]
       },
       {
-        "id": "embedded_identify_wh.which_kind_you_see",
+        "id": "tell_me.tell_me",
+        "symbol": "TellMe",
+        "children": [
+          {"id": "tell", "type": "literal", "text": "tell"},
+          {"id": "me", "type": "literal", "text": "me"}
+        ]
+      },
+      {
+        "id": "tell_me.let_me_know",
+        "symbol": "TellMe",
+        "children": [
+          {"id": "let", "type": "literal", "text": "let"},
+          {"id": "me", "type": "literal", "text": "me"},
+          {"id": "know", "type": "literal", "text": "know"}
+        ]
+      },
+      {
+        "id": "embedded_lead.tell_me_which",
+        "symbol": "EmbeddedLead",
+        "children": [
+          {"id": "tell_me", "type": "rule_ref", "ref": "TellMe"},
+          {"id": "which", "type": "rule_ref", "ref": "Which"}
+        ]
+      },
+      {
+        "id": "embedded_lead.indicate_which",
+        "symbol": "EmbeddedLead",
+        "children": [
+          {"id": "indicate_which", "type": "rule_ref", "ref": "IndicateWhich"}
+        ]
+      },
+      {
+        "id": "embedded_identify_wh.embedded_lead_kind_you_see_v",
         "symbol": "EmbeddedIdentifyWh",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "you", "type": "literal", "text": "you"},
-          {"id": "see", "type": "literal", "text": "see"}
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
         ],
         "exports": {
           "KIND": "kind"
         }
       },
       {
-        "id": "embedded_identify_wh.which_kind_you_can_identify",
+        "id": "embedded_identify_wh.embedded_lead_kind_you_can_identify",
         "symbol": "EmbeddedIdentifyWh",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
           {"id": "you", "type": "literal", "text": "you"},
           {"id": "can", "type": "literal", "text": "can"},
@@ -1268,16 +1386,115 @@
         }
       },
       {
-        "id": "embedded_identify_wh.which_kind_is_visible",
+        "id": "embedded_identify_wh.embedded_lead_kind_you_can_see_v",
         "symbol": "EmbeddedIdentifyWh",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
           {"id": "kind", "type": "role_ref", "role": "KIND"},
-          {"id": "is", "type": "literal", "text": "is"},
-          {"id": "visible", "type": "rule_ref", "ref": "Visible"}
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
         ],
         "exports": {
           "KIND": "kind"
+        }
+      },
+      {
+        "id": "embedded_identify_wh.embedded_lead_kind_identification_predicate",
+        "symbol": "EmbeddedIdentifyWh",
+        "children": [
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh.core_in_scope",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "identify_wh_core", "type": "rule_ref", "ref": "IdentifyWhCore"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"}
+        ]
+      },
+      {
+        "id": "identify_wh.front_scope_core",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "identify_wh_core", "type": "rule_ref", "ref": "IdentifyWhCore"}
+        ]
+      },
+      {
+        "id": "identify_wh.which_kind_in_scope_identification_predicate",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh.which_kind_in_scope_do_you_see_v",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "do", "type": "literal", "text": "do"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh.embedded_lead_kind_in_scope_identification_predicate",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "in_scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "identification_predicate", "type": "rule_ref", "ref": "IdentificationPredicate"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
+        "id": "identify_wh.which_kind_does_scope_display_v",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "which", "type": "rule_ref", "ref": "Which"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "does", "type": "literal", "text": "does"},
+          {"id": "scope", "type": "role_ref", "role": "SCOPE"},
+          {"id": "display_v", "type": "rule_ref", "ref": "DisplayV"}
+        ],
+        "exports": {
+          "KIND": "kind",
+          "SCOPE": "scope"
+        }
+      },
+      {
+        "id": "identify_wh.embedded_lead_kind_scope_singular_display_v",
+        "symbol": "IdentifyWh",
+        "children": [
+          {"id": "embedded_lead", "type": "rule_ref", "ref": "EmbeddedLead"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"},
+          {"id": "scope", "type": "role_ref", "role": "SCOPE"},
+          {"id": "singular_display_v", "type": "rule_ref", "ref": "SingularDisplayV"}
+        ],
+        "exports": {
+          "KIND": "kind",
+          "SCOPE": "scope"
         }
       },
       {
@@ -1292,21 +1509,9 @@
         }
       },
       {
-        "id": "identify.identify_wh_in_scope",
+        "id": "identify.identify_wh",
         "symbol": "Identify",
         "children": [
-          {"id": "identify_wh", "type": "rule_ref", "ref": "IdentifyWh"},
-          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
-        ],
-        "syntax": {
-          "clinical_subject": false
-        }
-      },
-      {
-        "id": "identify.front_scope_identify_wh",
-        "symbol": "Identify",
-        "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
           {"id": "identify_wh", "type": "rule_ref", "ref": "IdentifyWh"}
         ],
         "syntax": {
@@ -1314,28 +1519,33 @@
         }
       },
       {
-        "id": "identify.front_scope_ask_single_kind",
+        "id": "identify.front_scope_identify_imperative",
         "symbol": "Identify",
         "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
-          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
-          {"id": "single", "type": "rule_ref", "ref": "Single"},
-          {"id": "kind", "type": "role_ref", "role": "KIND"}
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "identify_imperative", "type": "rule_ref", "ref": "IdentifyImperative"}
         ],
         "syntax": {
           "clinical_subject": false
-        },
-        "exports": {
-          "KIND": "kind"
         }
       },
       {
-        "id": "identify.tell_me_embedded_identify_wh_in_scope",
+        "id": "identify.embedded_identify_wh_in_scope",
         "symbol": "Identify",
         "children": [
-          {"id": "tell_me", "type": "rule_ref", "ref": "TellMe"},
           {"id": "embedded_identify_wh", "type": "rule_ref", "ref": "EmbeddedIdentifyWh"},
           {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "identify.front_scope_embedded_identify_wh",
+        "symbol": "Identify",
+        "children": [
+          {"id": "front_scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "embedded_identify_wh", "type": "rule_ref", "ref": "EmbeddedIdentifyWh"}
         ],
         "syntax": {
           "clinical_subject": false
@@ -1350,7 +1560,11 @@
       "lexicon": {
         "request_verbs": [
           "identify",
-          "name"
+          "name",
+          "indicate",
+          "specify",
+          "state",
+          "provide"
         ],
         "wh": [
           "what",
@@ -1370,7 +1584,8 @@
           "state",
           "specify",
           "describe",
-          "report"
+          "report",
+          "provide"
         ],
         "additional_attributes": [
           "location",
@@ -1420,11 +1635,13 @@
           "shown",
           "depicted",
           "seen",
-          "observed"
+          "observed",
+          "displayed"
         ],
         "scope_prepositions": [
           "in",
-          "within"
+          "within",
+          "for"
         ]
       }
     }

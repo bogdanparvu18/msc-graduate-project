@@ -453,44 +453,10 @@
     "diagnostic_rules": {},
     "productions": [
       {
-        "id": "evidence_participle.showing",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "showing", "type": "literal", "text": "showing"}
-        ]
-      },
-      {
-        "id": "evidence_participle.depicting",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "depicting", "type": "literal", "text": "depicting"}
-        ]
-      },
-      {
-        "id": "evidence_participle.with_visual_evidence_of",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "with", "type": "literal", "text": "with"},
-          {"id": "visual", "type": "literal", "text": "visual"},
-          {"id": "evidence", "type": "literal", "text": "evidence"},
-          {"id": "of", "type": "literal", "text": "of"}
-        ]
-      },
-      {
-        "id": "evidence_participle.containing_visual_evidence_of",
-        "symbol": "EvidenceParticiple",
-        "children": [
-          {"id": "containing", "type": "literal", "text": "containing"},
-          {"id": "visual", "type": "literal", "text": "visual"},
-          {"id": "evidence", "type": "literal", "text": "evidence"},
-          {"id": "of", "type": "literal", "text": "of"}
-        ]
-      },
-      {
         "id": "frame.which_one_of_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
@@ -508,7 +474,7 @@
         "id": "frame.which_of_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
@@ -525,7 +491,7 @@
         "id": "frame.which_display_set_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -538,13 +504,13 @@
         }
       },
       {
-        "id": "frame.which_display_set_is_evidence_participle_finding",
+        "id": "frame.which_display_set_is_frame_complement_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"},
           {"id": "is", "type": "literal", "text": "is"},
-          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
+          {"id": "frame_complement", "type": "rule_ref", "ref": "FrameComplement"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
         ],
         "syntax": {
@@ -562,7 +528,7 @@
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -582,7 +548,7 @@
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -601,7 +567,7 @@
           {"id": "from", "type": "literal", "text": "from"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -620,7 +586,7 @@
           {"id": "from", "type": "literal", "text": "from"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -679,7 +645,7 @@
           {"id": "among", "type": "literal", "text": "among"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -698,7 +664,7 @@
           {"id": "in", "type": "literal", "text": "in"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
@@ -728,6 +694,99 @@
         "exports": {
           "DISPLAY_SET": "display_set"
         }
+      },
+      {
+        "id": "frame_selection.which_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_selection.which_of_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_selection.which_one_of_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_selection.which_unit_of_display_set",
+        "symbol": "FrameSelection",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+        ],
+        "exports": {
+          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame_perception.can_you_see_v_finding",
+        "symbol": "FramePerception",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "see_v", "type": "rule_ref", "ref": "SeeV"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ]
+      },
+      {
+        "id": "frame_perception.can_finding_be_seen",
+        "symbol": "FramePerception",
+        "children": [
+          {"id": "can", "type": "literal", "text": "can"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "be", "type": "literal", "text": "be"},
+          {"id": "seen", "type": "literal", "text": "seen"}
+        ]
+      },
+      {
+        "id": "frame.in_frame_selection_frame_perception",
+        "symbol": "Frame",
+        "children": [
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "frame_selection", "type": "rule_ref", "ref": "FrameSelection"},
+          {"id": "frame_perception", "type": "rule_ref", "ref": "FramePerception"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "frame.frame_selection_frame_perception_in",
+        "symbol": "Frame",
+        "children": [
+          {"id": "frame_selection", "type": "rule_ref", "ref": "FrameSelection"},
+          {"id": "frame_perception", "type": "rule_ref", "ref": "FramePerception"},
+          {"id": "in", "type": "literal", "text": "in"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
       }
     ],
     "dependency_graph": {
@@ -753,7 +812,9 @@
           "shows",
           "depicts",
           "contains",
-          "identifies"
+          "identifies",
+          "displays",
+          "exhibits"
         ],
         "evidence_only_verbs": [
           "provides"

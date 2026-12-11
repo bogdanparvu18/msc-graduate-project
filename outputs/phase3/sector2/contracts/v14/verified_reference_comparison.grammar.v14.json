@@ -485,108 +485,295 @@
     },
     "productions": [
       {
-        "id": "compare.which_unit_in_comparison_scope_evidence_reference_article_reference_criterion",
-        "symbol": "Compare",
+        "id": "comparison_scope.in_comparison_scope",
+        "symbol": "ComparisonScope",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
-          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "in", "type": "literal", "text": "in"},
-          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
-          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
-          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"}
+        ],
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope"
+        }
+      },
+      {
+        "id": "comparison_scope.within_comparison_scope",
+        "symbol": "ComparisonScope",
+        "children": [
+          {"id": "within", "type": "literal", "text": "within"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"}
+        ],
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope"
+        }
+      },
+      {
+        "id": "comparison_scope.from_comparison_scope",
+        "symbol": "ComparisonScope",
+        "children": [
+          {"id": "from", "type": "literal", "text": "from"},
+          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"}
+        ],
+        "exports": {
+          "COMPARISON_SCOPE": "comparison_scope"
+        }
+      },
+      {
+        "id": "reference_link.serves_as",
+        "symbol": "ReferenceLink",
+        "children": [
+          {"id": "serves", "type": "literal", "text": "serves"},
+          {"id": "as", "type": "literal", "text": "as"}
+        ]
+      },
+      {
+        "id": "reference_link.corresponds_to",
+        "symbol": "ReferenceLink",
+        "children": [
+          {"id": "corresponds", "type": "literal", "text": "corresponds"},
+          {"id": "to", "type": "literal", "text": "to"}
+        ]
+      },
+      {
+        "id": "reference_predicate.evidence",
+        "symbol": "ReferencePredicate",
+        "children": [
+          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"}
+        ]
+      },
+      {
+        "id": "reference_predicate.represents",
+        "symbol": "ReferencePredicate",
+        "children": [
+          {"id": "represents", "type": "literal", "text": "represents"}
+        ]
+      },
+      {
+        "id": "reference_predicate.reference_link",
+        "symbol": "ReferencePredicate",
+        "children": [
+          {"id": "reference_link", "type": "rule_ref", "ref": "ReferenceLink"}
+        ]
+      },
+      {
+        "id": "reference_test.meets",
+        "symbol": "ReferenceTest",
+        "children": [
+          {"id": "meets", "type": "literal", "text": "meets"}
+        ]
+      },
+      {
+        "id": "reference_test.matches",
+        "symbol": "ReferenceTest",
+        "children": [
+          {"id": "matches", "type": "literal", "text": "matches"}
+        ]
+      },
+      {
+        "id": "criterion_determiner.reference_article",
+        "symbol": "CriterionDeterminer",
+        "children": [
+          {"id": "reference_article", "type": "rule_ref", "ref": "ReferenceArticle"}
+        ]
+      },
+      {
+        "id": "criterion_determiner.the_supplied",
+        "symbol": "CriterionDeterminer",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "supplied", "type": "literal", "text": "supplied"}
+        ]
+      },
+      {
+        "id": "criterion_determiner.the_provided",
+        "symbol": "CriterionDeterminer",
+        "children": [
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "provided", "type": "literal", "text": "provided"}
+        ]
+      },
+      {
+        "id": "criterion_target.criterion_determiner_reference_criterion",
+        "symbol": "CriterionTarget",
+        "children": [
+          {"id": "criterion_determiner", "type": "rule_ref", "ref": "CriterionDeterminer"},
           {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
         ],
-        "syntax": {
-          "clinical_subject": false
-        },
         "exports": {
-          "COMPARISON_SCOPE": "comparison_scope",
           "REFERENCE_CRITERION": "reference_criterion"
         }
       },
       {
-        "id": "compare.in_comparison_scope_comma_ask_one_unit_that_evidence_reference_article_reference_criterion",
+        "id": "criterion_target.criterion_determiner_reference_criterion_criterion",
+        "symbol": "CriterionTarget",
+        "children": [
+          {"id": "criterion_determiner", "type": "rule_ref", "ref": "CriterionDeterminer"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"},
+          {"id": "criterion", "type": "literal", "text": "criterion"}
+        ],
+        "exports": {
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "reference_selection.reference_predicate_reference_article_reference_criterion",
+        "symbol": "ReferenceSelection",
+        "children": [
+          {"id": "reference_predicate", "type": "rule_ref", "ref": "ReferencePredicate"},
+          {"id": "reference_article", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "exports": {
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "reference_selection.reference_test_criterion_target",
+        "symbol": "ReferenceSelection",
+        "children": [
+          {"id": "reference_test", "type": "rule_ref", "ref": "ReferenceTest"},
+          {"id": "criterion_target", "type": "rule_ref", "ref": "CriterionTarget"}
+        ]
+      },
+      {
+        "id": "reference_participle.representing",
+        "symbol": "ReferenceParticiple",
+        "children": [
+          {"id": "representing", "type": "literal", "text": "representing"}
+        ]
+      },
+      {
+        "id": "reference_participle.serving_as",
+        "symbol": "ReferenceParticiple",
+        "children": [
+          {"id": "serving", "type": "literal", "text": "serving"},
+          {"id": "as", "type": "literal", "text": "as"}
+        ]
+      },
+      {
+        "id": "reference_participle.corresponding_to",
+        "symbol": "ReferenceParticiple",
+        "children": [
+          {"id": "corresponding", "type": "literal", "text": "corresponding"},
+          {"id": "to", "type": "literal", "text": "to"}
+        ]
+      },
+      {
+        "id": "reference_modifier.that_reference_selection",
+        "symbol": "ReferenceModifier",
+        "children": [
+          {"id": "that", "type": "literal", "text": "that"},
+          {"id": "reference_selection", "type": "rule_ref", "ref": "ReferenceSelection"}
+        ]
+      },
+      {
+        "id": "reference_modifier.meeting_criterion_target",
+        "symbol": "ReferenceModifier",
+        "children": [
+          {"id": "meeting", "type": "literal", "text": "meeting"},
+          {"id": "criterion_target", "type": "rule_ref", "ref": "CriterionTarget"}
+        ]
+      },
+      {
+        "id": "reference_modifier.matching_criterion_target",
+        "symbol": "ReferenceModifier",
+        "children": [
+          {"id": "matching", "type": "literal", "text": "matching"},
+          {"id": "criterion_target", "type": "rule_ref", "ref": "CriterionTarget"}
+        ]
+      },
+      {
+        "id": "reference_modifier.reference_participle_reference_article_reference_criterion",
+        "symbol": "ReferenceModifier",
+        "children": [
+          {"id": "reference_participle", "type": "rule_ref", "ref": "ReferenceParticiple"},
+          {"id": "reference_article", "type": "rule_ref", "ref": "ReferenceArticle"},
+          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+        ],
+        "exports": {
+          "REFERENCE_CRITERION": "reference_criterion"
+        }
+      },
+      {
+        "id": "compare.select_which_unit_comparison_scope_reference_selection",
         "symbol": "Compare",
         "children": [
-          {"id": "in", "type": "literal", "text": "in"},
-          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
+          {"id": "select_which", "type": "rule_ref", "ref": "SelectWhich"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "comparison_scope", "type": "rule_ref", "ref": "ComparisonScope"},
+          {"id": "reference_selection", "type": "rule_ref", "ref": "ReferenceSelection"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "compare.comparison_scope_comma_select_which_unit_reference_selection",
+        "symbol": "Compare",
+        "children": [
+          {"id": "comparison_scope", "type": "rule_ref", "ref": "ComparisonScope"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "select_which", "type": "rule_ref", "ref": "SelectWhich"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "reference_selection", "type": "rule_ref", "ref": "ReferenceSelection"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "compare.select_which_unit_reference_selection_comparison_scope",
+        "symbol": "Compare",
+        "children": [
+          {"id": "select_which", "type": "rule_ref", "ref": "SelectWhich"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
+          {"id": "reference_selection", "type": "rule_ref", "ref": "ReferenceSelection"},
+          {"id": "comparison_scope", "type": "rule_ref", "ref": "ComparisonScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "compare.comparison_scope_comma_ask_one_unit_reference_modifier",
+        "symbol": "Compare",
+        "children": [
+          {"id": "comparison_scope", "type": "rule_ref", "ref": "ComparisonScope"},
           {"id": "comma", "type": "literal", "text": ","},
           {"id": "ask", "type": "rule_ref", "ref": "Ask"},
           {"id": "one", "type": "literal", "text": "one"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "that", "type": "literal", "text": "that"},
-          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
-          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
-          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+          {"id": "reference_modifier", "type": "rule_ref", "ref": "ReferenceModifier"}
         ],
         "syntax": {
           "clinical_subject": false
-        },
-        "exports": {
-          "COMPARISON_SCOPE": "comparison_scope",
-          "REFERENCE_CRITERION": "reference_criterion"
         }
       },
       {
-        "id": "compare.in_comparison_scope_comma_which_unit_evidence_reference_article_reference_criterion",
+        "id": "compare.ask_one_unit_comparison_scope_reference_modifier",
         "symbol": "Compare",
         "children": [
-          {"id": "in", "type": "literal", "text": "in"},
-          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
-          {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "one", "type": "literal", "text": "one"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
-          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
-          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+          {"id": "comparison_scope", "type": "rule_ref", "ref": "ComparisonScope"},
+          {"id": "reference_modifier", "type": "rule_ref", "ref": "ReferenceModifier"}
         ],
         "syntax": {
           "clinical_subject": false
-        },
-        "exports": {
-          "COMPARISON_SCOPE": "comparison_scope",
-          "REFERENCE_CRITERION": "reference_criterion"
         }
       },
       {
-        "id": "compare.which_unit_in_comparison_scope_contains_reference_article_reference_criterion",
+        "id": "compare.ask_one_unit_reference_modifier_comparison_scope",
         "symbol": "Compare",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "one", "type": "literal", "text": "one"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "in", "type": "literal", "text": "in"},
-          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
-          {"id": "contains", "type": "literal", "text": "contains"},
-          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
-          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
+          {"id": "reference_modifier", "type": "rule_ref", "ref": "ReferenceModifier"},
+          {"id": "comparison_scope", "type": "rule_ref", "ref": "ComparisonScope"}
         ],
         "syntax": {
           "clinical_subject": false
-        },
-        "exports": {
-          "COMPARISON_SCOPE": "comparison_scope",
-          "REFERENCE_CRITERION": "reference_criterion"
-        }
-      },
-      {
-        "id": "compare.in_comparison_scope_comma_which_unit_contains_reference_article_reference_criterion",
-        "symbol": "Compare",
-        "children": [
-          {"id": "in", "type": "literal", "text": "in"},
-          {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
-          {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
-          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "contains", "type": "literal", "text": "contains"},
-          {"id": "determiner", "type": "rule_ref", "ref": "ReferenceArticle"},
-          {"id": "reference_criterion", "type": "role_ref", "role": "REFERENCE_CRITERION"}
-        ],
-        "syntax": {
-          "clinical_subject": false
-        },
-        "exports": {
-          "COMPARISON_SCOPE": "comparison_scope",
-          "REFERENCE_CRITERION": "reference_criterion"
         }
       },
       {
@@ -617,7 +804,7 @@
         "id": "normality_request.which_unit_appearance",
         "symbol": "NormalityRequest",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "appearance", "type": "rule_ref", "ref": "Appearance"}
         ]
@@ -626,7 +813,7 @@
         "id": "normality_request.which_unit_appearance_in_comparison_scope",
         "symbol": "NormalityRequest",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "appearance", "type": "rule_ref", "ref": "Appearance"},
           {"id": "in", "type": "literal", "text": "in"},
@@ -640,7 +827,7 @@
         "id": "normality_request.which_unit_in_comparison_scope_appearance",
         "symbol": "NormalityRequest",
         "children": [
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "in", "type": "literal", "text": "in"},
           {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
@@ -657,7 +844,7 @@
           {"id": "in", "type": "literal", "text": "in"},
           {"id": "comparison_scope", "type": "role_ref", "role": "COMPARISON_SCOPE"},
           {"id": "comma", "type": "literal", "text": ","},
-          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
           {"id": "unit", "type": "rule_ref", "ref": "Unit"},
           {"id": "appearance", "type": "rule_ref", "ref": "Appearance"}
         ],
@@ -674,15 +861,26 @@
           "displays",
           "shows",
           "depicts",
-          "contains"
+          "contains",
+          "exhibits"
         ],
         "units": [
           "panel",
-          "frame"
+          "frame",
+          "image",
+          "view"
         ],
         "scope_prepositions": [
           "in",
-          "within"
+          "within",
+          "from"
+        ],
+        "criterion_verbs": [
+          "represent",
+          "meet",
+          "match",
+          "serve",
+          "correspond"
         ]
       }
     }

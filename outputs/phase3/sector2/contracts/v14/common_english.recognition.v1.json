@@ -13,9 +13,37 @@
     "panel": "singular",
     "frame": "singular",
     "image": "singular",
+    "view": "singular",
     "panels": "plural",
     "frames": "plural",
-    "images": "plural"
+    "images": "plural",
+    "views": "plural"
+  },
+  "display_modifiers": {
+    "primary": "displayed",
+    "alternatives": [
+      "shown",
+      "presented",
+      "available",
+      "visible"
+    ],
+    "plural_only": [
+      "available"
+    ],
+    "units": {
+      "panel": "panels",
+      "frame": "frames"
+    },
+    "aliases": {
+      "frame": {
+        "singular": "image",
+        "plural": "images",
+        "modifiers": [
+          "displayed",
+          "shown"
+        ]
+      }
+    }
   },
   "productions": [
     {
@@ -72,16 +100,81 @@
       ]
     },
     {
-      "id": "ask.could_you_give_me_the_name_of",
+      "id": "ask.naming_request_the_name_of",
       "symbol": "Ask",
+      "children": [
+        {"id": "naming_request", "type": "rule_ref", "ref": "NamingRequest"},
+        {"id": "the", "type": "literal", "text": "the"},
+        {"id": "name", "type": "literal", "text": "name"},
+        {"id": "of", "type": "literal", "text": "of"}
+      ]
+    },
+    {
+      "id": "ask.would_you_name_v",
+      "symbol": "Ask",
+      "children": [
+        {"id": "would", "type": "literal", "text": "would"},
+        {"id": "you", "type": "literal", "text": "you"},
+        {"id": "name_v", "type": "rule_ref", "ref": "NameV"}
+      ]
+    },
+    {
+      "id": "ask.would_you_please_name_v",
+      "symbol": "Ask",
+      "children": [
+        {"id": "would", "type": "literal", "text": "would"},
+        {"id": "you", "type": "literal", "text": "you"},
+        {"id": "please", "type": "literal", "text": "please"},
+        {"id": "name_v", "type": "rule_ref", "ref": "NameV"}
+      ]
+    },
+    {
+      "id": "naming_request.could_you_give_me",
+      "symbol": "NamingRequest",
       "children": [
         {"id": "could", "type": "literal", "text": "could"},
         {"id": "you", "type": "literal", "text": "you"},
         {"id": "give", "type": "literal", "text": "give"},
-        {"id": "me", "type": "literal", "text": "me"},
-        {"id": "the", "type": "literal", "text": "the"},
-        {"id": "name", "type": "literal", "text": "name"},
-        {"id": "of", "type": "literal", "text": "of"}
+        {"id": "me", "type": "literal", "text": "me"}
+      ]
+    },
+    {
+      "id": "naming_request.give_me",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "give", "type": "literal", "text": "give"},
+        {"id": "me", "type": "literal", "text": "me"}
+      ]
+    },
+    {
+      "id": "naming_request.give",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "give", "type": "literal", "text": "give"}
+      ]
+    },
+    {
+      "id": "naming_request.please_give",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "please", "type": "literal", "text": "please"},
+        {"id": "give", "type": "literal", "text": "give"}
+      ]
+    },
+    {
+      "id": "naming_request.provide",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "provide", "type": "literal", "text": "provide"}
+      ]
+    },
+    {
+      "id": "naming_request.please_give_me",
+      "symbol": "NamingRequest",
+      "children": [
+        {"id": "please", "type": "literal", "text": "please"},
+        {"id": "give", "type": "literal", "text": "give"},
+        {"id": "me", "type": "literal", "text": "me"}
       ]
     },
     {
@@ -96,6 +189,109 @@
       "symbol": "NameV",
       "children": [
         {"id": "identify", "type": "literal", "text": "identify"}
+      ]
+    },
+    {
+      "id": "name_v.indicate",
+      "symbol": "NameV",
+      "children": [
+        {"id": "indicate", "type": "literal", "text": "indicate"}
+      ]
+    },
+    {
+      "id": "name_v.specify",
+      "symbol": "NameV",
+      "children": [
+        {"id": "specify", "type": "literal", "text": "specify"}
+      ]
+    },
+    {
+      "id": "name_v.state",
+      "symbol": "NameV",
+      "children": [
+        {"id": "state", "type": "literal", "text": "state"}
+      ]
+    },
+    {
+      "id": "name_v.tell_me",
+      "symbol": "NameV",
+      "children": [
+        {"id": "tell", "type": "literal", "text": "tell"},
+        {"id": "me", "type": "literal", "text": "me"}
+      ]
+    },
+    {
+      "id": "name_v.point_out",
+      "symbol": "NameV",
+      "children": [
+        {"id": "point", "type": "literal", "text": "point"},
+        {"id": "out", "type": "literal", "text": "out"}
+      ]
+    },
+    {
+      "id": "name_v.provide",
+      "symbol": "NameV",
+      "children": [
+        {"id": "provide", "type": "literal", "text": "provide"}
+      ]
+    },
+    {
+      "id": "see_v.see",
+      "symbol": "SeeV",
+      "children": [
+        {"id": "see", "type": "literal", "text": "see"}
+      ]
+    },
+    {
+      "id": "see_v.spot",
+      "symbol": "SeeV",
+      "children": [
+        {"id": "spot", "type": "literal", "text": "spot"}
+      ]
+    },
+    {
+      "id": "see_v.observe",
+      "symbol": "SeeV",
+      "children": [
+        {"id": "observe", "type": "literal", "text": "observe"}
+      ]
+    },
+    {
+      "id": "ask_which.tell_me_which",
+      "symbol": "AskWhich",
+      "children": [
+        {"id": "tell", "type": "literal", "text": "tell"},
+        {"id": "me", "type": "literal", "text": "me"},
+        {"id": "which", "type": "literal", "text": "which"}
+      ]
+    },
+    {
+      "id": "ask_which.indicate_which",
+      "symbol": "AskWhich",
+      "children": [
+        {"id": "indicate_which", "type": "rule_ref", "ref": "IndicateWhich"}
+      ]
+    },
+    {
+      "id": "indicate_which.indicate_which",
+      "symbol": "IndicateWhich",
+      "children": [
+        {"id": "indicate", "type": "literal", "text": "indicate"},
+        {"id": "which", "type": "literal", "text": "which"}
+      ]
+    },
+    {
+      "id": "select_which.which",
+      "symbol": "SelectWhich",
+      "children": [
+        {"id": "which", "type": "literal", "text": "which"}
+      ]
+    },
+    {
+      "id": "select_which.ask_which",
+      "symbol": "SelectWhich",
+      "children": [
+        {"id": "ask_which", "type": "rule_ref", "ref": "AskWhich"}
       ]
     },
     {
@@ -177,6 +373,27 @@
       ]
     },
     {
+      "id": "visible.observed",
+      "symbol": "Visible",
+      "children": [
+        {"id": "observed", "type": "literal", "text": "observed"}
+      ]
+    },
+    {
+      "id": "visible.displayed",
+      "symbol": "Visible",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"}
+      ]
+    },
+    {
+      "id": "visible.present",
+      "symbol": "Visible",
+      "children": [
+        {"id": "present", "type": "literal", "text": "present"}
+      ]
+    },
+    {
       "id": "in_scope.in_scope",
       "symbol": "InScope",
       "children": [
@@ -232,6 +449,17 @@
         {"id": "the", "type": "literal", "text": "the"},
         {"id": "scope", "type": "role_ref", "role": "SCOPE"},
         {"id": "image", "type": "literal", "text": "image"}
+      ],
+      "exports": {
+        "SCOPE": "scope"
+      }
+    },
+    {
+      "id": "in_scope.for_scope",
+      "symbol": "InScope",
+      "children": [
+        {"id": "for", "type": "literal", "text": "for"},
+        {"id": "scope", "type": "role_ref", "role": "SCOPE"}
       ],
       "exports": {
         "SCOPE": "scope"
@@ -337,6 +565,36 @@
       ]
     },
     {
+      "id": "unit.image",
+      "symbol": "Unit",
+      "children": [
+        {"id": "image", "type": "literal", "text": "image"}
+      ]
+    },
+    {
+      "id": "unit.displayed_image",
+      "symbol": "Unit",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "image", "type": "literal", "text": "image"}
+      ]
+    },
+    {
+      "id": "unit.view",
+      "symbol": "Unit",
+      "children": [
+        {"id": "view", "type": "literal", "text": "view"}
+      ]
+    },
+    {
+      "id": "unit.displayed_view",
+      "symbol": "Unit",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "view", "type": "literal", "text": "view"}
+      ]
+    },
+    {
       "id": "evidence.shows",
       "symbol": "Evidence",
       "children": [
@@ -400,6 +658,27 @@
       ]
     },
     {
+      "id": "evidence.displays",
+      "symbol": "Evidence",
+      "children": [
+        {"id": "displays", "type": "literal", "text": "displays"}
+      ]
+    },
+    {
+      "id": "evidence.exhibits",
+      "symbol": "Evidence",
+      "children": [
+        {"id": "exhibits", "type": "literal", "text": "exhibits"}
+      ]
+    },
+    {
+      "id": "evidence.contains",
+      "symbol": "Evidence",
+      "children": [
+        {"id": "contains", "type": "literal", "text": "contains"}
+      ]
+    },
+    {
       "id": "finding.article_finding",
       "symbol": "Finding",
       "children": [
@@ -442,6 +721,195 @@
         {"id": "displayed", "type": "literal", "text": "displayed"},
         {"id": "frames", "type": "literal", "text": "frames"}
       ]
+    },
+    {
+      "id": "unit_plural.images",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "images", "type": "literal", "text": "images"}
+      ]
+    },
+    {
+      "id": "unit_plural.displayed_images",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "images", "type": "literal", "text": "images"}
+      ]
+    },
+    {
+      "id": "unit_plural.views",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "views", "type": "literal", "text": "views"}
+      ]
+    },
+    {
+      "id": "unit_plural.displayed_views",
+      "symbol": "UnitPlural",
+      "children": [
+        {"id": "displayed", "type": "literal", "text": "displayed"},
+        {"id": "views", "type": "literal", "text": "views"}
+      ]
+    },
+    {
+      "id": "frame_complement.showing",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "showing", "type": "literal", "text": "showing"}
+      ]
+    },
+    {
+      "id": "frame_complement.depicting",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "depicting", "type": "literal", "text": "depicting"}
+      ]
+    },
+    {
+      "id": "frame_complement.displaying",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "displaying", "type": "literal", "text": "displaying"}
+      ]
+    },
+    {
+      "id": "frame_complement.exhibiting",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "exhibiting", "type": "literal", "text": "exhibiting"}
+      ]
+    },
+    {
+      "id": "frame_complement.containing",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "containing", "type": "literal", "text": "containing"}
+      ]
+    },
+    {
+      "id": "frame_complement.presenting",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "presenting", "type": "literal", "text": "presenting"}
+      ]
+    },
+    {
+      "id": "frame_complement.containing_visual_evidence_of",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "containing", "type": "literal", "text": "containing"},
+        {"id": "visual", "type": "literal", "text": "visual"},
+        {"id": "evidence", "type": "literal", "text": "evidence"},
+        {"id": "of", "type": "literal", "text": "of"}
+      ]
+    },
+    {
+      "id": "frame_complement.with_visual_evidence_of",
+      "symbol": "FrameComplement",
+      "children": [
+        {"id": "with", "type": "literal", "text": "with"},
+        {"id": "visual", "type": "literal", "text": "visual"},
+        {"id": "evidence", "type": "literal", "text": "evidence"},
+        {"id": "of", "type": "literal", "text": "of"}
+      ]
+    },
+    {
+      "id": "evidence_participle.frame_complement",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "frame_complement", "type": "rule_ref", "ref": "FrameComplement"}
+      ]
+    },
+    {
+      "id": "evidence_participle.with",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "with", "type": "literal", "text": "with"}
+      ]
+    },
+    {
+      "id": "evidence_participle.with_evidence_of",
+      "symbol": "EvidenceParticiple",
+      "children": [
+        {"id": "with", "type": "literal", "text": "with"},
+        {"id": "evidence", "type": "literal", "text": "evidence"},
+        {"id": "of", "type": "literal", "text": "of"}
+      ]
+    },
+    {
+      "id": "observation_participle.observed",
+      "symbol": "ObservationParticiple",
+      "children": [
+        {"id": "observed", "type": "literal", "text": "observed"}
+      ]
+    },
+    {
+      "id": "observation_participle.seen",
+      "symbol": "ObservationParticiple",
+      "children": [
+        {"id": "seen", "type": "literal", "text": "seen"}
+      ]
+    },
+    {
+      "id": "frame_occurrence.occurs",
+      "symbol": "FrameOccurrence",
+      "children": [
+        {"id": "occurs", "type": "literal", "text": "occurs"}
+      ]
+    },
+    {
+      "id": "frame_occurrence.occurred",
+      "symbol": "FrameOccurrence",
+      "children": [
+        {"id": "occurred", "type": "literal", "text": "occurred"}
+      ]
+    },
+    {
+      "id": "frame_occurrence.appears",
+      "symbol": "FrameOccurrence",
+      "children": [
+        {"id": "appears", "type": "literal", "text": "appears"}
+      ]
+    },
+    {
+      "id": "frame_occurrence.appeared",
+      "symbol": "FrameOccurrence",
+      "children": [
+        {"id": "appeared", "type": "literal", "text": "appeared"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_recorded",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "recorded", "type": "literal", "text": "recorded"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_acquired",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "acquired", "type": "literal", "text": "acquired"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_captured",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "captured", "type": "literal", "text": "captured"}
+      ]
+    },
+    {
+      "id": "frame_acquisition.was_taken",
+      "symbol": "FrameAcquisition",
+      "children": [
+        {"id": "was", "type": "literal", "text": "was"},
+        {"id": "taken", "type": "literal", "text": "taken"}
+      ]
     }
   ],
   "diagnostics": {
@@ -449,7 +917,7 @@
     "other_kind_roots": [
       "Identify",
       "IdentifyImperative",
-      "IdentifyWh"
+      "IdentifyWhCore"
     ],
     "other_kind_labels": [
       "finding",
@@ -527,7 +995,9 @@
             "@finding_term",
             "finding",
             "frame",
-            "panel"
+            "panel",
+            "image",
+            "view"
           ]
         ],
         [
@@ -537,7 +1007,11 @@
             "give",
             "identify",
             "show",
-            "locate"
+            "locate",
+            "indicate",
+            "specify",
+            "state",
+            "provide"
           ],
           [
             "all",
@@ -552,7 +1026,11 @@
             "give",
             "identify",
             "show",
-            "locate"
+            "locate",
+            "indicate",
+            "specify",
+            "state",
+            "provide"
           ],
           "them",
           [
@@ -564,6 +1042,44 @@
         [
           "how",
           "many"
+        ],
+        [
+          "tell",
+          "me",
+          [
+            "all",
+            "both",
+            "many"
+          ]
+        ],
+        [
+          "tell",
+          "me",
+          "them",
+          [
+            "all",
+            "both",
+            "many"
+          ]
+        ],
+        [
+          "point",
+          "out",
+          [
+            "all",
+            "both",
+            "many"
+          ]
+        ],
+        [
+          "point",
+          "out",
+          "them",
+          [
+            "all",
+            "both",
+            "many"
+          ]
         ]
       ],
       "ranking_or_uniqueness": [
@@ -622,7 +1138,25 @@
           ]
         ],
         [
-          "give",
+          [
+            "give",
+            "indicate",
+            "specify",
+            "state",
+            "provide"
+          ],
+          "its",
+          "location"
+        ],
+        [
+          "tell",
+          "me",
+          "its",
+          "location"
+        ],
+        [
+          "point",
+          "out",
           "its",
           "location"
         ]
@@ -654,6 +1188,8 @@
             "the",
             "panel",
             "frame",
+            "image",
+            "view",
             "this",
             "that",
             "there"
@@ -672,6 +1208,10 @@
             "panels",
             "frame",
             "frames",
+            "image",
+            "images",
+            "view",
+            "views",
             "@option_a",
             "@option_b"
           ]
@@ -697,7 +1237,9 @@
         [
           [
             "panel",
-            "frame"
+            "frame",
+            "image",
+            "view"
           ],
           "$label"
         ]
@@ -706,7 +1248,9 @@
         [
           [
             "panel",
-            "frame"
+            "frame",
+            "image",
+            "view"
           ],
           "$label",
           "is",
