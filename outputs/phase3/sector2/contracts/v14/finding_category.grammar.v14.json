@@ -782,6 +782,19 @@
         ]
       },
       {
+        "id": "assign_group.group_does_the_dataset_assign_to_indefinite_named",
+        "symbol": "AssignGroup",
+        "children": [
+          {"id": "group", "type": "rule_ref", "ref": "Group"},
+          {"id": "does", "type": "literal", "text": "does"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "assign", "type": "literal", "text": "assign"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "indefinite_named", "type": "rule_ref", "ref": "IndefiniteNamed"}
+        ]
+      },
+      {
         "id": "assign_group.group_dataset_action_classification_link",
         "symbol": "AssignGroup",
         "children": [
@@ -832,23 +845,6 @@
           {"id": "categorized", "type": "literal", "text": "categorized"},
           {"id": "classification_link", "type": "rule_ref", "ref": "ClassificationLink"}
         ]
-      },
-      {
-        "id": "classify.front_scope_group_does_the_dataset_assign_to_indefinite_named",
-        "symbol": "Classify",
-        "children": [
-          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
-          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
-          {"id": "does", "type": "literal", "text": "does"},
-          {"id": "the", "type": "literal", "text": "the"},
-          {"id": "dataset", "type": "literal", "text": "dataset"},
-          {"id": "assign", "type": "literal", "text": "assign"},
-          {"id": "to", "type": "literal", "text": "to"},
-          {"id": "indefinite_named", "type": "rule_ref", "ref": "IndefiniteNamed"}
-        ],
-        "syntax": {
-          "clinical_subject": false
-        }
       },
       {
         "id": "classify.group_contains_named_visible_in_scope",
@@ -1177,6 +1173,18 @@
           {"id": "assign", "type": "literal", "text": "assign"},
           {"id": "to", "type": "literal", "text": "to"},
           {"id": "category_operand", "type": "rule_ref", "ref": "CategoryOperand"}
+        ]
+      },
+      {
+        "id": "user_assign.group_would_you_assign_to_indefinite_named",
+        "symbol": "UserAssign",
+        "children": [
+          {"id": "group", "type": "rule_ref", "ref": "Group"},
+          {"id": "would", "type": "literal", "text": "would"},
+          {"id": "you", "type": "literal", "text": "you"},
+          {"id": "assign", "type": "literal", "text": "assign"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "indefinite_named", "type": "rule_ref", "ref": "IndefiniteNamed"}
         ]
       },
       {
