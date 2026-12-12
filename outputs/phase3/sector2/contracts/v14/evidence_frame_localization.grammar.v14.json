@@ -369,6 +369,58 @@
           "final_verdict": "rejected"
         },
         "reason": "Opposite polarity; missing positive annotations cannot establish absence."
+      },
+      {
+        "id": "wording_07",
+        "context_id": "context_1",
+        "text": "Please identify an of the displayed panels that shows a polyp.",
+        "gold": {
+          "final_verdict": "review"
+        },
+        "reason": "The article 'an' cannot stand alone before 'of' to select one panel.",
+        "required_check_outcomes": [
+          {
+            "check_id": "evidence_frame_localization.question_semantic_form",
+            "verdict": "review"
+          }
+        ]
+      },
+      {
+        "id": "wording_08",
+        "context_id": "context_1",
+        "text": "Please identify a of the displayed panels that shows a polyp.",
+        "gold": {
+          "final_verdict": "rejected"
+        },
+        "reason": "The article 'a' cannot select a panel on its own and also fails the initial sound check before 'of'.",
+        "required_check_outcomes": [
+          {
+            "check_id": "evidence_frame_localization.question_semantic_form",
+            "verdict": "review"
+          },
+          {
+            "check_id": "evidence_frame_localization.question_language_quality",
+            "verdict": "rejected"
+          }
+        ]
+      },
+      {
+        "id": "wording_09",
+        "context_id": "context_1",
+        "text": "Please identify one of the displayed panels that shows a polyp.",
+        "gold": {
+          "final_verdict": "accepted"
+        },
+        "reason": "The partitive 'one of' requests a single positive panel."
+      },
+      {
+        "id": "wording_10",
+        "context_id": "context_1",
+        "text": "Please identify any one of the displayed panels that shows a polyp.",
+        "gold": {
+          "final_verdict": "accepted"
+        },
+        "reason": "The partitive 'any one of' allows either positive panel as a single answer."
       }
     ]
   },
@@ -681,7 +733,7 @@
         "symbol": "Frame",
         "children": [
           {"id": "ask", "type": "rule_ref", "ref": "Ask"},
-          {"id": "single", "type": "rule_ref", "ref": "Single"},
+          {"id": "partitive_one", "type": "rule_ref", "ref": "PartitiveOne"},
           {"id": "of", "type": "literal", "text": "of"},
           {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
           {"id": "that", "type": "literal", "text": "that"},
@@ -694,6 +746,21 @@
         "exports": {
           "DISPLAY_SET": "display_set"
         }
+      },
+      {
+        "id": "partitive_one.one",
+        "symbol": "PartitiveOne",
+        "children": [
+          {"id": "one", "type": "literal", "text": "one"}
+        ]
+      },
+      {
+        "id": "partitive_one.any_one",
+        "symbol": "PartitiveOne",
+        "children": [
+          {"id": "any", "type": "literal", "text": "any"},
+          {"id": "one", "type": "literal", "text": "one"}
+        ]
       },
       {
         "id": "frame_selection.which_display_set",
