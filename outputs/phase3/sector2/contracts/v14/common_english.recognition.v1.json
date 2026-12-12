@@ -474,6 +474,17 @@
       ]
     },
     {
+      "id": "front_scope.scope_comma",
+      "symbol": "FrontScope",
+      "children": [
+        {"id": "scope", "type": "role_ref", "role": "SCOPE"},
+        {"id": "comma", "type": "literal", "text": ","}
+      ],
+      "exports": {
+        "SCOPE": "scope"
+      }
+    },
+    {
       "id": "front_scope.looking_at_scope_comma",
       "symbol": "FrontScope",
       "children": [
