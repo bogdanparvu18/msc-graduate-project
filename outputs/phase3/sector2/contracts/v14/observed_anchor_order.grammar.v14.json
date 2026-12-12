@@ -754,20 +754,25 @@
         ]
       },
       {
-        "id": "order.which_unit_occurs_earlier_in_video_with_bare_finding_and_options",
+        "id": "order.which_of_explicit_options_shows_the_finding_earlier_in_video",
         "symbol": "Order",
         "children": [
           {"id": "which", "type": "literal", "text": "which"},
-          {"id": "unit", "type": "rule_ref", "ref": "Unit"},
-          {"id": "occurrence", "type": "rule_ref", "ref": "FrameOccurrence"},
-          {"id": "earlier", "type": "literal", "text": "earlier"},
-          {"id": "video_scope", "type": "rule_ref", "ref": "OrderVideoScope"},
-          {"id": "complement", "type": "rule_ref", "ref": "FrameComplement"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "option_a", "type": "role_ref", "role": "OPTION_A"},
+          {"id": "or", "type": "literal", "text": "or"},
+          {"id": "option_b", "type": "role_ref", "role": "OPTION_B"},
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "the", "type": "literal", "text": "the"},
           {"id": "finding", "type": "role_ref", "role": "FINDING"},
-          {"id": "option_sep", "type": "rule_ref", "ref": "OptionSep"},
-          {"id": "or_options", "type": "rule_ref", "ref": "OrOptions"}
+          {"id": "earlier", "type": "literal", "text": "earlier"},
+          {"id": "video_scope", "type": "rule_ref", "ref": "OrderVideoScope"}
         ],
-        "exports": {"FINDING": "finding"},
+        "exports": {
+          "OPTION_A": "option_a",
+          "OPTION_B": "option_b",
+          "FINDING": "finding"
+        },
         "syntax": {
           "clinical_subject": false
         }
