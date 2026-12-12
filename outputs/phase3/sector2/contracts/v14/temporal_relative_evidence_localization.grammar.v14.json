@@ -775,6 +775,24 @@
         ]
       },
       {
+        "id": "relative_request.show_one_unit",
+        "symbol": "RelativeRequest",
+        "children": [
+          {"id": "show", "type": "literal", "text": "show"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"}
+        ]
+      },
+      {
+        "id": "relative_request.select_one_unit",
+        "symbol": "RelativeRequest",
+        "children": [
+          {"id": "select", "type": "literal", "text": "select"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "unit", "type": "rule_ref", "ref": "Unit"}
+        ]
+      },
+      {
         "id": "relative.front_scope_relative_request_evidence_participle_finding_direction_reference",
         "symbol": "Relative",
         "children": [
