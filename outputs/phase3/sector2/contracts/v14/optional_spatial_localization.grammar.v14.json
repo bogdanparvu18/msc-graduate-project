@@ -1091,6 +1091,22 @@
         ]
       },
       {
+        "id": "format_prep.comma_in",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "in", "type": "literal", "text": "in"}
+        ]
+      },
+      {
+        "id": "format_prep.comma_using",
+        "symbol": "FormatPrep",
+        "children": [
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "using", "type": "literal", "text": "using"}
+        ]
+      },
+      {
         "id": "format_prep.formatted_as",
         "symbol": "FormatPrep",
         "children": [
@@ -1209,6 +1225,77 @@
         "exports": {
           "FINDING_TERM": "finding_term"
         }
+      },
+      {
+        "id": "locate_lead.locate_verb",
+        "symbol": "LocateLead",
+        "children": [
+          {"id": "verb", "type": "rule_ref", "ref": "LocateVerb"}
+        ]
+      },
+      {
+        "id": "locate_lead.please_locate_verb",
+        "symbol": "LocateLead",
+        "children": [
+          {"id": "please", "type": "literal", "text": "please"},
+          {"id": "verb", "type": "rule_ref", "ref": "LocateVerb"}
+        ]
+      },
+      {
+        "id": "coordinated_target.locate_target",
+        "symbol": "CoordinatedTarget",
+        "children": [
+          {"id": "target", "type": "rule_ref", "ref": "LocateTarget"}
+        ]
+      },
+      {
+        "id": "coordinated_target.finding_term",
+        "symbol": "CoordinatedTarget",
+        "children": [
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "box_delivery_verb.give",
+        "symbol": "BoxDeliveryVerb",
+        "children": [
+          {"id": "give", "type": "literal", "text": "give"}
+        ]
+      },
+      {
+        "id": "box_delivery_verb.provide",
+        "symbol": "BoxDeliveryVerb",
+        "children": [
+          {"id": "provide", "type": "literal", "text": "provide"}
+        ]
+      },
+      {
+        "id": "box_delivery_verb.return",
+        "symbol": "BoxDeliveryVerb",
+        "children": [
+          {"id": "return", "type": "literal", "text": "return"}
+        ]
+      },
+      {
+        "id": "box_delivery.verb_its_bounding_box",
+        "symbol": "BoxDelivery",
+        "children": [
+          {"id": "verb", "type": "rule_ref", "ref": "BoxDeliveryVerb"},
+          {"id": "its", "type": "literal", "text": "its"},
+          {"id": "bounding", "type": "literal", "text": "bounding"},
+          {"id": "box", "type": "literal", "text": "box"}
+        ]
+      },
+      {
+        "id": "box_delivery.verb_box_noun",
+        "symbol": "BoxDelivery",
+        "children": [
+          {"id": "verb", "type": "rule_ref", "ref": "BoxDeliveryVerb"},
+          {"id": "noun", "type": "rule_ref", "ref": "BoxNoun"}
+        ]
       },
       {
         "id": "box.front_scope_query_target_format",
@@ -1366,17 +1453,14 @@
         }
       },
       {
-        "id": "box.front_scope_locate_verb_locate_target_and_provide_its_bounding_box_format_prep_box_format",
+        "id": "box.front_scope_locate_and_deliver",
         "symbol": "Box",
         "children": [
           {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
-          {"id": "locate_verb", "type": "rule_ref", "ref": "LocateVerb"},
-          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "lead", "type": "rule_ref", "ref": "LocateLead"},
+          {"id": "target", "type": "rule_ref", "ref": "CoordinatedTarget"},
           {"id": "and", "type": "literal", "text": "and"},
-          {"id": "provide", "type": "literal", "text": "provide"},
-          {"id": "its", "type": "literal", "text": "its"},
-          {"id": "bounding", "type": "literal", "text": "bounding"},
-          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "delivery", "type": "rule_ref", "ref": "BoxDelivery"},
           {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
           {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
         ],
@@ -1407,17 +1491,14 @@
         }
       },
       {
-        "id": "box.locate_verb_locate_target_in_scope_and_provide_its_bounding_box_format_prep_box_format",
+        "id": "box.locate_in_scope_and_deliver",
         "symbol": "Box",
         "children": [
-          {"id": "locate_verb", "type": "rule_ref", "ref": "LocateVerb"},
-          {"id": "locate_target", "type": "rule_ref", "ref": "LocateTarget"},
+          {"id": "lead", "type": "rule_ref", "ref": "LocateLead"},
+          {"id": "target", "type": "rule_ref", "ref": "CoordinatedTarget"},
           {"id": "scope", "type": "rule_ref", "ref": "InScope"},
           {"id": "and", "type": "literal", "text": "and"},
-          {"id": "provide", "type": "literal", "text": "provide"},
-          {"id": "its", "type": "literal", "text": "its"},
-          {"id": "bounding", "type": "literal", "text": "bounding"},
-          {"id": "box", "type": "literal", "text": "box"},
+          {"id": "delivery", "type": "rule_ref", "ref": "BoxDelivery"},
           {"id": "format_prep", "type": "rule_ref", "ref": "FormatPrep"},
           {"id": "box_format", "type": "role_ref", "role": "BOX_FORMAT"}
         ],
