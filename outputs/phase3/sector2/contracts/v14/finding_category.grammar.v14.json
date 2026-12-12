@@ -655,6 +655,15 @@
         ]
       },
       {
+        "id": "dataset_agent.by_the_dataset",
+        "symbol": "DatasetAgent",
+        "children": [
+          {"id": "by", "type": "literal", "text": "by"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"}
+        ]
+      },
+      {
         "id": "dataset_action.does_the_dataset_classify_verb_category_operand",
         "symbol": "DatasetAction",
         "children": [
@@ -912,6 +921,25 @@
         }
       },
       {
+        "id": "classify.front_scope_what_is_the_dataset_clinical_group_assignment_for_named",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"},
+          {"id": "clinical", "type": "literal", "text": "clinical"},
+          {"id": "group", "type": "literal", "text": "group"},
+          {"id": "assignment", "type": "literal", "text": "assignment"},
+          {"id": "for", "type": "literal", "text": "for"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
         "id": "classify.which_dataset_clinical_group_does_indefinite_named_in_scope_belong_to",
         "symbol": "Classify",
         "children": [
@@ -1062,6 +1090,162 @@
         ],
         "syntax": {
           "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.group_is_assigned_by_the_dataset_to_named_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "agent", "type": "rule_ref", "ref": "DatasetAgent"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.front_scope_group_is_assigned_by_the_dataset_to_named",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "agent", "type": "rule_ref", "ref": "DatasetAgent"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.group_is_assigned_to_named_in_scope_by_the_dataset",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "agent", "type": "rule_ref", "ref": "DatasetAgent"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.front_scope_group_is_assigned_to_named_in_the_dataset",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "named", "type": "rule_ref", "ref": "Named"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        }
+      },
+      {
+        "id": "classify.group_is_named_assigned_to_by_the_dataset_in_scope",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "Named"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "agent", "type": "rule_ref", "ref": "DatasetAgent"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.group_is_named_in_scope_assigned_to_by_the_dataset",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "Named"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "agent", "type": "rule_ref", "ref": "DatasetAgent"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.front_scope_group_is_named_assigned_to_by_the_dataset",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "Named"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "agent", "type": "rule_ref", "ref": "DatasetAgent"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.front_scope_group_is_named_assigned_to_in_the_dataset",
+        "symbol": "Classify",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "FrontScope"},
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "Named"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "in", "type": "literal", "text": "in"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
+        }
+      },
+      {
+        "id": "classify.group_is_named_assigned_to_in_scope_according_to_the_dataset",
+        "symbol": "Classify",
+        "children": [
+          {"id": "requested_group", "type": "rule_ref", "ref": "Group"},
+          {"id": "finite_verb", "type": "literal", "text": "is"},
+          {"id": "subject", "type": "rule_ref", "ref": "Named"},
+          {"id": "assigned", "type": "literal", "text": "assigned"},
+          {"id": "to", "type": "literal", "text": "to"},
+          {"id": "scope", "type": "rule_ref", "ref": "InScope"},
+          {"id": "according", "type": "literal", "text": "according"},
+          {"id": "according_to", "type": "literal", "text": "to"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "dataset", "type": "literal", "text": "dataset"}
+        ],
+        "syntax": {
+          "finite_verb_ref": "finite_verb",
+          "subject_ref": "subject"
         }
       },
       {
