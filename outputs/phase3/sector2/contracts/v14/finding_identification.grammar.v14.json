@@ -1283,6 +1283,19 @@
         }
       },
       {
+        "id": "identify_wh_core.what_is_single_kind",
+        "symbol": "IdentifyWhCore",
+        "children": [
+          {"id": "what", "type": "literal", "text": "what"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "single", "type": "rule_ref", "ref": "Single"},
+          {"id": "kind", "type": "role_ref", "role": "KIND"}
+        ],
+        "exports": {
+          "KIND": "kind"
+        }
+      },
+      {
         "id": "identify_wh_core.what_is_single_kind_visible",
         "symbol": "IdentifyWhCore",
         "children": [

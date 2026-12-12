@@ -1127,6 +1127,28 @@
         ]
       },
       {
+        "id": "locate_target.a_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "a", "type": "literal", "text": "a"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
+        "id": "locate_target.an_finding_term",
+        "symbol": "LocateTarget",
+        "children": [
+          {"id": "an", "type": "literal", "text": "an"},
+          {"id": "finding_term", "type": "role_ref", "role": "FINDING_TERM"}
+        ],
+        "exports": {
+          "FINDING_TERM": "finding_term"
+        }
+      },
+      {
         "id": "locate_target.one_finding_term",
         "symbol": "LocateTarget",
         "children": [
