@@ -442,6 +442,7 @@
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": "FINDING"
+    "definite_role": "FINDING",
+    "generation_projection": "printed_anchor_and_unsigned_frame_v1"
   }
 }

@@ -297,7 +297,7 @@
       "Changing the direction to later, asking for all anchors, locating additional evidence relative to a reference, or asking for the first appearance in the entire video changes the operation.",
       "Do not infer onset, persistence, change in the lesion, duration, causation, normality or disease progression."
     ],
-    "prompt": "Write one natural English question asking which of two displayed frames showing the supplied finding occurs earlier in the same video. Mention the supplied finding exactly once in a phrase that applies to both frames. Name both neutral choices in the supplied order. Use your own sentence structure. Return only a JSON object with one key, question. Choose one exact spelling from the supplied finding surfaces. Their order does not indicate preference. Use the spelling that fits the question naturally."
+    "prompt": "Ask which of two displayed frames showing the supplied finding was recorded earlier in the same video. Begin with 'Between', the two supplied labels in order joined by 'and', and a comma. Ask which frame showing the finding was recorded earlier. Use one exact supplied finding spelling only once. Keep the printed labels unchanged. Do not list alternatives with 'or', add positions or times, or ask whether a finding is present. Return only a JSON object with the key question."
   },
   "output_contract": {
     "question_generated_by_llm": true,
