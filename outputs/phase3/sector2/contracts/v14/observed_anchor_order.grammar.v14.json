@@ -297,7 +297,7 @@
       "Changing the direction to later, asking for all anchors, locating additional evidence relative to a reference, or asking for the first appearance in the entire video changes the operation.",
       "Do not infer onset, persistence, change in the lesion, duration, causation, normality or disease progression."
     ],
-    "prompt": "Ask which of two displayed frames showing the supplied finding was recorded earlier in the same video. Begin with 'Between', the two supplied labels in order joined by 'and', and a comma. Ask which frame showing the finding was recorded earlier. Use one exact supplied finding spelling only once. Keep the printed labels unchanged. Do not list alternatives with 'or', add positions or times, or ask whether a finding is present. Return only a JSON object with the key question."
+    "prompt": "Ask for the earliest frame with the supplied finding among the displayed numbered frames. Use the exact scope 'among the displayed numbered frames' and 'which is the earliest frame showing' or 'which is the earliest frame annotated with' followed by the finding. Name the supplied finding once. Showing refers to verified dataset evidence in this display. Never name choices, frame numbers, positions, time offsets or the first occurrence in the entire video. Return only a JSON object with the key question."
   },
   "output_contract": {
     "question_generated_by_llm": true,
@@ -521,6 +521,13 @@
       "common_english.recognition.v1.json"
     ],
     "entry_rules": {
+      "EarliestNumbered": {
+        "operation": "select_earliest_numbered_observation",
+        "polarity": "positive",
+        "response_cardinality": 1,
+        "bindings": ["FINDING"],
+        "temporal_reading": "earliest_numbered_by_annotation"
+      },
       "Order": {
         "operation": "select_earlier_observed_frame",
         "polarity": "positive",
@@ -535,6 +542,64 @@
     },
     "diagnostic_rules": {},
     "productions": [
+      {
+        "id": "earliest_numbered.scope",
+        "symbol": "NumberedOrderScope",
+        "children": [
+          {"id": "among", "type": "literal", "text": "among"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "displayed", "type": "literal", "text": "displayed"},
+          {"id": "numbered", "type": "literal", "text": "numbered"},
+          {"id": "frames", "type": "literal", "text": "frames"}
+        ]
+      },
+      {
+        "id": "earliest_numbered.showing",
+        "symbol": "OrderEvidence",
+        "children": [
+          {"id": "showing", "type": "literal", "text": "showing"}
+        ]
+      },
+      {
+        "id": "earliest_numbered.annotated",
+        "symbol": "OrderEvidence",
+        "children": [
+          {"id": "annotated", "type": "literal", "text": "annotated"},
+          {"id": "with", "type": "literal", "text": "with"}
+        ]
+      },
+      {
+        "id": "earliest_numbered.request",
+        "symbol": "EarliestRequest",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "is", "type": "literal", "text": "is"},
+          {"id": "the", "type": "literal", "text": "the"},
+          {"id": "earliest", "type": "literal", "text": "earliest"},
+          {"id": "frame", "type": "literal", "text": "frame"},
+          {"id": "evidence", "type": "rule_ref", "ref": "OrderEvidence"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ]
+      },
+      {
+        "id": "earliest_numbered.scope_first",
+        "symbol": "EarliestNumbered",
+        "children": [
+          {"id": "scope", "type": "rule_ref", "ref": "NumberedOrderScope"},
+          {"id": "comma", "type": "literal", "text": ","},
+          {"id": "request", "type": "rule_ref", "ref": "EarliestRequest"}
+        ],
+        "syntax": {"clinical_subject": false}
+      },
+      {
+        "id": "earliest_numbered.scope_last",
+        "symbol": "EarliestNumbered",
+        "children": [
+          {"id": "request", "type": "rule_ref", "ref": "EarliestRequest"},
+          {"id": "scope", "type": "rule_ref", "ref": "NumberedOrderScope"}
+        ],
+        "syntax": {"clinical_subject": false}
+      },
       {
         "id": "optional_either.empty",
         "symbol": "OptionalEither",

@@ -443,6 +443,16 @@
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
     "definite_role": "FINDING",
-    "generation_projection": "printed_anchor_and_unsigned_frame_v1"
+    "generation_projection": "earliest_numbered_dataset_observation_v2",
+    "numbered_order": {
+      "public_operation": "select_earliest_numbered_observation",
+      "public_roles": ["FINDING"],
+      "scope": "displayed_numbered_frames_only",
+      "support": "verified_positive_dataset_annotation",
+      "private_operands": "first_two_matching_frames_in_acquisition_order",
+      "excluded_answer": "earliest_numbered_frame_without_finding_filter",
+      "minimum_numbered_frames": 4,
+      "respondent_instructions": "For these questions, a frame showing the named finding means a displayed numbered frame with a verified dataset annotation for that finding. Use acquisition order within the display. An unannotated frame is clinically unknown. This question does not ask about onset in the video."
+    }
   }
 }
