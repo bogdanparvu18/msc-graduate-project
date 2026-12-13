@@ -297,7 +297,7 @@
       "Changing the direction to later, asking for all anchors, locating additional evidence relative to a reference, or asking for the first appearance in the entire video changes the operation.",
       "Do not infer onset, persistence, change in the lesion, duration, causation, normality or disease progression."
     ],
-    "prompt": "Ask for the earliest frame with the supplied finding among the displayed numbered frames. Use the exact scope 'among the displayed numbered frames' and 'which is the earliest frame showing' or 'which is the earliest frame annotated with' followed by the finding. Name the supplied finding once. Showing refers to verified dataset evidence in this display. Never name choices, frame numbers, positions, time offsets or the first occurrence in the entire video. Return only a JSON object with the key question."
+    "prompt": "Use 'among the displayed numbered frames' at the beginning followed by a comma, or at the end. Ask 'which is the earliest frame' immediately followed by 'showing', 'that shows' or 'annotated with' and the supplied finding. Use the finding exactly once to specify which frames qualify. Never put the finding in a separate clause, a note or a topic heading. Showing refers to verified dataset evidence in this display. Omit choices, identifiers, positions, time offsets and claims about onset. Return only a JSON object with the key question."
   },
   "output_contract": {
     "question_generated_by_llm": true,
@@ -558,6 +558,14 @@
         "symbol": "OrderEvidence",
         "children": [
           {"id": "showing", "type": "literal", "text": "showing"}
+        ]
+      },
+      {
+        "id": "earliest_numbered.that_shows",
+        "symbol": "OrderEvidence",
+        "children": [
+          {"id": "that", "type": "literal", "text": "that"},
+          {"id": "shows", "type": "literal", "text": "shows"}
         ]
       },
       {
