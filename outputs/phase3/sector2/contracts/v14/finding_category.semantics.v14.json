@@ -419,6 +419,7 @@
     "ambiguous_or_unresolved": "review",
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
-    "definite_role": "FINDING_TERM"
+    "definite_role": "FINDING_TERM",
+    "generation_projection": "single_visible_finding_v1"
   }
 }
