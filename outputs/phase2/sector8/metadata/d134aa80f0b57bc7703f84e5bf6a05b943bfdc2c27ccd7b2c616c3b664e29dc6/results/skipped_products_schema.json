@@ -1,0 +1,41 @@
+{
+  "columns": [
+    "available_frame_indices_json",
+    "available_source_paths_json",
+    "available_verified_frame_indices_json",
+    "available_verified_frames",
+    "available_verified_source_paths_json",
+    "finding_segment_id",
+    "image_relpath",
+    "kind",
+    "reason",
+    "required_verified_frames",
+    "selection_scope",
+    "shared_source_group_id",
+    "shared_source_group_ids_json",
+    "status",
+    "subject_id",
+    "video_key",
+    "window_start"
+  ],
+  "dtypes": {
+    "available_frame_indices_json": "object",
+    "available_source_paths_json": "object",
+    "available_verified_frame_indices_json": "object",
+    "available_verified_frames": "float64",
+    "available_verified_source_paths_json": "object",
+    "finding_segment_id": "object",
+    "image_relpath": "object",
+    "kind": "object",
+    "reason": "object",
+    "required_verified_frames": "float64",
+    "selection_scope": "object",
+    "shared_source_group_id": "object",
+    "shared_source_group_ids_json": "object",
+    "status": "object",
+    "subject_id": "object",
+    "video_key": "object",
+    "window_start": "float64"
+  },
+  "rows": 81272
+}

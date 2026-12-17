@@ -1,0 +1,169 @@
+{
+  "benchmark_coverage": {
+    "examples": 251385,
+    "examples_by_variant": {
+      "combined": 24164,
+      "comparison": 3357,
+      "crop": 4127,
+      "full": 47239,
+      "fullcrop": 4127,
+      "fullcrop_panel": 4127,
+      "overlay": 4127,
+      "progression": 33861,
+      "qc": 47239,
+      "temporal_collage": 22220,
+      "temporal_multi": 22220,
+      "temporal_numbered": 22345,
+      "temporal_window": 12232
+    },
+    "final_split_assignment": "pending",
+    "pixels_available_examples": 251385,
+    "questions_and_answers": "not_authored",
+    "same_cohort_subjects": 2183,
+    "same_cohort_variants": [
+      "full",
+      "crop",
+      "fullcrop",
+      "overlay",
+      "temporal_multi",
+      "temporal_collage"
+    ],
+    "shared_source_groups": 232,
+    "subjects": 47239,
+    "training_ready": false
+  },
+  "benchmark_examples": 251385,
+  "complete": true,
+  "derived_jpegs": 153436,
+  "kind_counts": {
+    "bbox_overlay": 4126,
+    "combined_panel": 24164,
+    "comparison_panel": 3357,
+    "evidence_panel": 4127,
+    "full_frame": 66127,
+    "progression_panel": 8842,
+    "quality_panel": 47238,
+    "roi_crop": 4127,
+    "temporal_collage": 22220,
+    "temporal_numbered": 22345,
+    "temporal_window": 12890
+  },
+  "limitations": [
+    "No generated clinical ground truth or QA pairs.",
+    "Observed anchor appearance is not clinical disease progression.",
+    "QC selection uses uncalibrated metrics; no clinical quality ground truth.",
+    "Final benchmark splits and question eligibility require downstream validation."
+  ],
+  "local_temporal_coverage": {
+    "eligible_physical_frames": 66118,
+    "locally_numbered_frames": 66118,
+    "max_window_index_delta": 107,
+    "previously_unnumbered_frames": 855,
+    "previously_unnumbered_now_local": 855,
+    "renumbered_sequences": 22220,
+    "tail_views": 125,
+    "temporal_window_scope": {
+      "complete": {
+        "in_scope": 12890,
+        "out_of_scope_annotated": 0,
+        "out_of_scope_unannotated": 0
+      },
+      "incomplete": {
+        "in_scope": 797,
+        "out_of_scope_annotated": 0,
+        "out_of_scope_unannotated": 0
+      },
+      "recovery": {
+        "already_numbered": 672,
+        "disabled": 0,
+        "insufficient_frames": 0,
+        "out_of_scope": 0,
+        "planned": 125
+      }
+    },
+    "verified_frames_by_label": {
+      "ampulla of vater": {
+        "eligible": 10,
+        "in_local_views": 10,
+        "in_windows": 10
+      },
+      "angiectasia": {
+        "eligible": 866,
+        "in_local_views": 866,
+        "in_windows": 841
+      },
+      "blood fresh": {
+        "eligible": 446,
+        "in_local_views": 446,
+        "in_windows": 433
+      },
+      "blood hematin": {
+        "eligible": 12,
+        "in_local_views": 12,
+        "in_windows": 11
+      },
+      "erosion": {
+        "eligible": 506,
+        "in_local_views": 506,
+        "in_windows": 479
+      },
+      "erythema": {
+        "eligible": 159,
+        "in_local_views": 159,
+        "in_windows": 153
+      },
+      "foreign body": {
+        "eligible": 776,
+        "in_local_views": 776,
+        "in_windows": 743
+      },
+      "ileocecal valve": {
+        "eligible": 4189,
+        "in_local_views": 4189,
+        "in_windows": 4110
+      },
+      "lymphangiectasia": {
+        "eligible": 592,
+        "in_local_views": 592,
+        "in_windows": 572
+      },
+      "normal clean mucosa": {
+        "eligible": 34338,
+        "in_local_views": 34338,
+        "in_windows": 33852
+      },
+      "polyp": {
+        "eligible": 55,
+        "in_local_views": 55,
+        "in_windows": 55
+      },
+      "pylorus": {
+        "eligible": 1529,
+        "in_local_views": 1529,
+        "in_windows": 1492
+      },
+      "reduced mucosal view": {
+        "eligible": 2906,
+        "in_local_views": 2906,
+        "in_windows": 2877
+      },
+      "ulcer": {
+        "eligible": 854,
+        "in_local_views": 854,
+        "in_windows": 821
+      }
+    },
+    "windows": 12890,
+    "windows_with_unequal_index_deltas": 12884
+  },
+  "original_reference_views": 66127,
+  "phase": 2,
+  "sector": 8,
+  "selection_max_subjects": null,
+  "skipped": 81272,
+  "source_files_in_catalog": 66127,
+  "split_assignment_status": "pending",
+  "subjects": 47239,
+  "training_ready": false,
+  "upstream_commit": "ef44f481ea6ed653246adae876e043df04fd0dca"
+}
