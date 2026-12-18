@@ -1,135 +1,163 @@
 # Executive report: Phase 2, Sector 8 — Visual input preparation with verified archive delivery
 
-**Source:** [`phase2_08_visual_input_preparation.ipynb`](../../../notebooks/phase2/phase2_08_visual_input_preparation.ipynb)  
-**Review date:** 26 October 2026  
-**Basis:** The Colab notebook and published S8 bundle in GitHub `main` at commit [`5129a3a65df483ab0b96e699135f9258fad234c0`](https://github.com/bogdanparvu18/msc-graduate-project/commit/5129a3a65df483ab0b96e699135f9258fad234c0). The [GitHub storage index](configs/sector8_github_storage.json) selects the metadata for processing signature `5d2f2d49883814ea4c8226b409c6139a125b95bd02cf3bbe29bcb5f83f80c865`. Counts below were checked against the published summary, table schemas, storage index, delivery report and saved notebook outputs. Cloud-delivery and publication outcomes are those recorded in that snapshot; this documentation review did not perform a new live Drive audit.
+**Sources** · [S8 notebook](../../../notebooks/phase2/phase2_08_visual_input_preparation.ipynb) · [Saved execution](https://github.com/bogdanparvu18/msc-graduate-project/blob/aa5f49383ae257ddf635d67e91c2a2986fd93dd8/notebooks/phase2/phase2_08_visual_input_preparation.ipynb) · [Metadata published 17 December 2026](https://github.com/bogdanparvu18/msc-graduate-project/commit/4cbfefd4c2935fe7b92f11fd619a95fd173551fc)
+
+**Full run** · [Summary](metadata/d134aa80f0b57bc7703f84e5bf6a05b943bfdc2c27ccd7b2c616c3b664e29dc6/reports/summary.json) · [Configuration](metadata/d134aa80f0b57bc7703f84e5bf6a05b943bfdc2c27ccd7b2c616c3b664e29dc6/configs/sector8_config.json) · [S7 snapshot](metadata/d134aa80f0b57bc7703f84e5bf6a05b943bfdc2c27ccd7b2c616c3b664e29dc6/configs/upstream_snapshot.json) · [Storage index](configs/sector8_github_storage.json) · [Delivery report](reports/sector8_archive_delivery.json)
 
 ## Executive summary
 
-Sector 8 turns the checked image references, annotations, bounding boxes, temporal windows and quality measurements from S7 into reproducible visual inputs. It preserves original images by reference and creates only new JPEG derivatives: region crops, bounding-box overlays, paired evidence panels, temporal collages, observed-anchor progression panels, quality panels, reference-comparison panels and combined panels. Each product retains its source identities, source SHA-256 values, construction parameters and output hash.
+Sector 8 prepares visual evidence for the MMVQA benchmark. The full run (`max_subjects=None`) retained **66,127 original image references** and generated **153,436 JPEGs** across ten product types. The resulting **219,563 visual records** support **251,385 model-input recipes** across 13 variants. Each of the 47,239 subjects represents an annotation and its source image. Several recipes can reuse a single JPEG.
 
-The completed bundle contains **118,201 derived JPEGs across eight product types**, alongside **66,127 original-image references**. Together these form **184,328 visual-manifest records**, connected to their sources through **478,701 provenance rows**. S8 prepares **216,808 benchmark input recipes** for **47,239 annotation-based subjects**. Here, a subject identifies an annotation and its source image; it is not a patient count. Recipes can reuse the same original or derived image, so their count is not the number of JPEGs generated.
+The new `temporal_window` product selects frames independently of a designated target, so a finding can appear at different positions in the sequence. The companion `temporal_numbered` product gives the original selections and previously uncovered frames visible local numbers. Together they cover **66,118 of 66,118 eligible physical frames**, including **855** that previously lacked visible numbers. Multiple file paths can refer to the same physical frame.
 
-**The bundle is preparation-complete, not training-ready.** All 216,808 recipes have available pixels in the completed preparation snapshot, but final split assignment remains pending and validated question–answer pairs have not been authored. The source annotations are preserved as evidence for later tasks, not converted into automatic answers to arbitrary questions. The current summary explicitly records `training_ready=false`.
+Compared with the [previous export](https://github.com/bogdanparvu18/msc-graduate-project/blob/e4ba001c30c81dbc1f6ffd5ec5949de9f93b43f6/outputs/phase2/sector8/metadata/5d2f2d49883814ea4c8226b409c6139a125b95bd02cf3bbe29bcb5f83f80c865/reports/summary.json), the two products add **35,235 JPEGs** and **34,577 recipes**. Counts for all eight existing products and eleven existing input variants are unchanged. The difference is 658 windows without an annotated subject.
 
-Delivery packages the new images into **eight uncompressed TAR archives, one per product folder**, and retains their image-level hashes and membership in metadata. The saved execution confirms **30 of 30 Drive objects: eight archives and 22 metadata files, with zero pending**. After a fresh Drive metadata fetch and checksum verification, GitHub receives **23 logical metadata files**, represented by **41 physical bundle files** because eight large logical files are stored in parts. The additional logical file is the Drive-verification report generated for GitHub. Image binaries and TAR payloads remain in Drive.
+**Preparation is complete.** Every recipe has available pixels. Phase 3 still needs to establish question eligibility, validate answers against the displayed evidence and assign final splits. S8 records `training_ready=false`.
+
+### Why add a new temporal product?
+
+The original `temporal_collage` shows the context around a known S7 target. Its captions include source frame indices, time offsets and a `target` marker. If a localization question asks for that same frame, a model can read the marker without recognizing the finding. Removing the marker alone leaves another shortcut. In **all 21,936 five-frame baseline collages** in this export, the S7 target occupies the middle position. This is why S8 changes both the captions and the way it selects frames.
+
+| Variant | How S8 chooses frames | What S8 prints on the image | Intended use |
+| --- | --- | --- | --- |
+| `temporal_collage` | Select the S7 target and its nearest available observations by absolute time offset. | Source indices, offsets and target marker | Retain the original target-centred comparison. |
+| `temporal_numbered` | Reuse those selections, with separate recovery views for uncovered remainders. | `Frame 1` through `Frame N` | Compare caption changes on matched selections and extend numbering coverage. |
+| `temporal_window` | Group five eligible frames from one video before consulting annotations. | `Frame 1` through `Frame 5` | Study localization without a designated target slot. |
+
+**How a window is built**
+
+1. Group eligible physical frames by `video_key`. Treat matching file aliases as one observation. Starting at the first unused index `s`, take available indices through `s + 120` inclusive. The span bounds the index difference. Gaps in the available frames are allowed.
+2. Within each block, rank each index by the 8-byte BLAKE2b digest of the UTF-8 string `window:v1:{video_key}:{frame_index}`, breaking ties by frame index. Take disjoint groups of five in hash order. Labels, previous panels, historical splits and future questions have no role in this ranking. The available frames still come from the S7 inventory, so the procedure cannot recover frames outside that inventory.
+3. Sort each complete group chronologically and assign local numbers starting at 1. If the group contains an eligible annotation, link the window to the lowest eligible subject ID after grouping. The model sees neither this association nor a target marker. The manifest preserves the original video, frame indices, source hashes and gaps.
+4. Record any incomplete group separately. Keep recovery views in `temporal_numbered` so that reusing neighbours never changes the disjoint five-frame groups.
+
+**Two examples from the published manifests** show how this works in video `64440803f87b4843`. The columns are the visible captions. The values are private source indices. Bold marks the frame annotated with lymphangiectasia for this report only.
+
+| Window ID prefix | Frame 1 | Frame 2 | Frame 3 | Frame 4 | Frame 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `462c4bab` | 13703 | 13722 | 13724 | **13749** | 13766 |
+| `09e4beca` | **21827** | 21841 | 21849 | 21857 | 21887 |
+
+The same finding has a verified annotation at Frame 4 in one window and Frame 1 in the other. The other four frames in each example are unlabelled. Their clinical status remains unknown.
+
+**Position check.** Restrict each variant to five-frame images with exactly one frame carrying a verified label. Join `visual_manifest` to `visual_source_manifest` by `artifact_id`, then collect `verified_labels_json` from `source_evidence_manifest` by `physical_frame_id`, combining aliases. Count each image once by the chronological position of its labelled frame.
+
+| Five-frame images with one labelled frame | Frame 1 | Frame 2 | Frame 3 | Frame 4 | Frame 5 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `temporal_collage` | 0 | 0 | 1,071 | 0 | 0 | 1,071 |
+| `temporal_window` | 296 | 59 | 111 | 123 | 280 | 869 |
+
+The fixed middle position disappears in this subset, but the distribution remains uneven. The two rows cover different sets of images. These counts describe annotation placement only. Any claim about answer bias or model accuracy requires a separate evaluation on validated questions.
+
+**Temporal scope.** In 12,884 of 12,890 windows, adjacent source indices have unequal gaps. The largest adjacent difference is 107 indices. Local numbers establish order among the displayed observations. They cannot establish elapsed time, continuity, lesion onset or duration.
 
 ## Workflow
 
 | Stage | What the notebook does |
 | --- | --- |
-| Configuration and source authority | Loads S7 from the pinned GitHub commit `cb4ac8d8f94caeb83dcddfccf495cdd4188bf9f0`. Follows its catalog and required configurations, lineage, summary, schemas and QC-enriched tables; checks the consumed hashes and records the exact upstream snapshot. |
-| Source inventory and provenance | Builds a common source-evidence inventory from the labelled and temporal manifests. Retains portable image paths, byte hashes, physical video/frame identities, annotation and segment links, S7 QC measurements and inherited split provenance. Original images become reference views rather than newly copied S8 products. |
-| Deterministic product planning | Selects eligible crops and panels from available verified sources. Records every product's ordered source references, parameters, annotation-assistance status and recipe identity. Shared products are reused across subjects. Unavailable requests receive explicit reasons instead of fabricated imagery or silently removed source rows. |
-| SSD staging and integrity | Plans required paths in memory, verifies reusable SSD sources and stages only sources needed for pending products from mounted Drive into `/content`. Parallel staging checks bytes against the S7 SHA-256. Rendering reads the SSD copy; it does not repeatedly decode images through the Drive mount. |
-| GPU decoding and visual construction | Checks NVIDIA JPEG decoding before dataset processing. Uses nvImageCodec and CuPy for supported device operations; the renderer also uses CPU-side composition, annotation drawing and JPEG encoding. GPU decoding does not imply that every rendering operation runs on the GPU. The captured processing configuration uses JPEG quality 95, a 20% crop margin and a panel image size of 336 pixels. |
-| Parallel execution and recovery | Supports bounded source batches, concurrent batch scheduling and parallel product construction. Validates cached product hashes and construction identities before reuse. Missing or mismatched products remain eligible for regeneration; completed products survive an interrupted cell. Runtime and implementation fingerprints are calculated from the active implementation. |
-| Benchmark input preparation | Builds ordered model-input recipes, a separate annotation-evidence table and source-sharing groups. A multi-image recipe can reference several existing images without creating another JPEG. Split assignment, question authoring and QA validation remain explicit downstream requirements. |
-| Local persistence | Verifies completed products, writes seven Parquet tables with schema companions, ordered compressed JSONL recipes, configuration, summary and recovery metadata. The semantic catalog records the completed logical output set, byte counts and SHA-256 values. |
-| Archive creation and cloud delivery | Builds deterministic TARs containing exactly the catalogued product images. Checks image bytes during packing and verifies the resulting archive hash. The saved export config uses four packing workers, eight upload workers and 32 MiB resumable upload chunks. Fresh Drive API inventories compare object size and server SHA-256; incomplete or mismatched deliveries remain recoverable. |
-| GitHub publication | Requires a complete archive receipt bound to the current logical run. Rechecks all Drive objects, fetches the 22 metadata files and verifies their actual bytes, then repeats the Drive inventory. Creates exact-byte parts for large metadata and publishes changed objects in a non-forced commit. Reads committed blobs and verifies content hashes before declaring publication complete. |
-
-The model-facing adapter returns `question`, `images` and `image_roles`. For example, `fullcrop` loads two actual images in order: the original frame and its crop. In the saved preview these were a 336 × 336 full frame and a 110 × 116 crop. `fullcrop_panel` instead supplies one JPEG containing the paired views. Likewise, `temporal_multi` supplies separate ordered frames, whereas `temporal_collage` supplies one assembled image. Source labels and answer evidence remain separate from the adapter's model-facing fields.
-
-Bounding-box derivatives are marked `annotation_assisted`: a supplied crop or rectangle already indicates a region of interest. Comparisons against unassisted full-frame inputs must therefore preserve that distinction. S8 does not infer the boxes from image pixels; it uses the upstream annotation coordinates.
+| Resolve S7 | Find the latest change to `configs/sector7_state.json` on `main` once, then read the catalog and nine dependencies at that commit. This run resolved [`ef44f48`](https://github.com/bogdanparvu18/msc-graduate-project/commit/ef44f481ea6ed653246adae876e043df04fd0dca). Check file sizes and SHA-256 values on SSD. For replay, use the recorded commit and catalog hash together. |
+| Stage sources | Use the native Drive mount in Colab or the Drive API and an SSD cache in Jupyter. Check cached bytes against S7 before downloading missing or mismatched files. Preserve originals by reference. |
+| Plan products | Record ordered sources, construction parameters, annotation assistance and skipped requests. The run signature covers upstream inputs, implementation, semantic settings, rendered identities, sources, subjects and their variants, skipped decisions and the plan summary. |
+| Render and resume | Check rendering identity, local frame mappings, file size and SHA-256. Reuse verified SSD products, try compatible archived or legacy products, and render remaining work in bounded batches. |
+| Build recipes | Separate ordered image inputs from annotation evidence. Compute shared-source groups after planning all views, including unlabelled windows. Write seven Parquet tables, their schemas, compressed JSONL recipes and recovery metadata. |
+| Deliver and publish | Pack one TAR per product type. Verify Drive sizes and SHA-256 values, fetch and hash the metadata, recheck Drive, then publish metadata and verify the committed GitHub content. |
 
 ## Results visible in the saved notebook
 
-The active [published summary](metadata/5d2f2d49883814ea4c8226b409c6139a125b95bd02cf3bbe29bcb5f83f80c865/reports/summary.json), matching schema files and [archive-delivery report](reports/sector8_archive_delivery.json) record the following completed bundle. Section 9 shows a resumed verification of existing products, section 10 demonstrates model-input loading, section 11 confirms archive delivery and section 12 records successful GitHub publication.
+The saved execution in Sections 8–12 and the published manifests describe the full run, despite an older note in Section 4 about pending generation. The RunPod execution used Jupyter, Python 3.11.10 and an NVIDIA A40. GPU-only probes failed and the permitted `HYBRID_CPU_GPU` nvJPEG backend passed preflight. Section 9 ran **577 batches** and verified **153,436 of 153,436 planned JPEGs**. It generated all of them from source, with zero reused and zero restored. The run allowed up to 1,000 unique sources per batch and requested `batch_workers=50` and `render_workers=96`. Actual concurrency depends on available memory.
 
-| Measure | Published result |
+| Measure | Full run |
 | --- | ---: |
-| Source image files / original reference views | 66,127 |
+| Source file paths / eligible physical frames | 66,127 / 66,118 |
 | Annotation-based subjects | 47,239 |
-| New derived JPEG products | 118,201 |
-| Visual-manifest records | 184,328 |
-| Visual-to-source provenance rows | 478,701 |
-| Benchmark input recipes / recipes with pixels available | 216,808 / 216,808 |
-| Benchmark input variants | 11 |
-| Subjects with all six declared same-cohort variants available | 2,183 |
-| Shared-source groups for future split assignment | 237 |
-| Unavailable product requests recorded as skipped | 80,475 |
-| Products reused / restored / newly generated in the saved Section 9 execution | 118,201 / 0 / 0 |
-| Final split assignment / training readiness | Pending / false |
-| Question–answer authoring status | Not authored |
-| Image archives / archived image members | 8 / 118,201 |
-| Drive objects verified / pending | 30 / 0 |
-| Metadata files fetched and verified from Drive | 22 |
-| Logical metadata files published to GitHub | 23 |
-| Logical metadata files stored in parts | 8 |
-| Physical files in the published GitHub data bundle | 41 |
+| Original references + derived JPEGs | 66,127 + 153,436 |
+| Visual records / ordered source links | 219,563 / 654,441 |
+| Recipes with available pixels / total | 251,385 / 251,385 |
+| Subjects eligible for the six-variant comparison | 2,183 |
+| Shared-source groups | 232 |
+| Skipped product requests | 81,272 |
+| Final splits / QA status | Pending / not authored |
 
-The visual count reconciles as **66,127 original references + 118,201 derived JPEGs = 184,328 manifest records**. The benchmark count is the sum of the available `(subject, variant)` recipes:
+### Temporal coverage and recovery
 
-| Input variant | What the model receives | Recipes |
+- **12,890 complete windows** contain 64,450 distinct physical frames. Of these windows, 12,232 have an annotation-based recipe. The other 658 remain in the visual and source manifests for context. They have no entry in `benchmark_input_manifest` or `model_inputs.jsonl.gz`. An unlabelled window cannot serve as a verified negative.
+- **797 incomplete groups** account for the remaining 1,668 physical frames. In 672 groups, all remaining frames already appeared in the original numbered selections. The other 125 groups received a recovery view using up to five frames from the end of the same block's hash ranking. Recovery may reuse neighbouring frames. Only previously uncovered remainder frames can supply its recipe owner.
+- **22,345 numbered views** comprise 22,220 re-rendered S7 selections and 125 recovery views. Use `source_temporal_collage_id` in `visual_manifest.params_json` to identify the matched selections when comparing captions. Across both new variants, local numbering reaches all 66,118 eligible physical frames. For example, the complete windows include 821 of 854 verified ulcer frames, while the union includes all 854.
+
+The 81,272 skipped requests comprise 43,112 annotations without a usable box, 23,075 combined panels without additional evidence, 13,378 segments with fewer than two verified anchors, 910 comparisons without a verified same-video normal reference and 797 incomplete windows. A remainder stays in this audit even when a separate numbered view supplies coverage.
+
+### What the model receives
+
+`s8_load_model_input` returns `question`, `images` and `image_roles`. It keeps source paths, annotation labels and answer evidence out of those fields. The Section 10 `fullcrop` preview loads a 336 × 336 original and a 110 × 116 crop, in that order.
+
+| Input variant | Images per recipe | Recipes |
 | --- | --- | ---: |
-| `full` | One original source frame. | 47,239 |
-| `crop` | One bounding-box crop with the configured margin. | 4,127 |
-| `fullcrop` | Two separate images: full frame, then crop. | 4,127 |
-| `fullcrop_panel` | One paired full-frame-and-crop JPEG. | 4,127 |
-| `overlay` | One full-frame JPEG with the available annotation rectangles drawn on it. | 4,127 |
-| `temporal_multi` | Separate source frames in chronological order, retaining target and temporal-offset metadata. | 22,220 |
-| `temporal_collage` | One collage of the selected temporal frames. | 22,220 |
-| `progression` | One panel of observed verified anchors from the subject's finding segment. | 33,861 |
-| `qc` | One panel showing the target and selected existing nearby frames. | 47,239 |
-| `comparison` | One panel pairing a target with an explicitly annotated normal reference. | 3,357 |
-| `combined` | One panel combining the available full-frame, local and temporal evidence. | 24,164 |
-| **Total** | | **216,808** |
+| `full` | One original frame | 47,239 |
+| `crop` | One region crop | 4,127 |
+| `fullcrop` | Original followed by crop | 4,127 |
+| `fullcrop_panel` | One paired full-frame and crop image | 4,127 |
+| `overlay` | One full frame with annotated boxes | 4,127 |
+| `temporal_multi` | Separate chronological source frames | 22,220 |
+| `temporal_collage` | One target-centred collage | 22,220 |
+| `temporal_numbered` | One locally numbered selection or recovery view | 22,345 |
+| `temporal_window` | One locally numbered five-frame window with a subject | 12,232 |
+| `progression` | One panel of observed segment anchors | 33,861 |
+| `qc` | One target and neighbour quality panel | 47,239 |
+| `comparison` | One target and verified normal reference panel | 3,357 |
+| `combined` | One panel combining available evidence | 24,164 |
+| **Total** | **13 variants** | **251,385** |
 
-Recipe counts can exceed unique product counts. The 4,126 overlay files support 4,127 overlay recipes; the 47,238 quality panels support 47,239 recipes; and 8,842 progression panels support 33,861 recipes. This is reuse through the manifests, not missing output. The same-cohort count of 2,183 applies only to `full`, `crop`, `fullcrop`, `overlay`, `temporal_multi` and `temporal_collage`. It establishes input availability for those six variants, not validated task comparability or eligibility for all eleven variants.
-
-The saved skipped summary records **43,112 annotations without a spatially usable bounding box**, **23,075 combined-panel requests without additional available evidence**, **13,378 segments with fewer than two verified anchors**, and **910 comparison requests without a verified normal reference in the same video**. These sum to 80,475 decisions across different product scopes. They do not mean that 80,475 original images were deleted or that the delivered archives are incomplete. For a one-anchor segment, only the multi-anchor progression panel is unavailable; its original evidence remains referenced.
-
-The saved GPU preflight identifies an **NVIDIA L4**, Python 3.13.16, `cupy-cuda12x` 14.2.0, `nvidia-nvimgcodec-cu12` 0.9.0.20 and `nvidia-nvjpeg-cu12` 12.4.0.76. It confirms `nvidia_gpu` decoding using `HW_GPU_ONLY` and `GPU_ONLY` backends. However, the saved Section 9 run had no pending products and executed zero rendering batches: it verified and reused all 118,201 existing derivatives. It therefore does not measure fresh-generation throughput or demonstrate 50 simultaneous GPU batches.
-
-The recorded processing configuration uses `batch_size=1000`; the implementation permits batches up to 5,000 source files. The saved call requests `render_workers=8` and `batch_workers=50`. These are execution settings, not evidence that this completed snapshot was generated with 5,000-file batches. Export and publication have their own configuration overlays. In particular, `github_publish=false` in the preserved processing configuration does not negate the separate publication cell that executed successfully.
-
-The saved publication commit is [`30386545aa0ee96484d3ac2640897d5cb1d25938`](https://github.com/bogdanparvu18/msc-graduate-project/commit/30386545aa0ee96484d3ac2640897d5cb1d25938). Its output records 41 changed files, 18 newly uploaded Git objects, 23 verified existing objects reused, zero objects recovered after an ambiguous response in that invocation, and 21 blob POST attempts including retries. Reused objects were included in the commit; they were not omitted from publication.
+The `same_cohort_eligible` flag still checks availability of `full`, `crop`, `fullcrop`, `overlay`, `temporal_multi` and `temporal_collage` for the same subject. The two new variants leave this comparison unchanged. Question equivalence requires separate validation. Crops and boxes use upstream annotations and must retain their `annotation_assisted` status in comparisons.
 
 ## Outputs and scope
 
-The local workspace root is `/content/mmvqa_sector8_v2`, with completed products under `runs/<processing_signature>`. The verified Drive destination is under `/content/drive/MyDrive/MMVQA_Clinical/outputs/phase2/sector8`, and selected metadata is published under `outputs/phase2/sector8` in GitHub. New image paths use `products/<kind>/<filename>.jpg`; each corresponding TAR retains those paths as member names. The eight folders describe representation types, not clinical classes.
+Section 9 wrote the run under `/workspace/mmvqa_sector8_v2/runs/<processing_signature>`. The default Colab workspace remains `/content/mmvqa_sector8_v2`. The export uses `MMVQA_Clinical/outputs/phase2/sector8` in Drive. Each archive preserves member paths under `products/<kind>/`. Rendering used JPEG quality 95 and 336-pixel panel image areas.
 
-| Product | New JPEGs | Purpose |
+| Product folder | JPEGs | Construction |
 | --- | ---: | --- |
-| `roi_crop` | 4,127 | Crops the annotated region with a 20% margin on each side, clipped to image boundaries. The crop retains its local pixel extent rather than being resized into a full-frame replacement. |
-| `bbox_overlay` | 4,126 | Draws the usable annotation rectangles over a copy of the full image. The original JPEG and the original coordinate annotations remain unchanged. |
-| `evidence_panel` | 4,127 | Places the full frame and its crop together in one image for the `fullcrop_panel` variant. |
-| `temporal_collage` | 22,220 | Arranges up to five existing frames selected from the S7 temporal window by actual available offsets, in chronological order. |
-| `progression_panel` | 8,842 | Shows up to five observed verified segment anchors, including endpoints when available. Requires at least two distinct verified frames. |
-| `quality_panel` | 47,238 | Shows the target plus up to two distinct same-video neighbours within a 30-frame gap, prioritizing variation in available raw blur, contrast and brightness metrics. |
-| `comparison_panel` | 3,357 | Pairs an eligible target with a distinct same-video reference explicitly annotated as normal, without contradictory source labels. A deterministic ordering avoids always placing the normal reference in one fixed position. |
-| `combined_panel` | 24,164 | Combines the full image with available crop, overlay and temporal evidence; requires additional evidence beyond the original alone. |
-| **Total** | **118,201** | |
+| `roi_crop` | 4,127 | Expand the annotated box by 20% on each side and clip to image boundaries. |
+| `bbox_overlay` | 4,126 | Draw available annotation rectangles on a copy of the original. |
+| `evidence_panel` | 4,127 | Pair the full frame with its crop. |
+| `temporal_collage` | 22,220 | Show up to five frames around the S7 target with the original captions. |
+| `temporal_numbered` | 22,345 | Give original selections and recovery views local chronological numbers. |
+| `temporal_window` | 12,890 | Display five full frames selected by deterministic hash within one video. |
+| `progression_panel` | 8,842 | Show two to five distinct verified anchors from the same segment. |
+| `quality_panel` | 47,238 | Pair the target with up to two neighbours within 30 frame indices using blur, contrast and brightness metrics. |
+| `comparison_panel` | 3,357 | Pair the target with a distinct, explicitly normal same-video reference in deterministic order. |
+| `combined_panel` | 24,164 | Combine a full frame with available local or temporal evidence. |
+| **Total** | **153,436** | **10 product types** |
 
-Panel image areas use the configured 336-pixel size with aspect-ratio preservation and caption strips. Captions use neutral panel letters or frame indices, offsets and target markers rather than drawing clinical labels or QC scores into the pixels. A temporal panel does not verify clinical boundaries or continuous visibility. A progression panel depicts observed anchor appearance, not established disease progression. Quality panels use uncalibrated technical proxies, and a normal-reference comparison is not a clinically validated matched pair. Unlabelled context is never treated as normal merely because it lacks an annotation.
+Product sharing explains why 8,842 progression panels support 33,861 recipes. These panels show observed anchors only. They cannot establish clinical progression. Quality metrics remain uncalibrated, and the comparison pairs have no independent clinical matching assessment.
 
-The table below lists **logical artifact paths**. Run metadata is exported beneath `metadata/<processing_signature>/`. Large logical files may exist in GitHub only as indexed parts; consumers must follow [`configs/sector8_github_storage.json`](configs/sector8_github_storage.json) instead of assuming that every logical filename exists directly in the repository.
+### Manifests and split constraints
 
-| Artifact | Purpose |
+The active processing signature is `d134aa80f0b57bc7703f84e5bf6a05b943bfdc2c27ccd7b2c616c3b664e29dc6`. The paths below are logical paths under `metadata/<processing_signature>/`. Follow the [storage index](configs/sector8_github_storage.json) to retrieve each file directly or reconstruct it from parts.
+
+| Logical artifact | Contents |
 | --- | --- |
-| `metadata/<signature>/results/source_evidence_manifest.parquet` | The 66,127 source-file records, including physical identity, image hashes, annotation/segment membership, QC, preparation eligibility and pending split fields. |
-| `metadata/<signature>/results/visual_manifest.parquet` | The common visual manifest: 184,328 original-reference and derived-product records, with kind, dimensions, materialization status, parameters, construction signatures, hashes and source references. |
-| `metadata/<signature>/results/visual_source_manifest.parquet` | The 478,701 ordered product-to-source links, retaining source SHA-256, video/frame identity, annotation IDs, panel position, target role and temporal offsets. |
-| `metadata/<signature>/results/skipped_products.parquet` | The 80,475 unavailable product requests, with reason, scope, affected subject/segment and available versus required anchor counts where applicable. |
-| `metadata/<signature>/results/benchmark_input_manifest.parquet` | The 216,808 ordered model-input recipes, variant identity, pixel availability, annotation-assistance flag, same-cohort information, source-sharing group and preparation-only status. |
-| `metadata/<signature>/results/benchmark_ground_truth_manifest.parquet` | Source annotation evidence for 47,239 subjects, kept separate from model inputs. Question and answer fields remain empty and `qa_validation_status="not_authored"`; the filename does not imply that a validated QA benchmark exists. |
-| `metadata/<signature>/results/shared_source_groups.parquet` | The 237 connected groups built from physical-frame identities, shared source hashes and multi-image usage. Members and their variants must remain together during later final split assignment. |
-| Matching `*_schema.json` files | Column names, recorded dtypes and row counts for all seven tables. These describe serialized tables; clinical validity and final split safety require separate checks. |
-| `metadata/<signature>/benchmark/model_inputs.jsonl.gz` | Compressed ordered benchmark recipes for later loading. These are input specifications, not model predictions or authored answers. |
-| `metadata/<signature>/configs/artifact_records.json.gz` | Recovery snapshot of visual records and product identities used to verify and resume preparation. |
-| `metadata/<signature>/configs/sector8_config.json`, `metadata/<signature>/configs/upstream_snapshot.json` | Preserved processing configuration and consumed S7 commit, catalog identity and artifact SHA-256 values. |
-| `metadata/<signature>/reports/summary.json` | Completed preparation counts, per-kind product totals, benchmark coverage, deferred status and limitations. |
-| `configs/sector8_state.json` | Original semantic catalog describing the logical S8 output set and its hashes. Archive delivery preserves its bytes. |
-| `configs/sector8_archives.json` | Archive manifest with each TAR's kind, SHA-256, size and exact image-member paths, byte sizes and SHA-256 values. |
-| `configs/sector8_archive_state.json` | Transport catalog selecting archives and metadata while retaining the original logical artifact set and run identity. |
-| `archives/<kind>.tar` in Drive | The eight image payload archives, containing exactly the 118,201 catalogued derivatives. TARs and JPEG bytes are not published to GitHub. |
-| `reports/sector8_archive_delivery.json` in GitHub | Stable verification evidence: archive/member counts, the 30 confirmed cloud object identities by path/hash/size, zero pending and confirmation that metadata bytes were fetched from Drive before publication. |
-| `configs/sector8_github_storage.json`, `metadata/_github_chunks/<sha256>.bin` in GitHub | Mapping from logical metadata to direct files or ordered exact-byte parts. Records original and part SHA-256 values, sizes and offsets, allowing lossless reconstruction of large metadata. |
-| Local `checkpoints/` journals | Operational preparation, resumable-upload, metadata-fetch and publication state. These journals are outside the GitHub data bundle; tokens and private resumable session state are not published. |
+| `results/source_evidence_manifest.parquet` | 66,127 paths with source identities, hashes, verified labels, annotation links and QC. |
+| `results/visual_manifest.parquet` | 219,563 views with image dimensions, product parameters, source references and hashes. |
+| `results/visual_source_manifest.parquet` | 654,441 ordered links from visual artifacts to original frames, including local numbers and group IDs. |
+| `results/skipped_products.parquet` | 81,272 decisions with reasons, scope and available evidence. |
+| `results/benchmark_input_manifest.parquet` | 251,385 ordered recipes with availability, annotation assistance, cohort and split information. |
+| `results/benchmark_ground_truth_manifest.parquet` | 47,239 annotation records. Question and answer fields remain empty. |
+| `results/shared_source_groups.parquet` | 232 connected components with their physical frames, source hashes, video keys and historical splits. |
+| `results/*_schema.json` | Column names, dtypes and row counts for the seven tables. |
+| `benchmark/model_inputs.jsonl.gz` | Ordered input recipes for the loader. |
+| `configs/artifact_records.json.gz` | Recovery records for validating completed products. |
+| `configs/sector8_config.json`, `configs/upstream_snapshot.json`, `reports/summary.json` | Run configuration, consumed S7 revision and hashes, coverage and completion status. |
 
-Storage counts reconcile as **8 archives + 22 metadata files = 30 Drive objects**. GitHub contains those **22 logical metadata files + 1 generated verification report = 23 logical files**. Of these, 15 are stored directly and eight are represented by 25 parts; adding the storage index gives **15 + 25 + 1 = 41 physical data-bundle files**. This README is separate documentation and is not included in those publication counts. The GitHub-only report, index and parts are not additional missing Drive uploads.
+For a local frame, look up `artifact_id` and `local_frame_id` in `visual_source_manifest` to recover `video_key`, `frame_index`, `physical_frame_id`, `source_sha256` and `shared_source_group_id`. The readable `shared_source_group_name` lists original indices per video, including gaps.
 
-Archive delivery compares local archive SHA-256 and byte counts with fresh Google Drive API checksum metadata, not merely the contents of the DriveFS mount. Missing or mismatched files remain pending; resumable sessions and later reruns retry incomplete delivery. Metadata publication additionally downloads the selected metadata bytes and hashes them before GitHub packaging. It does not download or extract the image TARs. GitHub parts preserve the exact original metadata bytes, including compressed files, and are verified against both their individual hashes and the logical mapping. Consumers should pin one commit and use its storage index and archive manifest together rather than mixing files from different snapshots.
+S8 connects sources that share a physical frame or SHA-256, appear together in a product, or participate in the same input recipe. New windows can join previously separate components, so S8 computes groups **after** planning all products. The count changed from 237 to 232. For frame-disjoint evaluation, keep each complete group in one split. For video-disjoint evaluation, also keep together groups that share any video in `source_video_keys_json`, including transitive links. Historical `upstream_splits` remain provenance.
 
-S8 provides visual preparation, provenance, input recipes and verified delivery. It does not duplicate S7 originals into the archive bundle, extract new video frames, create clinical diagnoses, author validated QA pairs, infer disease progression, calibrate clinical quality thresholds, assign final train/validation/test membership, train a model or restore the image archives for a training session. A successful export establishes integrity and coverage for the selected catalog at verification time; it does not establish those downstream scientific requirements or prevent later remote replacement.
+### Archive delivery and GitHub publication
+
+| Destination | Verified contents |
+| --- | --- |
+| Google Drive | 10 TAR archives containing 153,436 JPEGs (15,418,726,400 archive bytes) plus 22 metadata files. The saved receipt confirms **32 of 32** objects with zero pending. |
+| GitHub | 22 logical metadata files fetched from Drive plus the verification report. Of these 23 files, 15 are direct and 8 use 31 binary parts. With the storage index, this gives **47 physical bundle files**, excluding this README. |
+
+The logical catalog `configs/sector8_state.json` records output hashes. `configs/sector8_archives.json` lists each TAR and its image members. `configs/sector8_archive_state.json` links those archives to the run. The [delivery report](reports/sector8_archive_delivery.json) records the local and Drive SHA-256 values at publication time. The image archives stay in Drive.
+
+Section 12 published all 47 files in [`4cbfefd`](https://github.com/bogdanparvu18/msc-graduate-project/commit/4cbfefd4c2935fe7b92f11fd619a95fd173551fc), using 45 uploaded and two reused Git objects. To reproduce the export, read the index and files at one revision. Verify each `metadata/_github_chunks/<sha256>.bin` part against its indexed size and hash, assemble in offset order and verify the full file's size and SHA-256 before use. The [saved execution](https://github.com/bogdanparvu18/msc-graduate-project/commit/aa5f49383ae257ddf635d67e91c2a2986fd93dd8) records the publication checks. The receipt describes Drive at export time.
