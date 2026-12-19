@@ -1541,6 +1541,204 @@
           "depicted",
           "observed"
         ]
+      },
+      "patterns": {
+        "group_noun": [
+          {"RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "TAG": "NN"}}
+        ],
+        "question_word": [
+          {"RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}}}
+        ],
+        "clinical_modifier": [
+          {"RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group"}},
+          {"LEFT_ID": "group", "REL_OP": ">", "RIGHT_ID": "clinical", "RIGHT_ATTRS": {"LOWER": "clinical", "DEP": "amod"}}
+        ],
+        "dataset_modifier": [
+          {"RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group"}},
+          {"LEFT_ID": "group", "REL_OP": ">", "RIGHT_ID": "dataset", "RIGHT_ATTRS": {"LOWER": "dataset", "DEP": {"IN": ["compound", "amod"]}}}
+        ],
+        "determiner": [
+          {"RIGHT_ID": "term", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "term", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det"}}
+        ],
+        "front_scope": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"DEP": "ROOT"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "scope", "RIGHT_ATTRS": {}}
+        ],
+        "scope_complement": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "location", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.scope_prepositions"}, "DEP": "prep"}},
+          {"LEFT_ID": "location", "REL_OP": ">", "RIGHT_ID": "scope", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "visible_modifier": [
+          {"RIGHT_ID": "term", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "term", "REL_OP": ">", "RIGHT_ID": "participle", "RIGHT_ATTRS": {"DEP": "acl", "LOWER": {"IN": "$lex.visible_participles"}}}
+        ],
+        "dataset_attribution": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": "assigned"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "link", "RIGHT_ATTRS": {"LOWER": "to", "DEP": "prep"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "according", "RIGHT_ATTRS": {"LOWER": "according", "DEP": "prep"}},
+          {"LEFT_ID": "according", "REL_OP": ">", "RIGHT_ID": "to", "RIGHT_ATTRS": {"LOWER": "to", "DEP": "prep"}},
+          {"LEFT_ID": "to", "REL_OP": ">", "RIGHT_ID": "dataset", "RIGHT_ATTRS": {"LOWER": "dataset", "DEP": "pobj"}},
+          {"LEFT_ID": "dataset", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "dataset_agent": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "by", "RIGHT_ATTRS": {"LOWER": "by", "DEP": {"IN": ["agent", "prep"]}}},
+          {"LEFT_ID": "by", "REL_OP": ">", "RIGHT_ID": "dataset", "RIGHT_ATTRS": {"LOWER": "dataset", "DEP": "pobj"}},
+          {"LEFT_ID": "dataset", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "group_assignment": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "assignment", "RIGHT_ATTRS": {"LOWER": "assignment", "DEP": "nsubj"}},
+          {"LEFT_ID": "assignment", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": "compound"}},
+          {"LEFT_ID": "assignment", "REL_OP": ">", "RIGHT_ID": "for", "RIGHT_ATTRS": {"LOWER": "for"}},
+          {"LEFT_ID": "for", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": "pobj"}}
+        ],
+        "dataset_possessive": [
+          {"RIGHT_ID": "assignment", "RIGHT_ATTRS": {"LOWER": "assignment"}},
+          {"LEFT_ID": "assignment", "REL_OP": ">", "RIGHT_ID": "dataset", "RIGHT_ATTRS": {"LOWER": "dataset", "DEP": {"IN": ["poss", "nmod"]}}},
+          {"LEFT_ID": "dataset", "REL_OP": ">", "RIGHT_ID": "marker", "RIGHT_ATTRS": {"LOWER": {"IN": ["'s", "’s"]}, "DEP": "case"}}
+        ],
+        "term_complement": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "link", "RIGHT_ATTRS": {"DEP": {"IN": ["prep", "dative"]}}},
+          {"LEFT_ID": "link", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "fronted_which": [
+          {"RIGHT_ID": "copula", "RIGHT_ATTRS": {"LOWER": "is"}},
+          {"LEFT_ID": "copula", "REL_OP": ">", "RIGHT_ID": "which", "RIGHT_ATTRS": {"LOWER": "which", "DEP": "attr"}}
+        ],
+        "preposition": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "link", "RIGHT_ATTRS": {"DEP": "prep"}}
+        ],
+        "group_wh": [
+          {"RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group"}},
+          {"LEFT_ID": "group", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}, "DEP": "det"}}
+        ],
+        "prepositional_wh": [
+          {"RIGHT_ID": "link", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "link", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}, "DEP": "pobj"}}
+        ],
+        "prepositional_group": [
+          {"RIGHT_ID": "link", "RIGHT_ATTRS": {"DEP": "prep"}},
+          {"LEFT_ID": "link", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": "pobj"}}
+        ],
+        "group_argument": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": {"IN": ["nsubj", "dobj", "attr"]}}}
+        ],
+        "modal_identification": [
+          {"RIGHT_ID": "request", "RIGHT_ATTRS": {"LOWER": "identify", "TAG": "VB"}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "modal", "RIGHT_ATTRS": {"LOWER": {"IN": ["can", "could"]}, "TAG": "MD", "DEP": "aux"}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"LOWER": "you", "DEP": "nsubj"}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": {"IN": ["dobj", "obj"]}}},
+          {"LEFT_ID": "group", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "copular_wh": [
+          {"RIGHT_ID": "copula", "RIGHT_ATTRS": {"LOWER": "is"}},
+          {"LEFT_ID": "copula", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}, "DEP": {"IN": ["attr", "nsubj"]}}}
+        ],
+        "copular_group": [
+          {"RIGHT_ID": "copula", "RIGHT_ATTRS": {"LOWER": "is"}},
+          {"LEFT_ID": "copula", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": {"IN": ["attr", "nsubj"]}}},
+          {"LEFT_ID": "group", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "applicable_group": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": "applies"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": "nsubj"}}
+        ],
+        "passive_group": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "group", "RIGHT_ATTRS": {"LOWER": "group", "DEP": {"IN": ["nsubjpass", "nsubj:pass"]}}}
+        ],
+        "assignment_auxiliary": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": "assigned"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "auxiliary", "RIGHT_ATTRS": {"LOWER": "is", "DEP": {"IN": ["auxpass", "aux:pass"]}}}
+        ],
+        "membership": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.membership_predicates"}}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "auxiliary", "RIGHT_ATTRS": {"LOWER": "does", "DEP": "aux"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "fronted_fall": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": "fall"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "auxiliary", "RIGHT_ATTRS": {"LOWER": "does", "DEP": "aux"}},
+          {"LEFT_ID": "auxiliary", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": "dobj"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "into", "RIGHT_ATTRS": {"LOWER": "into"}},
+          {"LEFT_ID": "into", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}, "DEP": "pobj"}}
+        ],
+        "active_classification": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.active_predicates"}}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "auxiliary", "RIGHT_ATTRS": {"LOWER": "does", "DEP": "aux"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "dataset", "RIGHT_ATTRS": {"LOWER": "dataset", "DEP": "nsubj"}},
+          {"LEFT_ID": "dataset", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "copular_term": [
+          {"RIGHT_ID": "copula", "RIGHT_ATTRS": {"LOWER": "is"}},
+          {"LEFT_ID": "copula", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": {"IN": ["attr", "nsubj"]}}}
+        ],
+        "passive_modifier": [
+          {"RIGHT_ID": "term", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "term", "REL_OP": ">", "RIGHT_ID": "participle", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.passive_predicates"}, "DEP": "acl"}}
+        ],
+        "scope_assignment": [
+          {"RIGHT_ID": "scope", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "scope", "REL_OP": ">", "RIGHT_ID": "participle", "RIGHT_ATTRS": {"LOWER": "assigned", "DEP": "acl"}}
+        ],
+        "passive_classification": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.passive_predicates"}}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "auxiliary", "RIGHT_ATTRS": {"LOWER": "is", "DEP": {"IN": ["auxpass", "aux:pass"]}}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "term", "RIGHT_ATTRS": {"DEP": {"IN": ["nsubjpass", "nsubj:pass"]}}}
+        ],
+        "root": [
+          {"RIGHT_ID": "node", "RIGHT_ATTRS": {"DEP": "ROOT"}}
+        ],
+        "request_scope": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "prep", "LOWER": {"IN": "$lex.passive_scope_prepositions"}}}
+        ],
+        "assignment_request": [
+          {"RIGHT_ID": "node", "RIGHT_ATTRS": {"LEMMA": "assign", "DEP": "ROOT", "LOWER": "assigned"}}
+        ],
+        "assignment_wh": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "det", "LOWER": {"IN": "$lex.wh"}}}
+        ],
+        "assignment_clinical": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "amod", "LOWER": "clinical"}}
+        ],
+        "assignment_aux": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["auxpass", "aux:pass"]}, "LOWER": "is"}}
+        ],
+        "assignment_agent": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["agent", "prep"]}, "LOWER": "by"}}
+        ],
+        "assignment_dataset": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}, "LOWER": "dataset"}}
+        ],
+        "assignment_article": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "assignment_to": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["prep", "dative"]}, "LOWER": "to"}}
+        ],
+        "operand_article": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "det", "LOWER": {"IN": "$lex.articles"}}}
+        ],
+        "prepositional_object": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ]
       }
     }
   }

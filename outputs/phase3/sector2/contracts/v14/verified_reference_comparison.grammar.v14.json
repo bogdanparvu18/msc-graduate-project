@@ -882,6 +882,36 @@
           "serve",
           "correspond"
         ]
+      },
+      "patterns": {
+        "reference_subject": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"DEP": "ROOT", "TAG": "VBZ"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "unit", "RIGHT_ATTRS": {"DEP": "nsubj", "TAG": "NN", "LOWER": {"IN": "$lex.units"}}}
+        ],
+        "direct_reference": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"DEP": "ROOT", "TAG": "VBZ"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "unit", "RIGHT_ATTRS": {"DEP": "nsubj", "TAG": "NN", "LOWER": {"IN": "$lex.units"}}},
+          {"LEFT_ID": "unit", "REL_OP": ">", "RIGHT_ID": "which", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "which"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "criterion", "RIGHT_ATTRS": {"DEP": {"IN": ["obj", "dobj"]}}},
+          {"LEFT_ID": "criterion", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "linked_reference": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"DEP": "ROOT", "TAG": "VBZ", "LEMMA": {"IN": "$lex.criterion_verbs"}}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "unit", "RIGHT_ATTRS": {"DEP": "nsubj", "TAG": "NN", "LOWER": {"IN": "$lex.units"}}},
+          {"LEFT_ID": "unit", "REL_OP": ">", "RIGHT_ID": "which", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "which"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "link", "RIGHT_ATTRS": {"DEP": "prep"}},
+          {"LEFT_ID": "link", "REL_OP": ">", "RIGHT_ID": "criterion", "RIGHT_ATTRS": {"DEP": "pobj"}},
+          {"LEFT_ID": "criterion", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": "the"}}
+        ],
+        "scope_marker": [
+          {"RIGHT_ID": "marker", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.scope_prepositions"}}},
+          {"LEFT_ID": "marker", "REL_OP": ">", "RIGHT_ID": "scope", "RIGHT_ATTRS": {}}
+        ],
+        "comparison_scope": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "marker", "RIGHT_ATTRS": {"DEP": "prep", "LOWER": {"IN": "$lex.scope_prepositions"}}},
+          {"LEFT_ID": "marker", "REL_OP": ">", "RIGHT_ID": "scope", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ]
       }
     }
   }

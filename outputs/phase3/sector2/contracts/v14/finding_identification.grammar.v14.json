@@ -1656,6 +1656,147 @@
           "within",
           "for"
         ]
+      },
+      "patterns": {
+        "root": [
+          {"RIGHT_ID": "node", "RIGHT_ATTRS": {"DEP": "ROOT"}}
+        ],
+        "request_scope": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "prep", "LOWER": {"IN": "$lex.scope_prepositions"}}}
+        ],
+        "front_scope": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"DEP": "ROOT"}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {}}
+        ],
+        "kind_wh": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "det", "LOWER": {"IN": "$lex.wh"}}}
+        ],
+        "polite_modal": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "aux", "LOWER": {"IN": "$lex.polite_modals"}}}
+        ],
+        "addressee": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "nsubj", "LOWER": "you"}}
+        ],
+        "recipient": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["dative", "iobj", "obj", "dobj"]}, "LOWER": "me"}}
+        ],
+        "complement": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "ccomp"}}
+        ],
+        "visible_subject": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"LOWER": "is"}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "visible": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "acomp", "LOWER": "visible"}}
+        ],
+        "passive_subject": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"TAG": "VBN", "LOWER": {"IN": "$lex.passive_predicates"}}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["nsubjpass", "nsubj:pass"]}}}
+        ],
+        "passive_aux": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["auxpass", "aux:pass"]}, "LOWER": {"IN": ["be", "is"]}}}
+        ],
+        "ability_modal": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "aux", "LOWER": "can"}}
+        ],
+        "object": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "subject": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "display_aux": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "aux", "LOWER": "does"}}
+        ],
+        "observer_aux": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "aux", "LOWER": {"IN": ["can", "do"]}}}
+        ],
+        "scope_object": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"DEP": "prep"}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "looking_at": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "look", "RIGHT_ATTRS": {"DEP": "advcl", "LOWER": "looking"}},
+          {"LEFT_ID": "look", "REL_OP": ">", "RIGHT_ID": "prep", "RIGHT_ATTRS": {"DEP": "prep", "LOWER": "at"}}
+        ],
+        "display_subject": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.display_verbs"}}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "request_object": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"DEP": "ROOT", "LOWER": {"IN": "$lex.request_verbs"}}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "request_article": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["det", "nummod"]}, "LOWER": {"IN": "$lex.articles"}}}
+        ],
+        "polite": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["advmod", "intj"]}, "LOWER": "please"}}
+        ],
+        "request_visible": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["amod", "acl"]}, "LOWER": "visible"}}
+        ],
+        "reduced": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "acl", "LOWER": {"IN": "$lex.reduced_participles"}}}
+        ],
+        "named_object": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.request_verbs"}}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "reported_request": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {"LEMMA": "tell", "DEP": "ROOT"}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": "ccomp"}}
+        ],
+        "ranked_modifier": [
+          {"RIGHT_ID": "kind", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "kind", "REL_OP": ">", "RIGHT_ID": "visible", "RIGHT_ATTRS": {"DEP": "amod", "LOWER": "visible"}},
+          {"LEFT_ID": "visible", "REL_OP": ">", "RIGHT_ID": "degree", "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": {"IN": "$lex.ranking"}}}
+        ],
+        "ranked_subject": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LEMMA": "be"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "kind", "RIGHT_ATTRS": {"DEP": "nsubj"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "visible", "RIGHT_ATTRS": {"DEP": "acomp", "LOWER": "visible"}},
+          {"LEFT_ID": "visible", "REL_OP": ">", "RIGHT_ID": "degree", "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": {"IN": "$lex.ranking"}}}
+        ],
+        "extra_request": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"DEP": "ROOT"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "act", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.additional_verbs"}, "TAG": "VB", "DEP": "conj"}},
+          {"LEFT_ID": "act", "REL_OP": ">", "RIGHT_ID": "arg", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.additional_attributes"}, "DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "independent_clause": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["nsubj", "mark"]}}}
+        ],
+        "perception_question": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.perception_verbs"}, "DEP": "ROOT"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "aux", "RIGHT_ATTRS": {"DEP": "aux", "LOWER": {"IN": ["can", "could", "do"]}}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj", "LOWER": "you"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "kind", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}},
+          {"LEFT_ID": "kind", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": {"IN": ["det", "nummod"]}, "LOWER": {"IN": "$lex.articles"}}}
+        ],
+        "prepositional_object": [
+          {"RIGHT_ID": "head", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "head", "REL_OP": ">", "RIGHT_ID": "child", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ]
       }
     }
   }

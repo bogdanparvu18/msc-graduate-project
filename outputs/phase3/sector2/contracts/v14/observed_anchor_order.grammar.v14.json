@@ -1141,6 +1141,112 @@
           "observe",
           "see"
         ]
+      },
+      "patterns": {
+        "coordinated_options": [
+          {"RIGHT_ID": "option_a", "RIGHT_ATTRS": {"LOWER": "frame"}},
+          {"LEFT_ID": "option_a", "REL_OP": ">", "RIGHT_ID": "option_b", "RIGHT_ATTRS": {"DEP": "conj", "LOWER": "frame"}}
+        ],
+        "partitive_options": [
+          {"RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": "which"}},
+          {"LEFT_ID": "wh", "REL_OP": ">", "RIGHT_ID": "of", "RIGHT_ATTRS": {"LOWER": "of"}},
+          {"LEFT_ID": "of", "REL_OP": ">", "RIGHT_ID": "option_a", "RIGHT_ATTRS": {"DEP": "pobj"}}
+        ],
+        "earlier_acquisition": [
+          {"RIGHT_ID": "acquire", "RIGHT_ATTRS": {"TAG": "VBN", "LEMMA": {"IN": "$lex.acquisition_lemmas"}}},
+          {"LEFT_ID": "acquire", "REL_OP": ">", "RIGHT_ID": "aux", "RIGHT_ATTRS": {"LOWER": "was", "DEP": {"IN": ["auxpass", "aux:pass"]}}},
+          {"LEFT_ID": "acquire", "REL_OP": ">", "RIGHT_ID": "earlier", "RIGHT_ATTRS": {"LOWER": "earlier", "DEP": "advmod"}}
+        ],
+        "order_root": [
+          {"RIGHT_ID": "order", "RIGHT_ATTRS": {"DEP": "ROOT", "TAG": {"IN": ["VBZ", "VBD"]}, "LEMMA": {"IN": "$lex.order_lemmas"}}}
+        ],
+        "coordinated_observation": [
+          {"RIGHT_ID": "order", "RIGHT_ATTRS": {"DEP": "ROOT", "LEMMA": {"IN": "$lex.order_lemmas"}}},
+          {"LEFT_ID": "order", "REL_OP": ">", "RIGHT_ID": "and", "RIGHT_ATTRS": {"LOWER": "and", "DEP": "cc"}},
+          {"LEFT_ID": "order", "REL_OP": ">", "RIGHT_ID": "visual", "RIGHT_ATTRS": {"DEP": "conj", "TAG": {"IN": ["VBZ", "VBD"]}, "LEMMA": {"IN": "$lex.visual_lemmas", "NOT_IN": "$lex.passive_visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "postposed_participle": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"TAG": "VBG", "DEP": {"IN": ["acl", "relcl", "advcl"]}, "LEMMA": {"IN": "$lex.visual_lemmas", "NOT_IN": "$lex.passive_visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "with_finding": [
+          {"RIGHT_ID": "with", "RIGHT_ATTRS": {"LOWER": "with", "DEP": "prep"}},
+          {"LEFT_ID": "with", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": "pobj"}}
+        ],
+        "earlier_subject": [
+          {"RIGHT_ID": "order", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.order_lemmas"}}},
+          {"LEFT_ID": "order", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj"}},
+          {"LEFT_ID": "order", "REL_OP": ">", "RIGHT_ID": "earlier", "RIGHT_ATTRS": {"LOWER": "earlier", "DEP": "advmod"}}
+        ],
+        "video_attachment": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "prep", "RIGHT_ATTRS": {"LOWER": "in"}},
+          {"LEFT_ID": "prep", "REL_OP": ">", "RIGHT_ID": "video", "RIGHT_ATTRS": {"LOWER": "video"}}
+        ],
+        "passive_comparison": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"TAG": "VBN", "LEMMA": {"IN": "$lex.passive_visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "earlier", "RIGHT_ATTRS": {"LOWER": "earlier", "DEP": "advmod"}}
+        ],
+        "scoped_passive_comparison": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"TAG": "VBN", "LEMMA": {"IN": "$lex.passive_visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "scope", "RIGHT_ATTRS": {"LOWER": "in"}},
+          {"LEFT_ID": "scope", "REL_OP": ">", "RIGHT_ID": "earlier", "RIGHT_ATTRS": {"LOWER": "earlier", "DEP": "advmod"}}
+        ],
+        "finding_article": [
+          {"RIGHT_ID": "finding", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "finding", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"DEP": "det", "LOWER": {"IN": "$lex.articles"}}}
+        ],
+        "passive_observation": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.passive_visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "aux", "RIGHT_ATTRS": {"DEP": {"IN": ["auxpass", "aux:pass"]}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["nsubjpass", "nsubj:pass"]}}}
+        ],
+        "copular_observation": [
+          {"RIGHT_ID": "aux", "RIGHT_ATTRS": {"DEP": "ROOT"}},
+          {"LEFT_ID": "aux", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["attr", "nsubj"]}}},
+          {"LEFT_ID": "finding", "REL_OP": ">", "RIGHT_ID": "visual", "RIGHT_ATTRS": {"DEP": "acl", "LEMMA": {"IN": "$lex.passive_visual_lemmas"}}}
+        ],
+        "fronted_observation": [
+          {"RIGHT_ID": "scope", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "scope", "REL_OP": ">", "RIGHT_ID": "aux", "RIGHT_ATTRS": {"DEP": {"IN": ["relcl", "prep"]}, "LOWER": {"IN": ["is", "was"]}}},
+          {"LEFT_ID": "aux", "REL_OP": ">", "RIGHT_ID": "prep", "RIGHT_ATTRS": {"LOWER": "in"}},
+          {"LEFT_ID": "aux", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["attr", "nsubj"]}}},
+          {"LEFT_ID": "finding", "REL_OP": ">", "RIGHT_ID": "visual", "RIGHT_ATTRS": {"DEP": "acl", "LEMMA": {"IN": "$lex.passive_visual_lemmas"}}}
+        ],
+        "visual_object": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"POS": "VERB", "LEMMA": {"IN": "$lex.visual_lemmas", "NOT_IN": "$lex.passive_visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "partitive_subject": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": "which", "DEP": "nsubj"}}
+        ],
+        "verbal_comparison": [
+          {"RIGHT_ID": "predicate", "RIGHT_ATTRS": {"POS": "VERB"}},
+          {"LEFT_ID": "predicate", "REL_OP": ">", "RIGHT_ID": "earlier", "RIGHT_ATTRS": {"LOWER": "earlier", "DEP": "advmod"}}
+        ],
+        "finite_visual": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"TAG": {"IN": ["VBZ", "VBD"]}, "LEMMA": {"IN": "$lex.visual_lemmas"}}}
+        ],
+        "object_comparison": [
+          {"RIGHT_ID": "visual", "RIGHT_ATTRS": {"DEP": "ROOT", "TAG": {"IN": ["VBZ", "VBD"]}, "LEMMA": {"IN": "$lex.visual_lemmas"}}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj"}},
+          {"LEFT_ID": "visual", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}},
+          {"LEFT_ID": "finding", "REL_OP": ">", "RIGHT_ID": "earlier", "RIGHT_ATTRS": {"LOWER": "earlier", "DEP": "advmod"}}
+        ],
+        "scope_preposition": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "scope", "RIGHT_ATTRS": {"DEP": "prep"}}
+        ],
+        "frame_participle": [
+          {"RIGHT_ID": "unit", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "unit", "REL_OP": ">", "RIGHT_ID": "visual", "RIGHT_ATTRS": {"TAG": "VBG", "DEP": {"IN": ["acl", "relcl"]}, "LEMMA": {"IN": "$lex.visual_lemmas"}}}
+        ],
+        "occurrence_subject": [
+          {"RIGHT_ID": "order", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.order_lemmas"}, "TAG": {"IN": ["VBZ", "VBD"]}}},
+          {"LEFT_ID": "order", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": {"IN": ["nsubj", "csubj"]}}}
+        ]
       }
     }
   }

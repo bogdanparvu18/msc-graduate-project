@@ -505,21 +505,28 @@
     "diagnostic_rules": {},
     "productions": [
       {
-        "id": "frame.which_one_of_display_set_evidence_finding",
+        "id": "frame.partitive_unit_evidence_finding",
         "symbol": "Frame",
         "children": [
-          {"id": "which", "type": "rule_ref", "ref": "SelectWhich"},
-          {"id": "one", "type": "literal", "text": "one"},
-          {"id": "of", "type": "literal", "text": "of"},
-          {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"},
+          {"id": "partitive_unit", "type": "rule_ref", "ref": "PartitiveUnit"},
           {"id": "evidence", "type": "rule_ref", "ref": "Evidence"},
           {"id": "finding", "type": "rule_ref", "ref": "Finding"}
         ],
         "syntax": {
           "clinical_subject": false
-        },
-        "exports": {
-          "DISPLAY_SET": "display_set"
+        }
+      },
+      {
+        "id": "frame.ask_partitive_display_participle_finding",
+        "symbol": "Frame",
+        "children": [
+          {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+          {"id": "partitive_display", "type": "rule_ref", "ref": "PartitiveDisplay"},
+          {"id": "evidence_participle", "type": "rule_ref", "ref": "EvidenceParticiple"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"}
+        ],
+        "syntax": {
+          "clinical_subject": false
         }
       },
       {
@@ -885,6 +892,74 @@
         ],
         "evidence_only_verbs": [
           "provides"
+        ]
+      },
+      "patterns": {
+        "identify_unit": [
+          {"RIGHT_ID": "request", "RIGHT_ATTRS": {"LOWER": "identify", "TAG": "VB"}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "unit", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "please_identify": [
+          {"RIGHT_ID": "request", "RIGHT_ATTRS": {"LOWER": "identify", "TAG": "VB"}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "please", "RIGHT_ATTRS": {"LOWER": "please"}}
+        ],
+        "unit_count": [
+          {"RIGHT_ID": "unit", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}},
+          {"LEFT_ID": "unit", "REL_OP": ">", "RIGHT_ID": "one", "RIGHT_ATTRS": {"LOWER": "one", "DEP": {"IN": ["det", "nummod"]}}}
+        ],
+        "relative_clause": [
+          {"RIGHT_ID": "antecedent", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "antecedent", "REL_OP": ">", "RIGHT_ID": "verb", "RIGHT_ATTRS": {"DEP": "relcl"}}
+        ],
+        "direct_subject": [
+          {"RIGHT_ID": "verb", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.direct_verbs"}, "TAG": "VBZ"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "evidence_subject": [
+          {"RIGHT_ID": "verb", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.evidence_only_verbs"}, "TAG": "VBZ"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "unit_wh": [
+          {"RIGHT_ID": "unit", "RIGHT_ATTRS": {"DEP": "nsubj"}},
+          {"LEFT_ID": "unit", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}, "DEP": "det"}}
+        ],
+        "clause_wh": [
+          {"RIGHT_ID": "verb", "RIGHT_ATTRS": {"DEP": "relcl"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "wh", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.wh"}, "DEP": "dep"}}
+        ],
+        "set_object": [
+          {"RIGHT_ID": "prep", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.set_prepositions"}}},
+          {"LEFT_ID": "prep", "REL_OP": ">", "RIGHT_ID": "display", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "fronted_set": [
+          {"RIGHT_ID": "verb", "RIGHT_ATTRS": {"TAG": "VBZ"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "prep", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.set_prepositions"}}},
+          {"LEFT_ID": "prep", "REL_OP": ">", "RIGHT_ID": "display", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "partitive_set": [
+          {"RIGHT_ID": "governor", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "governor", "REL_OP": ">", "RIGHT_ID": "prep", "RIGHT_ATTRS": {"DEP": "prep", "LOWER": {"IN": "$lex.set_prepositions"}}},
+          {"LEFT_ID": "prep", "REL_OP": ">", "RIGHT_ID": "display", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "direct_finding": [
+          {"RIGHT_ID": "verb", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.direct_verbs"}, "TAG": "VBZ"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "evidence_finding": [
+          {"RIGHT_ID": "verb", "RIGHT_ATTRS": {"TAG": "VBZ"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "subject", "RIGHT_ATTRS": {"DEP": "nsubj"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "evidence", "RIGHT_ATTRS": {"LOWER": "evidence", "DEP": {"IN": ["dobj", "obj"]}}},
+          {"LEFT_ID": "evidence", "REL_OP": ">", "RIGHT_ID": "of", "RIGHT_ATTRS": {"LOWER": "of", "DEP": "prep"}},
+          {"LEFT_ID": "of", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": {"IN": ["pobj", "obj"]}}}
+        ],
+        "visual_evidence": [
+          {"RIGHT_ID": "evidence", "RIGHT_ATTRS": {"LOWER": "evidence"}},
+          {"LEFT_ID": "evidence", "REL_OP": ">", "RIGHT_ID": "visual", "RIGHT_ATTRS": {"LOWER": "visual", "DEP": "amod"}}
+        ],
+        "finding_article": [
+          {"RIGHT_ID": "finding", "RIGHT_ATTRS": {}},
+          {"LEFT_ID": "finding", "REL_OP": ">", "RIGHT_ID": "article", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.articles"}, "DEP": "det"}}
         ]
       }
     }

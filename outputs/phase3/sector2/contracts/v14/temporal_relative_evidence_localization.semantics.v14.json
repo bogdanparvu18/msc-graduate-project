@@ -507,6 +507,10 @@
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
     "definite_role": "FINDING",
-    "generation_projection": "numbered_sequence_panels_v1"
+    "generation_projection": {
+      "id": "numbered_sequence_panels_v2",
+      "scope_surface": "this sequence",
+      "mixed_display_target_rule": "numbered_target.numbered"
+    }
   }
 }
