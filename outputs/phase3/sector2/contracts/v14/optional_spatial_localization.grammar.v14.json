@@ -1738,6 +1738,48 @@
           "that",
           "which"
         ]
+      },
+      "patterns": {
+        "location_subject": [
+          {"RIGHT_ID": "copula", "RIGHT_ATTRS": {"LOWER": "is"}},
+          {"LEFT_ID": "copula", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": "nsubj"}}
+        ],
+        "requested_box": [
+          {"RIGHT_ID": "request", "RIGHT_ATTRS": {"TAG": "VB"}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "box", "RIGHT_ATTRS": {"LOWER": "box", "DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "using_format": [
+          {"RIGHT_ID": "request", "RIGHT_ATTRS": {"TAG": "VB", "LOWER": {"IN": "$lex.request_verbs"}}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "using", "RIGHT_ATTRS": {"LOWER": "using", "DEP": "advcl"}},
+          {"LEFT_ID": "using", "REL_OP": ">", "RIGHT_ID": "format", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "in_format": [
+          {"RIGHT_ID": "request", "RIGHT_ATTRS": {"TAG": "VB", "LOWER": {"IN": "$lex.request_verbs"}}},
+          {"LEFT_ID": "request", "REL_OP": ">", "RIGHT_ID": "in", "RIGHT_ATTRS": {"LOWER": "in", "DEP": "prep"}},
+          {"LEFT_ID": "in", "REL_OP": ">", "RIGHT_ID": "format", "RIGHT_ATTRS": {"DEP": "pobj"}}
+        ],
+        "any_instance": [
+          {"RIGHT_ID": "instance", "RIGHT_ATTRS": {"LOWER": "instance", "TAG": "NN"}},
+          {"LEFT_ID": "instance", "REL_OP": ">", "RIGHT_ID": "any", "RIGHT_ATTRS": {"LOWER": "any", "DEP": "det"}},
+          {"LEFT_ID": "instance", "REL_OP": ">", "RIGHT_ID": "of", "RIGHT_ATTRS": {"LOWER": "of", "DEP": "prep"}},
+          {"LEFT_ID": "of", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": "pobj"}}
+        ],
+        "target_complement": [
+          {"RIGHT_ID": "target", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}},
+          {"LEFT_ID": "target", "REL_OP": ">", "RIGHT_ID": "of", "RIGHT_ATTRS": {"LOWER": "of"}},
+          {"LEFT_ID": "of", "REL_OP": ">", "RIGHT_ID": "finding", "RIGHT_ATTRS": {"DEP": "pobj"}}
+        ],
+        "relative_enclosure": [
+          {"RIGHT_ID": "box", "RIGHT_ATTRS": {"TAG": "NN", "LOWER": {"IN": "$lex.box_nouns"}}},
+          {"LEFT_ID": "box", "REL_OP": ">", "RIGHT_ID": "verb", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.enclosure_lemmas"}, "DEP": {"IN": ["relcl", "acl:relcl"]}, "TAG": "VBZ"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "relative", "RIGHT_ATTRS": {"LOWER": {"IN": "$lex.relative_pronouns"}, "DEP": "nsubj"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "target", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ],
+        "reduced_enclosure": [
+          {"RIGHT_ID": "box", "RIGHT_ATTRS": {"TAG": "NN", "LOWER": {"IN": "$lex.box_nouns"}}},
+          {"LEFT_ID": "box", "REL_OP": ">", "RIGHT_ID": "verb", "RIGHT_ATTRS": {"LEMMA": {"IN": "$lex.enclosure_lemmas"}, "DEP": "acl", "TAG": "VBG"}},
+          {"LEFT_ID": "verb", "REL_OP": ">", "RIGHT_ID": "target", "RIGHT_ATTRS": {"DEP": {"IN": ["dobj", "obj"]}}}
+        ]
       }
     }
   }

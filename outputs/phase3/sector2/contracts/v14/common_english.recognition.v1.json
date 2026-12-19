@@ -606,6 +606,79 @@
       ]
     },
     {
+      "id": "partitive_unit.which_one_of",
+      "symbol": "PartitiveUnit",
+      "children": [
+        {"id": "select_which", "type": "rule_ref", "ref": "SelectWhich"},
+        {"id": "one", "type": "literal", "text": "one"},
+        {"id": "of", "type": "literal", "text": "of"},
+        {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+      ],
+      "exports": {
+        "DISPLAY_SET": "display_set"
+      }
+    },
+    {
+      "id": "partitive_unit.which_one_unit_of",
+      "symbol": "PartitiveUnit",
+      "children": [
+        {"id": "select_which", "type": "rule_ref", "ref": "SelectWhich"},
+        {"id": "one", "type": "literal", "text": "one"},
+        {"id": "partitive_noun", "type": "rule_ref", "ref": "PartitiveNoun"},
+        {"id": "of", "type": "literal", "text": "of"},
+        {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "plural"}
+      ],
+      "exports": {
+        "DISPLAY_SET": "display_set"
+      }
+    },
+    {
+      "id": "partitive_noun.frame",
+      "symbol": "PartitiveNoun",
+      "children": [
+        {"id": "frame", "type": "literal", "text": "frame"}
+      ]
+    },
+    {
+      "id": "partitive_noun.panel",
+      "symbol": "PartitiveNoun",
+      "children": [
+        {"id": "panel", "type": "literal", "text": "panel"}
+      ]
+    },
+    {
+      "id": "partitive_unit.ask_one_that",
+      "symbol": "PartitiveUnit",
+      "children": [
+        {"id": "ask", "type": "rule_ref", "ref": "Ask"},
+        {"id": "partitive_display", "type": "rule_ref", "ref": "PartitiveDisplay"},
+        {"id": "that", "type": "literal", "text": "that"}
+      ]
+    },
+    {
+      "id": "partitive_display.one",
+      "symbol": "PartitiveDisplay",
+      "children": [
+        {"id": "one", "type": "literal", "text": "one"},
+        {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"}
+      ],
+      "exports": {
+        "DISPLAY_SET": "display_set"
+      }
+    },
+    {
+      "id": "partitive_display.any_one",
+      "symbol": "PartitiveDisplay",
+      "children": [
+        {"id": "any", "type": "literal", "text": "any"},
+        {"id": "one", "type": "literal", "text": "one"},
+        {"id": "display_set", "type": "role_ref", "role": "DISPLAY_SET", "number": "singular"}
+      ],
+      "exports": {
+        "DISPLAY_SET": "display_set"
+      }
+    },
+    {
       "id": "evidence.shows",
       "symbol": "Evidence",
       "children": [
@@ -979,6 +1052,21 @@
       ",",
       "?",
       "."
+    ],
+    "reasons": [
+      "negative_polarity",
+      "changed_response_cardinality",
+      "ranking_or_uniqueness",
+      "additional_unlicensed_clinical_content",
+      "additional_or_disallowed_request",
+      "changed_clinical_or_spatial_requirement",
+      "presence_or_confirmation_request",
+      "additional_temporal_ranking",
+      "changed_temporal_direction",
+      "different_named_visual_referent",
+      "answer_by_elimination",
+      "suggested_coordinates",
+      "comparison_unit_number_mismatch"
     ],
     "patterns": {
       "negative_polarity": [
