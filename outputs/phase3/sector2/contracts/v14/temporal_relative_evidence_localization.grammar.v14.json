@@ -350,7 +350,7 @@
       "Keep the direction attached to the reference in acquisition time. Preserve the operation of identifying a visual unit.",
       "Exclude yes/no presence judgements, negative findings, severity, progression, onset, disappearance, treatment, exact intervals, rankings and requests to list all frames."
     ],
-    "prompt": "Ask for one numbered panel showing the supplied finding on the specified side of the reference in acquisition time. Use the exact supplied sequence scope. Name the finding once using one supplied spelling, followed by the specified direction and the exact printed frame reference. Do not use panel positions, suggest an answer, or request the nearest or first frame. Return only a JSON object with the key question."
+    "prompt": "Ask for a single frame showing the supplied finding. Use 'frame' for the requested unit and include the exact supplied sequence scope once, before the finding. Name the finding once using one supplied spelling, immediately followed by the supplied direction and the exact printed frame reference. End with punctuation directly after the reference. Omit extra time qualifiers. Do not use panel positions, suggest an answer, or request the nearest or first frame. Return only a JSON object with the key question."
   },
   "output_contract": {
     "question_generated_by_llm": true,
@@ -936,6 +936,28 @@
           "clinical_subject": false
         },
         "exports": {
+          "DIRECTION": "direction",
+          "REFERENCE": "reference"
+        }
+      },
+      {
+        "id": "relative.which_one_of_scope_shows_finding_direction_reference",
+        "symbol": "Relative",
+        "children": [
+          {"id": "which", "type": "literal", "text": "which"},
+          {"id": "one", "type": "literal", "text": "one"},
+          {"id": "of", "type": "literal", "text": "of"},
+          {"id": "scope", "type": "role_ref", "role": "SCOPE"},
+          {"id": "shows", "type": "literal", "text": "shows"},
+          {"id": "finding", "type": "rule_ref", "ref": "Finding"},
+          {"id": "direction", "type": "role_ref", "role": "DIRECTION"},
+          {"id": "reference", "type": "role_ref", "role": "REFERENCE"}
+        ],
+        "syntax": {
+          "clinical_subject": false
+        },
+        "exports": {
+          "SCOPE": "scope",
           "DIRECTION": "direction",
           "REFERENCE": "reference"
         }
