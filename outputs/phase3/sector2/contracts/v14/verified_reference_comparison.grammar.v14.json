@@ -242,7 +242,7 @@
       "The comparison supplies a verified reference. Avoid claims that the target is diseased, reference and target differ in severity, or one image was captured earlier.",
       "Ask only for selection of a reference unit. Explanations, identifying a finding in the target, diagnosis, ranking or listing every normal frame are separate tasks."
     ],
-    "prompt": "Write one natural English question or request asking a clinician to identify one displayed panel meeting the supplied verified normal-reference criterion in the supplied comparison. Use the licensed public operands. Return only a JSON object with the key question."
+    "prompt": "Ask a clinician to select a single displayed panel using the exact supplied comparison scope and reference criterion. Use 'which displayed panel meets' in a question or 'one displayed panel that meets' in a request. Put 'the' before the supplied criterion. Do not name a panel or ask for a clinical judgement of normality. Return only a JSON object with the key question."
   },
   "output_contract": {
     "question_generated_by_llm": true,
