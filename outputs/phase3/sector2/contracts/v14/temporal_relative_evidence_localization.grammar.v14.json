@@ -350,7 +350,7 @@
       "Keep the direction attached to the reference in acquisition time. Preserve the operation of identifying a visual unit.",
       "Exclude yes/no presence judgements, negative findings, severity, progression, onset, disappearance, treatment, exact intervals, rankings and requests to list all frames."
     ],
-    "prompt": "Ask for one numbered panel showing the supplied finding. Include the exact supplied sequence scope once, before the finding. Name the finding once using one supplied spelling, immediately followed by the supplied direction and the exact printed frame reference. End with punctuation directly after the reference. Do not use panel positions, suggest an answer, or request the nearest or first frame. Return only a JSON object with the key question."
+    "prompt": "Ask for one numbered panel showing the supplied finding. Mention the target only once. Use 'in' or 'from' directly before the exact supplied sequence scope. Include that scope once, before the finding, without expanding it into a list or set of panels. Name the finding once using one supplied spelling, immediately followed by the supplied direction and the exact printed frame reference. End with punctuation directly after the reference. Do not use panel positions, suggest an answer, or request the nearest or first frame. Return only a JSON object with the key question."
   },
   "output_contract": {
     "question_generated_by_llm": true,
