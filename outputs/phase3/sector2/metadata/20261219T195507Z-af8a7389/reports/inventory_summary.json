@@ -1,0 +1,58 @@
+{
+  "complete": true,
+  "eligible_instances": 595465,
+  "enumeration": {
+    "ineligible_observation_or_terminology": 12347635,
+    "oao_pairs_excluded": 75646,
+    "overlapping_policy_rows_skipped": 190754,
+    "recipes_examined": 251385,
+    "review_S8_target_marker_may_disclose_answer": 66660,
+    "review_assisted_overlay": 8254,
+    "review_competing_crop_labels": 27,
+    "unique_eligible_instances": 595465
+  },
+  "expected_recipes": 251385,
+  "inventory_id": "2f9171fc8eab86fa706826012b6fe644cca44814d4890ae8e99ea6bbf23ee2fd",
+  "oao_pairs_excluded": 75646,
+  "per_task": {
+    "evidence_frame_localization": {
+      "eligible_instances": 36394,
+      "s1_eligible_instances": 36394,
+      "target_accepted_questions": 36394
+    },
+    "finding_category": {
+      "eligible_instances": 148783,
+      "s1_eligible_instances": 148783,
+      "target_accepted_questions": 148783
+    },
+    "finding_identification": {
+      "eligible_instances": 230197,
+      "s1_eligible_instances": 230197,
+      "target_accepted_questions": 230197
+    },
+    "observed_anchor_order": {
+      "eligible_instances": 36280,
+      "s1_eligible_instances": 111926,
+      "target_accepted_questions": 36280
+    },
+    "optional_spatial_localization": {
+      "eligible_instances": 4136,
+      "s1_eligible_instances": 4136,
+      "target_accepted_questions": 4136
+    },
+    "temporal_relative_evidence_localization": {
+      "eligible_instances": 136318,
+      "s1_eligible_instances": 136318,
+      "target_accepted_questions": 136318
+    },
+    "verified_reference_comparison": {
+      "eligible_instances": 3357,
+      "s1_eligible_instances": 3357,
+      "target_accepted_questions": 3357
+    }
+  },
+  "recipes_examined": 251385,
+  "requested_questions_per_instance": 1,
+  "s1_eligible_instances": 671111,
+  "target_accepted_questions": 595465
+}

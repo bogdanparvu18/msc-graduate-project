@@ -1,0 +1,92 @@
+{
+  "per_task": {
+    "evidence_frame_localization": {
+      "outcomes": {
+        "accepted": 228
+      },
+      "reasons": {},
+      "spacy": {}
+    },
+    "finding_category": {
+      "outcomes": {
+        "accepted": 887,
+        "review": 35
+      },
+      "reasons": {
+        "full_meaning_not_established": 35,
+        "speech_act_unresolved": 35,
+        "unresolved_indirect_disclosure": 35,
+        "unsupported_syntactic_structure": 15,
+        "unverified_dependency_attachment": 20,
+        "unverified_english_wording": 35
+      },
+      "spacy": {
+        "accepted": 49,
+        "model_called": 84,
+        "review": 35,
+        "rule_matched": 49
+      }
+    },
+    "finding_identification": {
+      "outcomes": {
+        "accepted": 1437,
+        "review": 17
+      },
+      "reasons": {
+        "full_meaning_not_established": 17,
+        "speech_act_unresolved": 17,
+        "unresolved_indirect_disclosure": 1,
+        "unresolved_public_ordinal": 1,
+        "unresolved_visual_referent": 1,
+        "unsupported_syntactic_structure": 16,
+        "unverified_english_wording": 17
+      },
+      "spacy": {
+        "model_called": 17,
+        "review": 17,
+        "rule_matched": 0
+      }
+    },
+    "observed_anchor_order": {
+      "outcomes": {
+        "accepted": 113,
+        "rejected": 1
+      },
+      "reasons": {
+        "ambiguous_role_repetition": 1,
+        "repeated_order_finding": 1,
+        "speech_act_unresolved": 1,
+        "unresolved_indirect_disclosure": 1,
+        "unverified_english_wording": 1
+      },
+      "spacy": {}
+    },
+    "optional_spatial_localization": {
+      "outcomes": {
+        "accepted": 21
+      },
+      "reasons": {},
+      "spacy": {
+        "accepted": 2,
+        "model_called": 2,
+        "rule_matched": 2
+      }
+    },
+    "temporal_relative_evidence_localization": {
+      "outcomes": {
+        "accepted": 757
+      },
+      "reasons": {},
+      "spacy": {}
+    },
+    "verified_reference_comparison": {
+      "outcomes": {
+        "accepted": 17
+      },
+      "reasons": {},
+      "spacy": {}
+    }
+  },
+  "run_id": "20261219T195507Z-af8a7389",
+  "uncertain_submissions": 1
+}
