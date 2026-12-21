@@ -224,7 +224,7 @@
     ],
     "scope_id_semantics": "parameters.scope_id selects a public scope within this presentation. Its display label alone cannot identify the same physical scope across runs.",
     "wording_variation_policy_ref": "finding_identification.grammar.v14.json#/variation_policy",
-    "progression_inventory_selection": "For FI progression only, keep the first eligible instance in verified S8 order when the ordered artifact IDs and hashes, ordered source units and frame identities, scope units, frozen plan including task and profile, private answer including aliases, and evidence references all match. Exclude recipe and input IDs from this comparison. Preserve the recipe-bound semantic instance IDs and link each excluded duplicate to the retained instance in the private inventory."
+    "inventory_selection": "Across all S8 variants, keep the first eligible instance in verified order for an identical ordered presentation, physical source units, scope, public request, plan, answer including aliases, and evidence references. Compare rendered content by SHA-256 independently of artifact, input and recipe IDs. Keep the original recipe-bound identities and evidence, link every excluded duplicate to its representative and hold incompatible answers to the same request for review."
   },
   "question_constraints": {
     "required_meaning": "One naming or identification request compatible with the selected profile and frozen scope. A positive-plan match requires coverage of the complete text, including coordinated or trailing clauses.",
