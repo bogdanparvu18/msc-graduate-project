@@ -33,8 +33,8 @@
     "source_id": "phase3_sector1",
     "rule_id": "finding_identification_v1",
     "required_artifacts": {
-      "coverage_contract": "Select eligible matrix rows for the task.",
-      "task_contract": "Resolve the source rule and its original profile-independent evidence requirements.",
+      "coverage_contract": "Select eligible matrix rows and their variant-specific binding identifiers.",
+      "task_contract": "Resolve the source rule, evidence requirements and any explicit dataset answer bindings in the verified Sector 1 release.",
       "class_crosswalk": "Identify approved class-to-concept mappings and their restrictions.",
       "approved_class_synonyms": "Use existing class-specific approvals for interchangeable answer surfaces.",
       "distinct_class_vocabulary": "Resolve source labels and potential answer spellings for the supported classes.",
@@ -90,7 +90,7 @@
   "profiles": [
     {
       "profile_id": "finding_identification.any_one_finding.v1",
-      "description": "Ask for one supported finding in the declared scope, retaining all independently grounded findings as acceptable alternatives.",
+      "description": "Ask for one supported finding in the declared scope, retaining all independently grounded findings as acceptable alternatives. Explicitly annotated findings may include a normal mucosal appearance or a limitation of mucosal visibility.",
       "plan_constants": {
         "operation": "select_one_supported_finding",
         "answer_type": "finding",
@@ -121,6 +121,15 @@
       "terminology_representation": {
         "type": "existing_concept_references",
         "allow_postcoordination": false
+      },
+      "dataset_answer_policy": {
+        "binding_type": "verified_dataset_annotation",
+        "scope": "source_label_answer_only",
+        "evidence_state": "label_without_box",
+        "coverage_field": "dataset_answer_binding_ids_json",
+        "approved_mapping_precedence": true,
+        "answer_aliases_allowed": false,
+        "terminology_substitution_allowed": false
       }
     },
     {
@@ -179,7 +188,7 @@
       "source_paths",
       "source_hashes"
     ],
-    "unknown_policy": "Unannotated or unsupported findings remain unknown; do not generate negative, normal-only, or exhaustive-absence claims.",
+    "unknown_policy": "Unannotated or unsupported findings remain unknown. A directly annotated normal appearance applies only to the indicated unit. Never infer normality from missing annotations or assert the absence of other findings.",
     "answer_owner": "trusted_code",
     "answer_generated_by_llm": false,
     "freeze_before_generation": [
@@ -189,11 +198,12 @@
       "evidence linking each eligible class to the selected displayed scope",
       "separate disclosure screening set under alias_context_policy.question_disclosure"
     ],
-    "alternative_eligibility": "Every included alternative must pass its own evidence and mapping checks. An invalid proposed alternative fails the instance check. Keep the source-label surface when a verified class has no additional approved spellings."
+    "alternative_eligibility": "Each alternative requires its own positive evidence and verified mapping, except where the selected profile explicitly permits a verified dataset answer binding. Resolve the permitted classes from Sector 1. An approved FI mapping takes precedence for the entire class. Reject conflicting bindings and never use a dataset binding to bypass a failed mapping check. An invalid proposed alternative fails the instance check."
   },
   "scope_and_evidence_requirements": {
     "public_scope": "A neutral reference must resolve uniquely among the units actually displayed. The scope in the complete question must still resolve to the scope used for the frozen reference. Multiple eligible answers in that scope are permitted.",
-    "matrix_cell_limit": "Verify each supporting visual artifact and its availability in the exact QA presentation to be exported and supplied to the answering model. Each accepted alternative must have its own valid, available, in-scope evidence in that presentation. Metadata support alone does not prove that the evidence is displayed. The question-only language generator receives the screened public text projection defined by the paired grammar."
+    "matrix_cell_limit": "Verify each supporting visual artifact and its availability in the exact QA presentation to be exported and supplied to the answering model. Each accepted alternative must have its own valid, available, in-scope evidence in that presentation. Metadata support alone does not prove that the evidence is displayed. The question-only language generator receives the screened public text projection defined by the paired grammar.",
+    "dataset_answer_binding": "Require a direct source_label annotation from the pinned benchmark_ground_truth_manifest for the exact class and displayed full frame or panel identified by scope_unit_id. A crop, a neighboring unit or a comparison reference role alone cannot authorize this answer."
   },
   "identity_parameters": {
     "candidate_unit": "One task/profile, recipe and explicit visual scope with a nonempty supported answer set.",
@@ -213,7 +223,8 @@
       "distinct valid English paraphrases on the same physical evidence"
     ],
     "scope_id_semantics": "parameters.scope_id selects a public scope within this presentation. Its display label alone cannot identify the same physical scope across runs.",
-    "wording_variation_policy_ref": "finding_identification.grammar.v14.json#/variation_policy"
+    "wording_variation_policy_ref": "finding_identification.grammar.v14.json#/variation_policy",
+    "inventory_selection": "Across all S8 variants, keep the first eligible instance in verified order for an identical ordered presentation, physical source units, scope, public request, plan, answer including aliases, and evidence references. Compare rendered content by SHA-256 independently of artifact, input and recipe IDs. Keep the original recipe-bound identities and evidence, link every excluded duplicate to its representative and hold incompatible answers to the same request for review."
   },
   "question_constraints": {
     "required_meaning": "One naming or identification request compatible with the selected profile and frozen scope. A positive-plan match requires coverage of the complete text, including coordinated or trailing clauses.",
@@ -323,7 +334,7 @@
       "concept_boundary_ref": "#/terminology_policy/compiled_registry",
       "private_answer_reference": "Use the resolver’s eligible class-specific surfaces after their instance conditions have passed. Preserve every qualifying provenance chain, including the original approval method and human-review status.",
       "private_disclosure_screen": "Include the resolver’s wider class-specific screening vocabulary, including plausible contextual aliases withheld from automatic evaluation. A screening match has the consequences specified by alias_context_policy.question_disclosure.",
-      "source_label_retention": "Retain the original source-label surface for every class whose original evidence and mapping gates pass, including classes with zero eligible additional aliases. Lack of an additional spelling never waives class evidence or mapping requirements.",
+      "source_label_retention": "Retain the source label of each verified mapped class even when it has no approved aliases. For a verified dataset answer binding, accept only the exact canonical_source_label from Sector 1. This private answer grants no synonym, terminology substitution or public wording permission.",
       "public_kind_policy_ref": "#/terminology_policy/kind_equivalence",
       "role_boundary": "Class-specific answer approvals are private. A public KIND equivalent requires separate authorization for its own profile and role.",
       "unresolved_or_conflicting_approval": "review_without_using_the_unverified_binding",
@@ -343,7 +354,7 @@
       "profile_admission": "Require profiles[profile_id].admitted == true in the matching build report.",
       "allowlist_field": "profiles[profile_id].allowed_snomed_concept_ids",
       "membership": "Every runtime SNOMED CT concept reference used by the instance, including answer concepts, observation/mapping bindings and any SNOMED-backed public KIND equivalent, must belong to the selected profile's compiled allowlist. Membership is necessary and does not waive the existing class-specific mapping, exact-equivalence, lexical, context, evidence or role checks.",
-      "representation": "Require the selected profile's declared terminology_representation. These identification profiles use existing concept references and forbid postcoordination. Other terminology systems keep their own source-specific approved bindings; do not treat their term IDs as SNOMED concept IDs.",
+      "representation": "Require the selected profile's declared terminology_representation. These identification profiles use existing concept references and forbid postcoordination. Other terminology systems keep their own source-specific approved bindings; do not treat their term IDs as SNOMED concept IDs. A dataset answer binding supplies no mapping or terminology concept and cannot extend the SNOMED CT allowlist.",
       "allow_runtime_extension": false,
       "on_missing_stale_or_mismatched_registry": "block_execution",
       "on_unlisted_concept": "block_instance_before_generation",
@@ -362,7 +373,7 @@
     },
     "response_evaluation": {
       "require": "unambiguous_concept_resolution",
-      "permitted_context": "Resolve the affirmative identification from the response and the public question and presented view. Compare the resolved class with the frozen private reference and its approved surfaces. The intended private answer alone cannot disambiguate a response.",
+      "permitted_context": "Resolve the affirmative identification from the response and the public question and presented view. Compare the resolved class with the frozen private reference and its approved surfaces. The intended private answer alone cannot disambiguate a response. For a dataset answer binding, resolve the dataset class by its exact source label alone.",
       "on_ambiguous_or_unverifiable": "review",
       "negation": "A negated or merely suggested label does not establish a positive identification."
     },
@@ -386,7 +397,7 @@
   },
   "visibility": {
     "public": "Only the operation and public constraints, the eligible public category surfaces compiled from the selected profile, and neutral scope surfaces resolved against the actual presentation may enter the question request, as specified in the peer grammar. Category approval records and terminology provenance remain private.",
-    "private": "Keep the reference answer, alternative classes and aliases, any answer-identifying captions, annotations, evidence links, source paths, hashes and mapping metadata out of the public request.",
+    "private": "Keep the reference answer, alternative classes and aliases, any answer-identifying captions, annotations, evidence links, source paths, hashes, dataset answer bindings and mapping metadata out of the public request.",
     "disclosure_policy_ref": "#/alias_context_policy/question_disclosure"
   },
   "check_registry": {
@@ -398,7 +409,7 @@
     },
     "finding_identification.positive_observation_bindings": {
       "criteria_by_stage": {
-        "before_generation": "Each retained class and each supporting positive annotation has a verified Sector 1 task, evidence and mapping binding for this instance. Apply the class-specific output of the common resolver under terminology_policy.sector1_approval_binding and the SNOMED boundary under terminology_policy.compiled_registry. A class-specific verdict cannot authorize another class."
+        "before_generation": "Verify each positive annotation for its class, task, variant, evidence state, profile and displayed scope. For mapped classes, apply terminology_policy.sector1_approval_binding and terminology_policy.compiled_registry. For a dataset answer, require the selected profile’s dataset_answer_policy, a matching Sector 1 grant referenced by the applicable coverage row, and a verified, eligible Sector 1 verdict for that grant and unit. Reject any mapping ID, mapping approval, alias or terminology substitution on this route. A class-specific verdict cannot authorize another class."
       },
       "failure_code": "finding_observation_binding_failed"
     },
