@@ -72,13 +72,14 @@
     "runtime_failure_preserves_original_matrix_status": true
   },
   "task_semantics": {
-    "intent": "Ask for the single original dataset clinical group of one named, positively supported finding in a specific displayed scope.",
+    "intent": "Ask for one original dataset clinical group in a specific displayed scope. The singular profile binds one finding. The shared-group profile binds both findings to one common group.",
     "original_sector1_reference": "Unambiguous source-backed clinical_group for each applicable finding; no inferred taxonomy.",
     "clinical_slots": [
       "observed_finding"
     ],
     "internal_to_public_operation": {
-      "lookup_dataset_category": "classify_named_finding"
+      "lookup_dataset_category": "classify_named_finding",
+      "lookup_shared_dataset_category": "classify_named_finding"
     },
     "scope": "The selected presentation and its verified evidence define the question. Preserve the selected original matrix cell and the public visual referents."
   },
@@ -137,12 +138,79 @@
           ]
         }
       }
+    },
+    {
+      "profile_id": "finding_category.shared_group.v1",
+      "public_operation": "classify_named_finding",
+      "plan_constants": {
+        "operation": "lookup_shared_dataset_category",
+        "answer_type": "category",
+        "response_cardinality": 1,
+        "polarity": "positive"
+      },
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "query_dataset_class_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "observation_set_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "scope_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "query_dataset_class_ids",
+          "observation_set_id",
+          "scope_id"
+        ],
+        "additionalProperties": false
+      },
+      "public_roles": [
+        "FINDING_TERM",
+        "SCOPE"
+      ],
+      "scope_instruction": "Bind both findings to exactly two distinct verified observations in one displayed unit. Ask for their single shared group.",
+      "extra_requirements": [
+        "Resolve every class and observation through its own approved Sector 1 evidence in the same applicable cell. Both original clinical groups and the complete class taxonomies must agree.",
+        "Two observations of one class require distinct source boxes. Never combine findings from different panels or select two from a larger set.",
+        "Keep both observation IDs, all class proofs and one stable semantic identity. Withhold the pair if any evidence is missing or inconsistent."
+      ],
+      "terminology_representation": {
+        "type": "existing_concept_references",
+        "allow_postcoordination": false
+      },
+      "public_operand_bindings": {
+        "FINDING_TERM": {
+          "root": "selected_instance_parameters",
+          "path": [
+            "observation_set_id"
+          ]
+        },
+        "SCOPE": {
+          "root": "selected_instance_parameters",
+          "path": [
+            "scope_id"
+          ]
+        }
+      }
     }
   ],
   "answer_contract": {
     "answer_owner": "trusted_code",
     "answer_generated_by_llm": false,
-    "derivation": "Bind the query class to a positive original annotation in the presented scope. For its normalized source label, take the set of normalized nonempty clinical_group values over all source truth rows in the verified S8 corpus used to build the rule environment, independently of the current recipe. Require exactly one group and exclude any label in category_missing_labels. Confirm the raw supporting instance rows agree with that group and freeze the exact source-backed evaluator value before wording.",
+    "derivation": "For the shared-group profile apply this derivation to both observations and require identical answers. Bind the query class to a positive original annotation in the presented scope. For its normalized source label, take the set of normalized nonempty clinical_group values over all source truth rows in the verified S8 corpus used to build the rule environment, independently of the current recipe. Require exactly one group and exclude any label in category_missing_labels. Confirm the raw supporting instance rows agree with that group and freeze the exact source-backed evaluator value before wording.",
     "accepted_values": "One original group identifier. Use a human-readable rendering only if it is deterministically reversible under the pinned source label policy.",
     "grading": "Resolve the response to one original group and compare it with the frozen group identifier. Equivalent formatting such as underscores versus spaces is admitted only under the declared group rendering policy. A broader medical category, the name of the finding, a list, or a denied category does not answer the requested classification.",
     "on_unresolved": "Withhold a missing, conflicting or unsupported source category. Record review where the selected matrix or instance policy requires it. A terminology category, semantic tag, hierarchy, unlabelled neighbour or predicted model label cannot repair the source evidence.",
@@ -166,6 +234,8 @@
       "stable_physical_presentation",
       "stable_displayed_scope",
       "query_dataset_class_id",
+      "query_dataset_class_ids",
+      "observation_set_id",
       "original_clinical_group",
       "physical_positive_observations"
     ],
@@ -173,7 +243,7 @@
     "wording_variation_policy_ref": "finding_category.grammar.v14.json#/variation_policy"
   },
   "question_constraints": {
-    "required_meaning": "Ask for the single original dataset clinical group of one named, positively supported finding in a specific displayed scope.",
+    "required_meaning": "Ask for one original dataset clinical group in a specific displayed scope. The singular profile binds one finding. The shared-group profile binds both findings to one common group.",
     "recoverable_from_question": [
       "operation",
       "requested_dataset_category",
@@ -185,6 +255,8 @@
     ],
     "preserved_by_trusted_runtime": [
       "query_dataset_class_id",
+      "query_dataset_class_ids",
+      "observation_set_id",
       "original_clinical_group",
       "accepted_category_renderings",
       "category_consistency_evidence",
@@ -247,6 +319,8 @@
     "public": "Only the selected public operation, response cardinality, polarity and eligible role surfaces are variable generator inputs. Use the verified presentation accessible to the eventual respondent for visual disambiguation.",
     "private": [
       "query_dataset_class_id",
+      "query_dataset_class_ids",
+      "observation_set_id",
       "original_clinical_group",
       "accepted_category_renderings",
       "category_consistency_evidence",
@@ -265,7 +339,7 @@
     },
     "finding_category.query_operand_unambiguous": {
       "criteria_by_stage": {
-        "before_generation": "Resolve the public term and selected scope to exactly one supported dataset class. Several other findings may share the scope. Several occurrences of the same class may support the same unit when their group is consistent."
+        "before_generation": "For the shared-group profile resolve the collective referent to both observations in one scope and verify each class independently. For the singular profile resolve the public term and selected scope to exactly one supported dataset class. Several other findings may share the scope. Several occurrences of the same class may support the same unit when their group is consistent."
       },
       "failure_code": "query_operand_unambiguous_unverified"
     },
@@ -350,7 +424,8 @@
       "finding_category.generation_preflight"
     ],
     "additional_by_profile": {
-      "finding_category.classify_named_finding.v1": []
+      "finding_category.classify_named_finding.v1": [],
+      "finding_category.shared_group.v1": []
     },
     "selection": "Execute the common task checks and the selected profile requirements at their declared stages, together with the inherited common-engine baseline.",
     "acceptance": "Automatic acceptance requires all selected, applicable checks to pass at their declared stages, including the inherited common-engine baseline. A definite candidate violation rejects the wording. If no definite violation has been established but a required decision is unresolved or was not completed, the candidate cannot be accepted and requires review under the common fail-closed reporting policy. Fatal build or execution errors remain errors and block the corresponding action; they are not semantic review verdicts."
@@ -405,10 +480,10 @@
     "selected_profile_constants": "The plan_constants object of the selected semantic profile."
   },
   "enumeration": {
-    "unit": "For each admitted recipe and actual scope, consider each distinct positive named class with an unambiguous original group. Multiple labels give separate class-specific units; source spellings for the same class do not create new semantic units."
+    "unit": "For each admitted recipe and actual scope, consider each distinct positive named class with an unambiguous original group. Check class-specific approvals separately. For exactly two eligible observations with one shared group in the same view, combine those approvals into one collective instance. Preserve the original class-specific handling otherwise. Source spellings alone do not create new semantic units."
   },
   "answer_disclosure": {
-    "permitted_operands": "The source-backed finding name is a required public operand. The neutral scope and a generic column description such as clinical group are public.",
+    "permitted_operands": "The selected public finding operand is required. The shared-group profile uses only the collective phrase both findings and keeps both class names private. The neutral scope and a generic column description such as clinical group are public.",
     "forbidden": "Do not reveal, suggest, list, negate, or embed the private category or an accepted rendering in the question, candidate options, labels, captions or scope wording. A compound finding expression must be screened even if the class itself is a permitted operand.",
     "checks": "Screen the exact public projection before dispatch and the whole candidate after generation against the frozen group and its accepted renderings. Evaluate overlap in context. If an authorized alternate query surface avoids actual disclosure and still resolves uniquely, it can be used. Withhold a candidate with confirmed disclosure and send an unresolved possible disclosure to review."
   },
@@ -420,6 +495,9 @@
     "all_readings_conflict": "rejected",
     "proven_violation": "rejected",
     "definite_role": "FINDING_TERM",
-    "generation_projection": "single_visible_finding_v1"
+    "generation_projection": {
+      "finding_category.classify_named_finding.v1": "single_visible_finding_v1",
+      "finding_category.shared_group.v1": "two_visible_findings_v1"
+    }
   }
 }
