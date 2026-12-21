@@ -1,0 +1,20 @@
+{
+  "class_count": 14,
+  "annotation_count": 47239,
+  "frame_count": 47229,
+  "source_commit": "4cbfefd4c2935fe7b92f11fd619a95fd173551fc",
+  "source_processing_signature": "d134aa80f0b57bc7703f84e5bf6a05b943bfdc2c27ccd7b2c616c3b664e29dc6",
+  "source_catalog_sha256": "f698249657e19bab35b6fff1bb0ec65e27b3ede17d524fbbbe116b23a0dfd843",
+  "category_conflict_count": 0,
+  "issue_count": 0,
+  "normalization": "lowercase_and_collapsed_whitespace_only",
+  "clinical_reannotation_performed": false,
+  "qa_generated": 0,
+  "observation_contract_version": "mmvqa-observation-contract-v2",
+  "verified_attribute_records": 0,
+  "verified_observation_attributes": 0,
+  "observation_attribute_audit_count": 0,
+  "attribute_input_status_counts": {
+    "not_provided": 47239
+  }
+}
