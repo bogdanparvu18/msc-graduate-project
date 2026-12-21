@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "conflicting_instances_held": 0,
+  "duplicates_excluded": 178411,
+  "eligible_instances": 1001344,
+  "enumeration": {
+    "duplicates_excluded_evidence_frame_localization": 5122,
+    "duplicates_excluded_finding_category": 20623,
+    "duplicates_excluded_finding_identification": 116557,
+    "duplicates_excluded_observed_anchor_order": 5066,
+    "duplicates_excluded_optional_spatial_localization": 10,
+    "duplicates_excluded_temporal_relative_evidence_localization": 31032,
+    "duplicates_excluded_verified_reference_comparison": 1,
+    "fi_progression_duplicates_excluded": 116420,
+    "ineligible_observation_or_terminology": 11763345,
+    "oao_pairs_excluded": 75646,
+    "overlapping_policy_rows_skipped": 190754,
+    "recipes_examined": 251385,
+    "review_S8_target_marker_may_disclose_answer": 66660,
+    "review_assisted_overlay": 8254,
+    "review_competing_crop_labels": 27,
+    "unique_eligible_instances": 1001344
+  },
+  "expected_recipes": 251385,
+  "fi_progression_duplicates_excluded": 116420,
+  "inventory_id": "894e0724975773b0a70695e1e2197d37be280ee62a0ca8e7a0bc5f3cda825104",
+  "oao_pairs_excluded": 75646,
+  "per_task": {
+    "evidence_frame_localization": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 5122,
+      "eligible_instances": 31272,
+      "s1_eligible_instances": 36394,
+      "target_accepted_questions": 31272
+    },
+    "finding_category": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 20623,
+      "eligible_instances": 128160,
+      "s1_eligible_instances": 148783,
+      "target_accepted_questions": 128160
+    },
+    "finding_identification": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 116557,
+      "eligible_instances": 697930,
+      "s1_eligible_instances": 814487,
+      "target_accepted_questions": 697930
+    },
+    "observed_anchor_order": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 5066,
+      "eligible_instances": 31214,
+      "s1_eligible_instances": 111926,
+      "target_accepted_questions": 31214
+    },
+    "optional_spatial_localization": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 10,
+      "eligible_instances": 4126,
+      "s1_eligible_instances": 4136,
+      "target_accepted_questions": 4126
+    },
+    "temporal_relative_evidence_localization": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 31032,
+      "eligible_instances": 105286,
+      "s1_eligible_instances": 136318,
+      "target_accepted_questions": 105286
+    },
+    "verified_reference_comparison": {
+      "conflicting_instances_held": 0,
+      "duplicates_excluded": 1,
+      "eligible_instances": 3356,
+      "s1_eligible_instances": 3357,
+      "target_accepted_questions": 3356
+    }
+  },
+  "recipes_examined": 251385,
+  "requested_questions_per_instance": 1,
+  "s1_eligible_instances": 1255401,
+  "target_accepted_questions": 1001344
+}

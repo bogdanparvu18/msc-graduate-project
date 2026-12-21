@@ -1,0 +1,54 @@
+{
+  "acceptance_audit_sha256": "de5834a4c4ac3572190835459c62f27b4bcd2018e4c69ecb2a17543bd9393df0",
+  "build_id": "ee477a57daf43bcffb1720ffaa34b4dff020df4cac2c646a011780f00fb0ce7b",
+  "contract_manifest_sha256": "89d9fa682aac2620cad5fc3f491fd0cd1b82ea2397fdeb8149fb252c0ca5aa6f",
+  "generation": {
+    "attempt_budget_exhausted_instances": 0,
+    "batches": 6,
+    "calls_per_minute": 398.49,
+    "campaign_reservations": 5000,
+    "dispatch_and_validation_seconds": 752.834,
+    "eligible_instances": 1001344,
+    "held_instances": 213,
+    "max_in_flight": 64,
+    "missing_target_count": 996391,
+    "peak_in_flight": 28,
+    "requests_per_minute": 1500,
+    "run_generation_reservations": 5000,
+    "run_reservations": 5000,
+    "run_review_reservations": 0,
+    "target_accepted_questions": 1001344,
+    "target_reached_instances": 4953,
+    "terminal_instances": 5000,
+    "unfinished_instances": 996131,
+    "validated_questions_total": 4953
+  },
+  "generation_policy": {
+    "attempt_budget": 3,
+    "model": "gpt-6-luna",
+    "requested_count": 1
+  },
+  "http_calls": 5000,
+  "inventory_database_sha256": "b85173fc0cf48141e2ac3313a80230c8f760304febdbe2345ddb63576b87e195",
+  "inventory_id": "894e0724975773b0a70695e1e2197d37be280ee62a0ca8e7a0bc5f3cda825104",
+  "mode": "real_openai",
+  "publication_kind": "run_report_only",
+  "run_id": "20261221T202504Z-8576877e",
+  "source": {
+    "data_commit": "70d700d0a38f865c67f131218a26406369c5eddc",
+    "files_manifest_sha256": "c24b50b4bf09912cccfcdcb10694fe74f137bcc492c53e25187c4a27a6b3b0eb",
+    "registry_commit": "ad30604d8b45bca72604b62981f9d3ccbc207b6a",
+    "run_id": "20261221T195810_176900Z"
+  },
+  "status": "question_target_reached",
+  "test_sample": {
+    "accepted": 4953,
+    "missing": 0,
+    "rejected": 0,
+    "review": 47,
+    "target": 5000,
+    "total": 5000
+  },
+  "unique_drafts_added": 4953,
+  "verified_contract_files": 15
+}

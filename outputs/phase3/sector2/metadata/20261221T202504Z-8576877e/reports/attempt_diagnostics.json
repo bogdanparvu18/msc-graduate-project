@@ -1,0 +1,96 @@
+{
+  "per_task": {
+    "evidence_frame_localization": {
+      "outcomes": {
+        "accepted": 153
+      },
+      "reasons": {},
+      "spacy": {}
+    },
+    "finding_category": {
+      "outcomes": {
+        "accepted": 590,
+        "review": 17
+      },
+      "reasons": {
+        "full_meaning_not_established": 17,
+        "speech_act_unresolved": 17,
+        "unresolved_indirect_disclosure": 17,
+        "unsupported_syntactic_structure": 6,
+        "unverified_dependency_attachment": 11,
+        "unverified_english_wording": 17
+      },
+      "spacy": {
+        "accepted": 18,
+        "model_called": 35,
+        "review": 17,
+        "rule_matched": 18
+      }
+    },
+    "finding_identification": {
+      "outcomes": {
+        "accepted": 3611,
+        "review": 28
+      },
+      "reasons": {
+        "full_meaning_not_established": 28,
+        "speech_act_unresolved": 28,
+        "unresolved_indirect_disclosure": 9,
+        "unresolved_public_ordinal": 8,
+        "unresolved_visual_referent": 8,
+        "unsupported_syntactic_structure": 20,
+        "unverified_english_wording": 28
+      },
+      "spacy": {
+        "model_called": 28,
+        "review": 28,
+        "rule_matched": 0
+      }
+    },
+    "observed_anchor_order": {
+      "outcomes": {
+        "accepted": 73
+      },
+      "reasons": {},
+      "spacy": {}
+    },
+    "optional_spatial_localization": {
+      "outcomes": {
+        "accepted": 16
+      },
+      "reasons": {},
+      "spacy": {
+        "accepted": 2,
+        "model_called": 2,
+        "rule_matched": 2
+      }
+    },
+    "temporal_relative_evidence_localization": {
+      "outcomes": {
+        "accepted": 500
+      },
+      "reasons": {},
+      "spacy": {}
+    },
+    "verified_reference_comparison": {
+      "outcomes": {
+        "accepted": 10,
+        "review": 2
+      },
+      "reasons": {
+        "full_meaning_not_established": 2,
+        "speech_act_unresolved": 2,
+        "unresolved_indirect_disclosure": 2,
+        "unsupported_syntactic_structure": 2,
+        "unverified_english_wording": 2
+      },
+      "spacy": {
+        "model_called": 2,
+        "review": 2,
+        "rule_matched": 0
+      }
+    }
+  },
+  "run_id": "20261221T202504Z-8576877e",
+  "uncertain_submissions": 0
+}

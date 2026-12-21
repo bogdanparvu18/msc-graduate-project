@@ -1,0 +1,26 @@
+{
+  "build_id": "ee477a57daf43bcffb1720ffaa34b4dff020df4cac2c646a011780f00fb0ce7b",
+  "corpus_export": false,
+  "files": [
+    {
+      "bytes": 2246,
+      "relative_path": "reports/attempt_diagnostics.json",
+      "sha256": "c5364f3fbe4b3d8e4f65435e1eaa9b01f5e688baf820fed3df1d90af04c9e113"
+    },
+    {
+      "bytes": 2944,
+      "relative_path": "reports/inventory_summary.json",
+      "sha256": "ecc86ce6d042036761570005ea522cc05cc0f90d95d0f0d3b3c135035482a284"
+    },
+    {
+      "bytes": 1903,
+      "relative_path": "reports/summary.json",
+      "sha256": "05967a1f444cd7f62c5e35fba94616fc1b32c33edf50604aaed37f4d380d5027"
+    }
+  ],
+  "mode": "real_openai",
+  "registry_commit": "ad30604d8b45bca72604b62981f9d3ccbc207b6a",
+  "run_id": "20261221T202504Z-8576877e",
+  "schema_version": "mmvqa-s2-run-report-v1",
+  "status": "question_target_reached"
+}
