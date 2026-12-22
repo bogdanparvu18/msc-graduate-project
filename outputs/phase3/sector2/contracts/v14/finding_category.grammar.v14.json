@@ -230,18 +230,24 @@
     }
   },
   "wording": {
-    "intent": "Ask for the single original dataset clinical group of one named, positively supported finding in a specific displayed scope.",
+    "intent": "Ask for the single original dataset clinical group of the selected finding or the common group of both verified findings in one displayed scope.",
     "required_roles_by_profile": {
+      "finding_category.shared_group.v1": [
+        "FINDING_TERM",
+        "SCOPE"
+      ],
       "finding_category.classify_named_finding.v1": [
         "FINDING_TERM",
         "SCOPE"
       ]
     },
     "realization": [
-      "Elicit one source group for the named finding even when several findings appear. Preserve the target class and scope throughout the question.",
-      "Use an open naming request. Do not ask for presence, the finding identity, a count, classification of all findings, diagnosis, severity, causation, or a yes/no confirmation of a suggested category.",
+      "For the shared-group profile use both findings once and ask for a single common group. Require at least two distinct accepted wordings, one active and one passive, before release.",
+      "For the singular profile elicit one source group for the named finding even when several findings appear. Preserve the target class and scope throughout the question.",
+      "Use an open naming request. Do not ask for presence, the finding identity, a count, separate classifications, diagnosis, severity, causation, or a yes/no confirmation of a suggested category.",
       "Keep the target category and candidate categories out of the question and hints. Use generic category wording tied to the dataset grouping."
     ],
+    "pair_prompt": "Ask for the single clinical group assigned by the dataset to both findings in the supplied view. Use the exact words 'both findings' once and one supplied scope. Use either 'does the dataset assign' or 'is assigned by the dataset'. Do not identify either finding, suggest any group, request separate answers or ask for a count. Return only a JSON object with the key question.",
     "prompt": "Ask which clinical group the dataset assigns to the finding in the supplied view. Use the exact words 'the finding' once and one supplied scope. Do not name or describe the finding, suggest a diagnosis or mention a group name. Ask for one group in a natural English question. Return only a JSON object with the key question."
   },
   "output_contract": {
@@ -414,7 +420,7 @@
     },
     "dispositions": {
       "accepted": "Record the unique original and count it toward the requested number.",
-      "duplicate": "Record an accepted validation with a duplicate sampling outcome. Consume one attempt and leave the accepted count unchanged.",
+      "duplicate": "For the shared-group profile a second wording in the same voice cannot complete the pair, even with a different opening. Record an accepted validation with a duplicate sampling outcome. Consume one attempt and leave the accepted count unchanged.",
       "review": "Consume one attempt and continue.",
       "rejected": "Consume one attempt and continue.",
       "fatal_abort": "Stop immediately. Close this batch without releasing any previously accepted candidates. Retain all actual attempt outcomes in the trace."
